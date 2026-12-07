@@ -1,0 +1,16 @@
+# Local Python environment
+.venv/
+
+# Python and pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local datasets
+/data/raw/
+/data/processed/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
