@@ -6,6 +6,42 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+def build_chase_rows(chase):
+    target_runs = chase["target"]["runs"]
+    scheduled_balls = chase["target"]["overs"] * 6
+    total_runs = 0
+    legal_balls = 0
+    wickets_lost = 0
+
+    rows = []
+    for over in chase["overs"]:
+        for number, delivery in enumerate(over["deliveries"], start=1):
+            runs_added = delivery["runs"]["total"]
+            total_runs += runs_added
+            wickets_lost += len(delivery.get("wickets", []))
+
+            extras = delivery.get("extras", {})
+            if "wides" not in extras and "noballs" not in extras:
+                legal_balls += 1
+
+            score = f"{total_runs}/{wickets_lost}"
+            runs_needed = max(0, target_runs - total_runs)
+            balls_left = scheduled_balls - legal_balls
+            wickets_in_hand = 10 - wickets_lost
+            over_number = over["over"]
+            rows.append(
+                {
+                    "Over": over_number,
+                    "Delivery": number,
+                    "Runs added": runs_added,
+                    "Score": score,
+                    "Legal balls": legal_balls,
+                    "Runs Needed": runs_needed,
+                    "Balls Left": balls_left,
+                    "Wickets in hand": wickets_in_hand,
+                }
+            )
+    return rows
 
 def main():
     parser = argparse.ArgumentParser(description="Inspect the chase in an IPL match.")
@@ -32,31 +68,22 @@ def main():
         parser.error(f"Match {match_id} has no chase with a recorded target.")
 
     chase = innings[1]
-    target_runs = chase["target"]["runs"]
-    scheduled_balls = chase["target"]["overs"] * 6
-    total_runs = 0
-    legal_balls = 0
-    wickets_lost = 0
+    rows = build_chase_rows(chase)
+    print(f'{chase["team"]} chasing {chase["target"]["runs"]}')
+    print(
+        f'{"Delivery record":>15}  {"Runs added":>10}  {"Score":>7}  '
+        f'{"Legal balls":>11}  {"Runs needed":>13}  {"Balls left":>11}  '
+        f'{"Wickets in hand":>17}'
+    )
 
-    print(f'{chase["team"]} chasing {target_runs}')
-    for over in chase["overs"]:
-        print(f'{"Delivery":>8}  {"Runs added":>10}  {"Score":>7}  {"Legal balls":>11} {"Runs Needed":>13} {"Balls Left":>11} {"Wickets in hand":>17}')
-
-        for number, delivery in enumerate(over["deliveries"], start=1):
-            runs_added = delivery["runs"]["total"]
-            total_runs += runs_added
-            wickets_lost += len(delivery.get("wickets", []))
-
-            extras = delivery.get("extras", {})
-            if "wides" not in extras and "noballs" not in extras:
-                legal_balls += 1
-
-            score = f"{total_runs}/{wickets_lost}"
-            runs_needed = max(0, target_runs - total_runs)
-            balls_left = scheduled_balls - legal_balls
-            wickets_in_hand = 10 - wickets_lost
-            print(f"{number:>8}  {runs_added:>10}  {score:>7}  {legal_balls:>11}  {runs_needed:>13}  {balls_left:>11}  {wickets_in_hand:>17}")
-    print(f'Final score: {total_runs}/{wickets_lost} in {legal_balls // 6}.{legal_balls % 6} overs')
+    for row in rows:
+        delivery_record = f'{row["Over"]}.{row["Delivery"]}'
+        print(
+            f'{delivery_record:>15}  {row["Runs added"]:>10}  {row["Score"]:>7}  '
+            f'{row["Legal balls"]:>11}  {row["Runs Needed"]:>13}  '
+            f'{row["Balls Left"]:>11}  {row["Wickets in hand"]:>17}'
+        )
+    print (f'Final score: {rows[-1]["Score"]} in {rows[-1]["Legal balls"]//6}.{rows[-1]["Legal balls"]%6} overs')
 
 if __name__ == "__main__":
     main()
