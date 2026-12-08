@@ -1,5 +1,5 @@
 # Read one IPL match from the Cricsheet ZIP and print the running score,
-# wickets lost, and legal balls after each delivery in the chase's first over.
+# wickets lost, and legal balls after each delivery in the chase's first six overs.
 
 import json
 from pathlib import Path
@@ -15,26 +15,27 @@ def main():
             match = json.load(match_file)
 
     chase = match["innings"][1]
-    first_over = chase["overs"][0]
-
     total_runs = 0
     legal_balls = 0
     wickets_lost = 0
 
-    print(f'{chase["team"]} chasing {chase["target"]["runs"]}')
-    print(f'{"Delivery":>8}  {"Runs added":>10}  {"Score":>7}  {"Legal balls":>11}')
+    for over_index in range(6):
+        over = chase["overs"][over_index]
 
-    for number, delivery in enumerate(first_over["deliveries"], start=1):
-        runs_added = delivery["runs"]["total"]
-        total_runs += runs_added
-        wickets_lost += len(delivery.get("wickets", []))
+        print(f'{chase["team"]} chasing {chase["target"]["runs"]}')
+        print(f'{"Delivery":>8}  {"Runs added":>10}  {"Score":>7}  {"Legal balls":>11}')
 
-        extras = delivery.get("extras", {})
-        if "wides" not in extras and "noballs" not in extras:
-            legal_balls += 1
+        for number, delivery in enumerate(over["deliveries"], start=1):
+            runs_added = delivery["runs"]["total"]
+            total_runs += runs_added
+            wickets_lost += len(delivery.get("wickets", []))
 
-        score = f"{total_runs}/{wickets_lost}"
-        print(f"{number:>8}  {runs_added:>10}  {score:>7}  {legal_balls:>11}")
+            extras = delivery.get("extras", {})
+            if "wides" not in extras and "noballs" not in extras:
+                legal_balls += 1
+
+            score = f"{total_runs}/{wickets_lost}"
+            print(f"{number:>8}  {runs_added:>10}  {score:>7}  {legal_balls:>11}")
 
 
 if __name__ == "__main__":
