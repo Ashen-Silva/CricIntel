@@ -1,0 +1,38 @@
+# Calculate the running score and chase state after each delivery.
+
+def build_chase_rows(chase: dict) -> list[dict]:
+    target_runs = chase["target"]["runs"]
+    scheduled_balls = chase["target"]["overs"] * 6
+    total_runs = 0
+    legal_balls = 0
+    wickets_lost = 0
+
+    rows = []
+    for over in chase["overs"]:
+        over_number = over["over"]
+        for number, delivery in enumerate(over["deliveries"], start=1):
+            runs_added = delivery["runs"]["total"]
+            total_runs += runs_added
+            wickets_lost += len(delivery.get("wickets", []))
+
+            extras = delivery.get("extras", {})
+            if "wides" not in extras and "noballs" not in extras:
+                legal_balls += 1
+
+            score = f"{total_runs}/{wickets_lost}"
+            runs_needed = max(0, target_runs - total_runs)
+            balls_left = scheduled_balls - legal_balls
+            wickets_in_hand = 10 - wickets_lost
+            rows.append(
+                {
+                    "Over": over_number,
+                    "Delivery": number,
+                    "Runs added": runs_added,
+                    "Score": score,
+                    "Legal balls": legal_balls,
+                    "Runs Needed": runs_needed,
+                    "Balls Left": balls_left,
+                    "Wickets in hand": wickets_in_hand,
+                }
+            )
+    return rows

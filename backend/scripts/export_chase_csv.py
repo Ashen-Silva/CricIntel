@@ -1,8 +1,15 @@
+# Write delivery rows and the chasing team's result to a CSV file.
+
 import csv
 from pathlib import Path
 
 
-def write_chase_csv(path: Path, match_id: str, rows: list[dict]) -> None:
+def write_chase_csv(
+    path: Path,
+    match_id: str,
+    rows: list[dict],
+    chasing_team_won: int | None,
+) -> None:
     fieldnames = [
         "Match ID",
         "Over",
@@ -13,6 +20,7 @@ def write_chase_csv(path: Path, match_id: str, rows: list[dict]) -> None:
         "Runs Needed",
         "Balls Left",
         "Wickets in hand",
+        "Chasing team won",
     ]
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -20,4 +28,10 @@ def write_chase_csv(path: Path, match_id: str, rows: list[dict]) -> None:
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
         writer.writeheader()
         for row in rows:
-            writer.writerow({"Match ID": match_id, **row})
+            writer.writerow(
+                {
+                    "Match ID": match_id,
+                    **row,
+                    "Chasing team won": chasing_team_won,
+                }
+            )
