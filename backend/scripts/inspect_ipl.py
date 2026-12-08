@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+from export_chase_csv import write_chase_csv
+
 def build_chase_rows(chase):
     target_runs = chase["target"]["runs"]
     scheduled_balls = chase["target"]["overs"] * 6
@@ -51,7 +53,13 @@ def main():
         default="1082591",
         help="Cricsheet match ID (default: %(default)s)",
     )
-    match_id = parser.parse_args().match_id
+    parser.add_argument(
+        "--csv",
+        action="store_true",
+        help="Save the chase rows to data/processed/<match_id>.csv.",
+    )
+    args = parser.parse_args()
+    match_id = args.match_id
 
     project_root = Path(__file__).resolve().parents[2]
     archive_path = project_root / "data" / "raw" / "ipl_male_json.zip"
@@ -84,6 +92,11 @@ def main():
             f'{row["Balls Left"]:>11}  {row["Wickets in hand"]:>17}'
         )
     print (f'Final score: {rows[-1]["Score"]} in {rows[-1]["Legal balls"]//6}.{rows[-1]["Legal balls"]%6} overs')
+
+    if args.csv:
+        csv_path = project_root / "data" / "processed" / f"{match_id}.csv"
+        write_chase_csv(csv_path, match_id, rows)
+        print(f"CSV saved to {csv_path}")
 
 if __name__ == "__main__":
     main()
