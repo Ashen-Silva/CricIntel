@@ -1,5 +1,5 @@
 # Read one IPL match from the Cricsheet ZIP and print the running score,
-# wickets lost, and legal balls after each delivery in the chase's first six overs.
+# wickets lost, and legal balls after each delivery in the chase in overs.
 
 import json
 from pathlib import Path
@@ -19,10 +19,8 @@ def main():
     legal_balls = 0
     wickets_lost = 0
 
-    for over_index in range(6):
-        over = chase["overs"][over_index]
-
-        print(f'{chase["team"]} chasing {chase["target"]["runs"]}')
+    print(f'{chase["team"]} chasing {chase["target"]["runs"]}')
+    for over in chase["overs"]:
         print(f'{"Delivery":>8}  {"Runs added":>10}  {"Score":>7}  {"Legal balls":>11}')
 
         for number, delivery in enumerate(over["deliveries"], start=1):
@@ -36,7 +34,7 @@ def main():
 
             score = f"{total_runs}/{wickets_lost}"
             print(f"{number:>8}  {runs_added:>10}  {score:>7}  {legal_balls:>11}")
-
+    print(f'Final score: {total_runs}/{wickets_lost} in {legal_balls // 6}.{legal_balls % 6} overs')
 
 if __name__ == "__main__":
     main()
