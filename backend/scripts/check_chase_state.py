@@ -1,37 +1,62 @@
-# Count IPL chases that reached a specific runs, balls, and wickets situation.
+# Count IPL chases that reached a configurable runs, balls, and wickets situation.
 
+import argparse
 import csv
 from pathlib import Path
 
 
 def main() -> None:
     project_root = Path(__file__).resolve().parents[2]
-    csv_path = project_root / "data" / "processed" / "chases_sample.csv"
-    target_state = ("60", "36", "5")
+    sample_path = project_root / "data" / "processed" / "chases_sample.csv"
 
-    matches = {}
-    with csv_path.open(encoding="utf-8", newline="") as csv_file:
-        for row in csv.DictReader(csv_file):
-            state = (
-                row["Runs Needed"],
-                row["Balls Left"],
-                row["Wickets in hand"],
-            )
-            if state == target_state:
-                matches[row["Match ID"]] = row["Chasing team won"]
+    parser = argparse.ArgumentParser(description="Count chases at a given state.")
+    parser.add_argument("--runs-needed", type=int, default=60)
+    parser.add_argument("--balls-left", type=int, default=36)
+    parser.add_argument("--wickets-in-hand", type=int, default=5)
+    parser.add_argument("--csv-path", type=Path, default=sample_path)
+    args = parser.parse_args()
 
-    print(f"Matching chases: {len(matches)}")
+    if args.runs_needed < 0:
+        parser.error("--runs-needed must be zero or greater.")
+    if not 0 <= args.balls_left <= 120:
+        parser.error("--balls-left must be between 0 and 120.")
+    if not 0 <= args.wickets_in_hand <= 10:
+        parser.error("--wickets-in-hand must be between 0 and 10.")
+    if not args.csv_path.is_file():
+        parser.error(f"CSV file not found: {args.csv_path}")
 
-    decided_outcomes = [
-        outcome for outcome in matches.values() if outcome in {"0", "1"}
-    ]
-    if not decided_outcomes:
-        print("Insufficient data to estimate a win probability.")
-        return
+    # target_state = (
+    #     str(args.runs_needed),
+    #     str(args.balls_left),
+    #     str(args.wickets_in_hand),
+    # )
+    # state_columns = ("Runs Needed", "Balls Left", "Wickets in hand")
+    # required_columns = {*state_columns, "Match ID", "Chasing team won"}
 
-    wins = decided_outcomes.count("1")
-    print(f"Observed win rate: {wins / len(decided_outcomes):.2%}")
-    print(f"Chasing-team wins: {wins} of {len(decided_outcomes)} decided matches")
+    # matches = {}
+    # with args.csv_path.open(encoding="utf-8", newline="") as csv_file:
+    #     reader = csv.DictReader(csv_file)
+    #     missing_columns = required_columns.difference(reader.fieldnames or [])
+    #     if missing_columns:
+    #         parser.error(f"CSV is missing columns: {', '.join(sorted(missing_columns))}")
+
+    #     for row in reader:
+    #         state = tuple(row[column] for column in state_columns)
+    #         if state == target_state:
+    #             matches[row["Match ID"]] = row["Chasing team won"]
+
+    # print(f"Matching chases: {len(matches)}")
+
+    # decided_outcomes = [
+    #     outcome for outcome in matches.values() if outcome in {"0", "1"}
+    # ]
+    # if not decided_outcomes:
+    #     print("Insufficient data to estimate a win probability.")
+    #     return
+
+    # wins = decided_outcomes.count("1")
+    # print(f"Observed win rate: {wins / len(decided_outcomes):.2%}")
+    # print(f"Chasing-team wins: {wins} of {len(decided_outcomes)} decided matches")
 
 
 if __name__ == "__main__":
