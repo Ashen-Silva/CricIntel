@@ -50,6 +50,7 @@ def main() -> None:
     decided_outcomes = [
         outcome for outcome in matches.values() if outcome in {"0", "1"}
     ]
+    print(len(decided_outcomes))
     if not decided_outcomes:
         print("Insufficient data to estimate a win probability.")
         return
