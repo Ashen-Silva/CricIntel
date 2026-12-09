@@ -22,7 +22,13 @@ def build_chase_rows(chase: dict) -> list[dict]:
         for number, delivery in enumerate(over["deliveries"], start=1):
             runs_added = delivery["runs"]["total"]
             total_runs += runs_added
-            wickets_lost += len(delivery.get("wickets", []))
+            wicket_kinds = [
+                wicket["kind"] for wicket in delivery.get("wickets", [])
+            ]
+            wickets_lost += sum(kind != "retired hurt" for kind in wicket_kinds)
+            bowler_wickets = sum(
+                kind in BOWLER_WICKET_KINDS for kind in wicket_kinds
+            )
 
             extras = delivery.get("extras", {})
             if "wides" not in extras and "noballs" not in extras:
