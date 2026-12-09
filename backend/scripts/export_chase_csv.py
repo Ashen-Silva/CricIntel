@@ -26,6 +26,7 @@ def write_chase_csv(
         "Runs Needed",
         "Balls Left",
         "Wickets in hand",
+        "Chase status",
         "Chasing team won",
     ]
 
