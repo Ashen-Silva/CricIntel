@@ -1,5 +1,14 @@
 # Calculate the running score and chase state after each delivery.
 
+BOWLER_WICKET_KINDS = {
+    "bowled",
+    "caught",
+    "caught and bowled",
+    "lbw",
+    "stumped",
+    "hit wicket",
+}
+
 def build_chase_rows(chase: dict) -> list[dict]:
     target_runs = chase["target"]["runs"]
     scheduled_balls = chase["target"]["overs"] * 6
