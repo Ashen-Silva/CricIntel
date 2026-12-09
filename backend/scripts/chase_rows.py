@@ -38,6 +38,16 @@ def build_chase_rows(chase: dict) -> list[dict]:
             runs_needed = max(0, target_runs - total_runs)
             balls_left = scheduled_balls - legal_balls
             wickets_in_hand = 10 - wickets_lost
+
+            if runs_needed == 0:
+                chase_status = "Target reached"
+            elif wickets_in_hand == 0:
+                chase_status = "All out"
+            elif balls_left == 0:
+                chase_status = "Balls exhausted"
+            else:
+                chase_status = "In progress"
+
             rows.append(
                 {
                     "Over": over_number,
@@ -54,6 +64,7 @@ def build_chase_rows(chase: dict) -> list[dict]:
                     "Runs Needed": runs_needed,
                     "Balls Left": balls_left,
                     "Wickets in hand": wickets_in_hand,
+                    "Chase status": chase_status,
                 }
             )
     return rows
