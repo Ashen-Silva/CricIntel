@@ -30,20 +30,20 @@ class ChaseRowsTests(unittest.TestCase):
                 self.assertEqual(final_row["Legal balls"], balls)
                 self.assertEqual(final_row["Chase status"], status)
     
-        def test_wide_updates_score_without_using_a_ball(self):
-            match = load_ipl_match(ARCHIVE_PATH, "1082591")
-            rows = build_chase_rows(match["innings"][1])
+    def test_wide_updates_score_without_using_a_ball(self):
+        match = load_ipl_match(ARCHIVE_PATH, "1082591")
+        rows = build_chase_rows(match["innings"][1])
 
-            wide_index = next(
-                index
-                for index, row in enumerate(rows)
-                if row["Over"] == 3 and row["Delivery"] == 4
-            )
-            before_wide = rows[wide_index - 1]
-            after_wide = rows[wide_index]
+        wide_index = next(
+            index
+            for index, row in enumerate(rows)
+            if row["Over"] == 3 and row["Delivery"] == 4
+        )
+        before_wide = rows[wide_index - 1]
+        after_wide = rows[wide_index]
 
-            self.assertEqual(after_wide["Extra types"], "wides")
-            self.assertEqual(before_wide["Total runs"], 37)
-            self.assertEqual(after_wide["Total runs"], 38)
-            self.assertEqual(before_wide["Legal balls"], 21)
-            self.assertEqual(after_wide["Legal balls"], 21)
+        self.assertEqual(after_wide["Extra types"], "wides")
+        self.assertEqual(before_wide["Total runs"], 37)
+        self.assertEqual(after_wide["Total runs"], 38)
+        self.assertEqual(before_wide["Legal balls"], 21)
+        self.assertEqual(after_wide["Legal balls"], 21)
