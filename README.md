@@ -24,3 +24,20 @@ py -3.14 -m venv .venv
 ## Data source
 
 The project uses historical ball-by-ball data from [Cricsheet](https://cricsheet.org/), available under the [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/). The original IPL JSON archive is stored locally under `data/raw/`.
+
+### Archive snapshot
+
+This snapshot contains historical men's IPL ball-by-ball records from Cricsheet.
+
+| Field | Value |
+| --- | --- |
+| Source archive | [Cricsheet men's IPL JSON ZIP](https://cricsheet.org/downloads/ipl_male_json.zip) |
+| Local path | `data/raw/ipl_male_json.zip` |
+| Retrieved | December 7, 2026 |
+| Match JSON files | 1,243 |
+| Observed match dates | April 18, 2008 to May 31, 2026 |
+| Cricsheet JSON format version | `1.3.0` |
+| License | [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/) |
+| SHA-256 | `96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0b0b5f4c` |
+
+The match count and date range describe the contents of this ZIP before any eligibility filtering. The SHA-256 checksum identifies the exact archive used by the project.
