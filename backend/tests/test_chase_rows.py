@@ -29,3 +29,13 @@ class ChaseRowsTests(unittest.TestCase):
                 self.assertEqual(final_row["Wickets lost"], wickets)
                 self.assertEqual(final_row["Legal balls"], balls)
                 self.assertEqual(final_row["Chase status"], status)
+    
+    def test_wide_updates_score_without_using_a_ball(self):
+        match_id = "1082591"
+        match = load_ipl_match(ARCHIVE_PATH, match_id)
+        rows = build_chase_rows(match["innings"][1])
+
+        # Check that a wide ball does not increment the legal ball count
+        for row in rows:
+            if row["Event"] == "Wide":
+                self.assertEqual(row["Legal balls"], row["Legal balls"] - 1)
