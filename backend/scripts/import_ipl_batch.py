@@ -1,0 +1,91 @@
+# Check chase eligibility for four IPL matches before running a full import.
+
+from pathlib import Path
+
+from chase_rows import build_chase_rows
+from ipl_archive import load_ipl_match
+
+
+MATCH_IDS = ("1082591", "1082595", "1370353", "1082625")
+
+
+def classify_chase(match: dict) -> str:
+    info = match.get("info", {})
+    outcome = info.get("outcome", {})
+    innings = match.get("innings", [])
+
+    if outcome.get("result") in {"abandoned", "no result"}:
+        return "abandoned_or_no_result"
+
+    if (
+        outcome.get("result") == "tie"
+        or outcome.get("eliminator")
+        or any(innings_record.get("super_over") for innings_record in innings)
+    ):
+        return "tie_or_super_over"
+
+    chase = innings[1] if len(innings) >= 2 else {}
+    target = chase.get("target", {})
+    scheduled_overs = target.get("overs")
+    if outcome.get("method") in {"D/L", "DLS", "VJD"} or (
+        scheduled_overs is not None and scheduled_overs < 20
+    ):
+        return "shortened_or_revised_target"
+
+    winner = outcome.get("winner")
+    chasing_team = chase.get("team")
+    teams = info.get("teams", [])
+    target_runs = target.get("runs")
+    if (
+        not winner
+        or not chasing_team
+        or not teams
+        or not chase.get("overs")
+        or target_runs is None
+        or scheduled_overs is None
+    ):
+        return "missing_required_data"
+
+    if (
+        len(innings) != 2
+        or scheduled_overs != 20
+        or target_runs <= 0
+        or winner not in teams
+        or chasing_team not in teams
+        or outcome.get("method")
+    ):
+        return "unsupported_chase"
+
+    try:
+        rows = build_chase_rows(chase)
+    except KeyError:
+        return "missing_required_data"
+
+    if not rows:
+        return "missing_required_data"
+
+    final_row = rows[-1]
+    status = final_row["Chase status"]
+    if winner == chasing_team and status == "Target reached":
+        return "eligible"
+    if (
+        winner != chasing_team
+        and status in {"All out", "Balls exhausted"}
+        and final_row["Runs Needed"] > 1
+    ):
+        return "eligible"
+
+    return "unsupported_chase"
+
+
+def main() -> None:
+    project_root = Path(__file__).resolve().parents[2]
+    archive_path = project_root / "data" / "raw" / "ipl_male_json.zip"
+
+    for match_id in MATCH_IDS:
+        match = load_ipl_match(archive_path, match_id)
+        print(f"{match_id}: {classify_chase(match)}")
+
+
+if __name__ == "__main__":
+    main()
