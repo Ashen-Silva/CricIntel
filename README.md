@@ -71,3 +71,30 @@ For eligible matches, `Chasing team won` is `1` for a chasing-team win and `0` f
 | `1082595` | Eligible. The defending team won after the chase used all 120 legal balls. |
 | `1370353` | `shortened_or_revised_target`. The revised chase had a 15-over allowance. |
 | `1082625` | `tie_or_super_over`. Regulation play ended in a tie and an eliminator decided the match. |
+
+### Dataset tables
+
+The batch importer will write four related tables under `data/processed/`. Each table has a key that uniquely identifies a row and lets it link back to the source match.
+
+| Table | One row represents | Unique key | Main fields |
+| --- | --- | --- | --- |
+| `matches` | One IPL match | `match_id` | Match date, season, both team names, recorded winner, chase eligibility, exclusion reason, chasing-team win label |
+| `innings` | One recorded innings | `match_id`, `innings_number` | Batting team, scheduled overs when available, target runs when applicable |
+| `deliveries` | One recorded delivery | `match_id`, `innings_number`, `delivery_index` | Source over index, delivery number within the over, team runs added, extra types, dismissal types, whether the ball was legal |
+| `chase_states` | The chase situation immediately after one delivery | `match_id`, `innings_number`, `delivery_index` | Total runs, wickets lost, legal balls used, runs needed, balls left, wickets in hand, chase status |
+
+**Keys and numbering**
+
+- `match_id` comes from the Cricsheet JSON filename. Store it as text and use the same value in all four tables.
+- `innings_number` starts at `1`. The first regulation innings is `1` and the regulation chase is `2`.
+- `delivery_index` starts at `1` in each innings. It advances for every delivery record, including wides and no-balls.
+- Keep the source over index zero-based. The delivery number within an over starts at `1` and restarts with each over.
+- Each chase-state row uses the same key as the delivery that produced it.
+
+**Outcome labels**
+
+Store the chasing-team win label in `matches`. For an eligible chase, `1` means the chasing team won and `0` means the defending team won. Leave the label blank for excluded matches and record their primary exclusion reason.
+
+**Example**
+
+The key `(1082591, 2, 38)` links the 38th delivery record of the chase to its resulting chase state. At that point the score was 54/1 after 36 legal balls, leaving 154 runs needed from 84 balls with 9 wickets in hand.
