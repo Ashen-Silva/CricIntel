@@ -81,11 +81,53 @@ def classify_chase(match: dict) -> str:
 def main() -> None:
     project_root = Path(__file__).resolve().parents[2]
     archive_path = project_root / "data" / "raw" / "ipl_male_json.zip"
+    output_path = project_root / "data" / "processed" / "matches_pilot.csv"
+
+    fieldnames = [
+        "match_id",
+        "match_date",
+        "season",
+        "team_1",
+        "team_2",
+        "recorded_winner",
+        "chase_eligible",
+        "exclusion_reason",
+        "chasing_team_won",
+    ]
+    match_rows = []
 
     for match_id in MATCH_IDS:
         match = load_ipl_match(archive_path, match_id)
-        print(f"{match_id}: {classify_chase(match)}")
+        classification = classify_chase(match)
+        eligible = classification == "eligible"
 
+        info = match["info"]
+        team_1, team_2 = info["teams"]
+        winner = info.get("outcome", {}).get("winner")
+        win_label = None
+        if eligible:
+            chasing_team = match["innings"][1]["team"]
+            win_label = int(winner == chasing_team)
 
-if __name__ == "__main__":
-    main()
+        match_rows.append(
+            {
+                "match_id": match_id,
+                "match_date": info["dates"][0],
+                "season": info["season"],
+                "team_1": team_1,
+                "team_2": team_2,
+                "recorded_winner": winner,
+                "chase_eligible": int(eligible),
+                "exclusion_reason": "" if eligible else classification,
+                "chasing_team_won": win_label,
+            }
+        )
+        print(f"{match_id}: {classification}")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(match_rows)
+
+    print(f"Saved {len(match_rows)} match rows to {output_path}")
