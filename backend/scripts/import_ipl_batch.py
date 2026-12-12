@@ -198,5 +198,25 @@ def main() -> None:
 
     print(f"Saved {len(innings_rows)} innings rows to {innings_path}")
 
+    deliveries_path = output_path.with_name("deliveries_pilot.csv")
+    delivery_fieldnames = [
+        "match_id",
+        "innings_number",
+        "delivery_index",
+        "over_index",
+        "delivery_in_over",
+        "team_runs_added",
+        "extra_types",
+        "dismissal_types",
+        "is_legal_ball",
+    ]
+
+    with deliveries_path.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=delivery_fieldnames)
+        writer.writeheader()
+        writer.writerows(delivery_rows)
+
+    print(f"Saved {len(delivery_rows)} delivery rows to {deliveries_path}")
+
 if __name__ == "__main__":
     main()
