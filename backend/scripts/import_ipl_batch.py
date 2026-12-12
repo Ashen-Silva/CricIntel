@@ -236,5 +236,26 @@ def main() -> None:
 
     print(f"Saved {len(delivery_rows)} delivery rows to {deliveries_path}")
 
+    chase_states_path = output_path.with_name("chase_states_pilot.csv")
+    chase_state_fieldnames = [
+        "match_id",
+        "innings_number",
+        "delivery_index",
+        "total_runs",
+        "wickets_lost",
+        "legal_balls_used",
+        "runs_needed",
+        "balls_left",
+        "wickets_in_hand",
+        "chase_status",
+    ]
+
+    with chase_states_path.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=chase_state_fieldnames)
+        writer.writeheader()
+        writer.writerows(chase_state_rows)
+
+    print(f"Saved {len(chase_state_rows)} chase-state rows to {chase_states_path}")
+
 if __name__ == "__main__":
     main()
