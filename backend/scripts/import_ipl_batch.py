@@ -123,6 +123,7 @@ def main() -> None:
     ]
     match_rows = []
     innings_rows = []
+    delivery_rows = []
 
     for match_id in MATCH_IDS:
         match = load_ipl_match(archive_path, match_id)
@@ -167,6 +168,9 @@ def main() -> None:
                     "target_runs": target.get("runs"),
                     "is_super_over": int(is_super_over),
                 }
+            )
+            delivery_rows.extend(
+                build_delivery_rows(match_id, innings_number, innings_record)
             )
         print(f"{match_id}: {classification}")
 
