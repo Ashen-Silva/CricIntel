@@ -118,9 +118,25 @@ def discover_match_ids(archive_path: Path) -> list[str]:
     return sorted(match_ids, key=int)
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Import matches from the IPL archive.")
+    parser.add_argument("--all", action="store_true", help="Select all matches in the archive.")
+    parser.add_argument(
+        "--count-only",
+        action="store_true",
+        help="Print the selected match count and exit.",
+    )
+    args = parser.parse_args()
+
     project_root = Path(__file__).resolve().parents[2]
     archive_path = project_root / "data" / "raw" / "ipl_male_json.zip"
-    output_path = project_root / "data" / "processed" / "matches_pilot.csv"
+    match_ids = discover_match_ids(archive_path) if args.all else MATCH_IDS
+
+    print(f"Selected {len(match_ids):,} unique match IDs.")
+    if args.count_only:
+        return
+
+    suffix = "" if args.all else "_pilot"
+    output_path = project_root / "data" / "processed" / f"matches{suffix}.csv"
 
     fieldnames = [
         "match_id",
@@ -138,7 +154,7 @@ def main() -> None:
     delivery_rows = []
     chase_state_rows = []
 
-    for match_id in MATCH_IDS:
+    for match_id in match_ids:
         match = load_ipl_match(archive_path, match_id)
         classification = classify_chase(match)
         eligible = classification == "eligible"
@@ -211,7 +227,7 @@ def main() -> None:
         writer.writerows(match_rows)
 
     print(f"Saved {len(match_rows)} match rows to {output_path}")
-    innings_path = output_path.with_name("innings_pilot.csv")
+    innings_path = output_path.with_name(f"innings{suffix}.csv")
     innings_fieldnames = [
         "match_id",
         "innings_number",
@@ -228,7 +244,7 @@ def main() -> None:
 
     print(f"Saved {len(innings_rows)} innings rows to {innings_path}")
 
-    deliveries_path = output_path.with_name("deliveries_pilot.csv")
+    deliveries_path = output_path.with_name(f"deliveries{suffix}.csv")
     delivery_fieldnames = [
         "match_id",
         "innings_number",
@@ -248,7 +264,7 @@ def main() -> None:
 
     print(f"Saved {len(delivery_rows)} delivery rows to {deliveries_path}")
 
-    chase_states_path = output_path.with_name("chase_states_pilot.csv")
+    chase_states_path = output_path.with_name(f"chase_states{suffix}.csv")
     chase_state_fieldnames = [
         "match_id",
         "innings_number",
