@@ -150,3 +150,22 @@ def main() -> None:
         writer.writerows(match_rows)
 
     print(f"Saved {len(match_rows)} match rows to {output_path}")
+    innings_path = output_path.with_name("innings_pilot.csv")
+    innings_fieldnames = [
+        "match_id",
+        "innings_number",
+        "batting_team",
+        "scheduled_overs",
+        "target_runs",
+        "is_super_over",
+    ]
+
+    with innings_path.open("w", encoding="utf-8", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=innings_fieldnames)
+        writer.writeheader()
+        writer.writerows(innings_rows)
+
+    print(f"Saved {len(innings_rows)} innings rows to {innings_path}")
+
+if __name__ == "__main__":
+    main()
