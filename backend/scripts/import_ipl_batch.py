@@ -106,6 +106,16 @@ def build_delivery_rows(
 
     return rows
 
+def discover_match_ids(archive_path: Path) -> list[str]:
+    with ZipFile(archive_path) as archive:
+        match_ids = {
+            filename.removesuffix(".json")
+            for filename in archive.namelist()
+            if filename.endswith(".json")
+            and filename.removesuffix(".json").isdigit()
+        }
+
+    return sorted(match_ids, key=int)
 
 def main() -> None:
     project_root = Path(__file__).resolve().parents[2]
