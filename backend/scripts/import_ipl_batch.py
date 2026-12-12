@@ -124,6 +124,7 @@ def main() -> None:
     match_rows = []
     innings_rows = []
     delivery_rows = []
+    chase_state_rows = []
 
     for match_id in MATCH_IDS:
         match = load_ipl_match(archive_path, match_id)
@@ -173,6 +174,23 @@ def main() -> None:
                 build_delivery_rows(match_id, innings_number, innings_record)
             )
         print(f"{match_id}: {classification}")
+        if eligible:
+            chase = match["innings"][1]
+            for row in build_chase_rows(chase):
+                chase_state_rows.append(
+                    {
+                        "match_id": match_id,
+                        "innings_number": 2,
+                        "delivery_index": row["Delivery index"],
+                        "total_runs": row["Total runs"],
+                        "wickets_lost": row["Wickets lost"],
+                        "legal_balls_used": row["Legal balls"],
+                        "runs_needed": row["Runs Needed"],
+                        "balls_left": row["Balls Left"],
+                        "wickets_in_hand": row["Wickets in hand"],
+                        "chase_status": row["Chase status"],
+                    }
+                )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8", newline="") as csv_file:
