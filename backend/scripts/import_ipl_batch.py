@@ -95,6 +95,7 @@ def main() -> None:
         "chasing_team_won",
     ]
     match_rows = []
+    innings_rows = []
 
     for match_id in MATCH_IDS:
         match = load_ipl_match(archive_path, match_id)
@@ -122,6 +123,24 @@ def main() -> None:
                 "chasing_team_won": win_label,
             }
         )
+        for innings_number, innings_record in enumerate(match["innings"], start=1):
+            target = innings_record.get("target", {})
+            is_super_over = bool(innings_record.get("super_over"))
+            scheduled_overs = target.get("overs")
+
+            if scheduled_overs is None and not is_super_over:
+                scheduled_overs = info.get("overs")
+
+            innings_rows.append(
+                {
+                    "match_id": match_id,
+                    "innings_number": innings_number,
+                    "batting_team": innings_record["team"],
+                    "scheduled_overs": scheduled_overs,
+                    "target_runs": target.get("runs"),
+                    "is_super_over": int(is_super_over),
+                }
+            )
         print(f"{match_id}: {classification}")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
