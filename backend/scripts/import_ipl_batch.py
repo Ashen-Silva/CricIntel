@@ -77,6 +77,33 @@ def classify_chase(match: dict) -> str:
 
     return "unsupported_chase"
 
+def build_delivery_rows(
+    match_id: str, innings_number: int, innings_record: dict
+) -> list[dict]:
+    rows = []
+
+    for over in innings_record["overs"]:
+        for delivery_in_over, delivery in enumerate(over["deliveries"], start=1):
+            extras = delivery.get("extras", {})
+            wickets = delivery.get("wickets", [])
+            is_legal_ball = "wides" not in extras and "noballs" not in extras
+
+            rows.append(
+                {
+                    "match_id": match_id,
+                    "innings_number": innings_number,
+                    "delivery_index": len(rows) + 1,
+                    "over_index": over["over"],
+                    "delivery_in_over": delivery_in_over,
+                    "team_runs_added": delivery["runs"]["total"],
+                    "extra_types": ", ".join(extras),
+                    "dismissal_types": ", ".join(wicket["kind"] for wicket in wickets),
+                    "is_legal_ball": int(is_legal_ball),
+                }
+            )
+
+    return rows
+
 
 def main() -> None:
     project_root = Path(__file__).resolve().parents[2]
