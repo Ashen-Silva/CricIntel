@@ -1,5 +1,6 @@
 # Check chase eligibility for four IPL matches before running a full import.
 import argparse
+from collections import Counter
 import csv
 from pathlib import Path
 from zipfile import ZipFile
@@ -284,6 +285,21 @@ def main() -> None:
         writer.writerows(chase_state_rows)
 
     print(f"Saved {len(chase_state_rows)} chase-state rows to {chase_states_path}")
+
+    eligible_count = sum(row["chase_eligible"] for row in match_rows)
+    exclusion_counts = Counter(
+        row["exclusion_reason"] for row in match_rows if not row["chase_eligible"]
+    )
+    excluded_count = sum(exclusion_counts.values())
+
+    print("\nImport summary")
+    print(f"Matches selected: {len(match_ids):,}")
+    print(f"Matches exported: {len(match_rows):,}")
+    print(f"Eligible chases: {eligible_count:,}")
+    print(f"Excluded matches: {excluded_count:,}")
+
+    for reason, count in sorted(exclusion_counts.items()):
+        print(f"  {reason}: {count:,}")
 
 if __name__ == "__main__":
     main()
