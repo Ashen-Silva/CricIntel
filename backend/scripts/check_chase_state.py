@@ -14,6 +14,7 @@ def main() -> None:
     parser.add_argument("--balls-left", type=int, default=36)
     parser.add_argument("--wickets-in-hand", type=int, default=5)
     parser.add_argument("--csv-path", type=Path, default=sample_path)
+    parser.add_argument("--matches-path", type=Path)
     args = parser.parse_args()
 
     if args.runs_needed < 0:
