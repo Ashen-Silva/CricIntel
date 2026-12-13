@@ -31,8 +31,30 @@ def main() -> None:
         str(args.balls_left),
         str(args.wickets_in_hand),
     )
-    state_columns = ("Runs Needed", "Balls Left", "Wickets in hand")
-    required_columns = {*state_columns, "Match ID", "Chasing team won"}
+    outcomes_by_match = None
+    if args.matches_path is None:
+        state_columns = ("Runs Needed", "Balls Left", "Wickets in hand")
+        match_id_column = "Match ID"
+        required_columns = {*state_columns, match_id_column, "Chasing team won"}
+    else:
+        if not args.matches_path.is_file():
+            parser.error(f"Matches CSV not found: {args.matches_path}")
+
+        with args.matches_path.open(encoding="utf-8", newline="") as matches_file:
+            reader = csv.DictReader(matches_file)
+            missing = {"match_id", "chasing_team_won"}.difference(
+                reader.fieldnames or []
+            )
+            if missing:
+                parser.error(f"Matches CSV is missing columns: {', '.join(sorted(missing))}")
+
+            outcomes_by_match = {
+                row["match_id"]: row["chasing_team_won"] for row in reader
+            }
+
+        state_columns = ("runs_needed", "balls_left", "wickets_in_hand")
+        match_id_column = "match_id"
+        required_columns = {*state_columns, match_id_column}
 
     matches = {}
     with args.csv_path.open(encoding="utf-8", newline="") as csv_file:
