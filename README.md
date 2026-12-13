@@ -98,3 +98,14 @@ Store the chasing-team win label in `matches`. For an eligible chase, `1` means 
 **Example**
 
 The key `(1082591, 2, 38)` links the 38th delivery record of the chase to its resulting chase state. At that point the score was 54/1 after 36 legal balls, leaving 154 runs needed from 84 balls with 9 wickets in hand.
+
+### Reproduce the full import
+
+Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\import_ipl_batch.py --all
+.\backend\scripts\check_import_repeatability.ps1
+```
+
+The full importer writes `matches.csv`, `innings.csv`, `deliveries.csv`, and `chase_states.csv` under `data/processed/`. For this archive snapshot, the summary reports 1,243 exported matches, 1,179 eligible chases, and 64 exclusions. The repeatability check runs two full imports and verifies that all four CSV hashes and both summaries match.
