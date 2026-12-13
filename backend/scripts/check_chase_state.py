@@ -66,7 +66,14 @@ def main() -> None:
         for row in reader:
             state = tuple(row[column] for column in state_columns)
             if state == target_state:
-                matches[row["Match ID"]] = row["Chasing team won"]
+                match_id = row[match_id_column]
+                if outcomes_by_match is None:
+                    outcome = row["Chasing team won"]
+                else:
+                    if match_id not in outcomes_by_match:
+                        parser.error(f"Match {match_id} is missing from the matches CSV.")
+                    outcome = outcomes_by_match[match_id]
+                matches[match_id] = outcome
 
     print(f"Matching chases: {len(matches)}")
 
