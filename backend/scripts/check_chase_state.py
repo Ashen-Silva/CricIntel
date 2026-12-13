@@ -80,7 +80,7 @@ def main() -> None:
     decided_outcomes = [
         outcome for outcome in matches.values() if outcome in {"0", "1"}
     ]
-    print(len(decided_outcomes))
+    print(f"Decided matches: {len(decided_outcomes)}")
     if not decided_outcomes:
         print("Insufficient data to estimate a win probability.")
         return
@@ -88,6 +88,7 @@ def main() -> None:
     wins = decided_outcomes.count("1")
     print(f"Observed win rate: {wins / len(decided_outcomes):.2%}")
     print(f"Chasing-team wins: {wins} of {len(decided_outcomes)} decided matches")
+    print(f"Chasing-team losses: {len(decided_outcomes) - wins}")
 
 
 if __name__ == "__main__":
