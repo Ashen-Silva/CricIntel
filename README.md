@@ -109,3 +109,19 @@ Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-sn
 ```
 
 The full importer writes `matches.csv`, `innings.csv`, `deliveries.csv`, and `chase_states.csv` under `data/processed/`. For this archive snapshot, the summary reports 1,243 exported matches, 1,179 eligible chases, and 64 exclusions. The repeatability check runs two full imports and verifies that all four CSV hashes and both summaries match.
+
+### Chase-state coverage
+
+Measure exact and nearby coverage with:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\measure_chase_coverage.py
+```
+
+For the archived eligible dataset, the 60/36/5 state has 1 distinct match: 0 wins and 1 loss. The defined nearby comparison groups are:
+
+| Group | Runs needed | Balls left | Wickets in hand | Observations | Distinct matches | Wins | Losses |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Exact | 60 | 36 | 5 | 1 | 1 | 0 | 1 |
+| Narrow | 55-65 | 30-42 | 4-6 | 1,059 | 204 | 79 | 125 |
+| Broad | 50-70 | 24-48 | 3-7 | 6,147 | 579 | 252 | 327 |
