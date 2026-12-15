@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 from chase_rows import build_chase_rows
 from ipl_archive import load_ipl_match
+from measure_chase_coverage import format_coverage_report
 
 
 MATCH_IDS = ("1082591", "1082595", "1370353", "1082625")
@@ -300,6 +301,14 @@ def main() -> None:
 
     for reason, count in sorted(exclusion_counts.items()):
         print(f"  {reason}: {count:,}")
+
+    outcomes = {
+        row["match_id"]: row["chasing_team_won"]
+        for row in match_rows
+    }
+    print()
+    for line in format_coverage_report(chase_state_rows, outcomes):
+        print(line)
 
 if __name__ == "__main__":
     main()
