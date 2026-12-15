@@ -1,3 +1,5 @@
+# Formats a chase as a readable table and prints the final score in the terminal.
+
 # Print the chase table and final score in the terminal.
 
 def print_chase(chasing_team: str, target_runs: int, rows: list[dict]) -> None:

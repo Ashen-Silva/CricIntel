@@ -1,3 +1,5 @@
+# Combines the two-match CSV exports into chases_sample.csv for basic chase-state checking.
+
 # Combine two IPL chase exports into one sample dataset.
 
 import csv

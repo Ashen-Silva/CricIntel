@@ -1,3 +1,5 @@
+# Imports match, innings, delivery, and chase-state data from the archive, applies eligibility rules, and prints import and chase coverage summaries.
+
 # Check chase eligibility for four IPL matches before running a full import.
 import argparse
 from collections import Counter

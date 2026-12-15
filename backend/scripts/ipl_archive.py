@@ -1,3 +1,5 @@
+#Opens the Cricsheet ZIP and loads a match’s JSON data by match ID.
+
 # Load one IPL match by ID from the Cricsheet ZIP.
 
 import json

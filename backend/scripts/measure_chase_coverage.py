@@ -1,3 +1,5 @@
+# Calculates exact and nearby-state coverage around 60/36/5, counting observations and outcomes without counting a match twice.
+
 # Measure exact and nearby chase-state coverage in the IPL dataset.
 
 import argparse

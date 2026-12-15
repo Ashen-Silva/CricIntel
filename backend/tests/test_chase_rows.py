@@ -1,3 +1,5 @@
+# Tests real-match final totals, terminal statuses, and how wides affect runs and legal-ball counts.
+
 # Check chase totals and completion statuses using real IPL matches.
 
 from pathlib import Path

@@ -1,3 +1,5 @@
+# Reconstructs chase progress after every delivery, including runs, wickets, legal balls, runs needed, balls left, and chase completion status.
+
 # Calculate the running score and chase state after each delivery.
 
 BOWLER_WICKET_KINDS = {

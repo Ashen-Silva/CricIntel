@@ -1,3 +1,5 @@
+# Runs the full archive importer twice and verifies matching CSV contents and import summaries.
+
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path

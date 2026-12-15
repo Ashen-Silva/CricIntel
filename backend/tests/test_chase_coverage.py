@@ -1,3 +1,5 @@
+# Tests distinct-match counting, win/loss totals, and exact/narrow/broad coverage-report formatting.
+
 # Verify exact and nearby chase-state coverage calculations.
 
 import unittest

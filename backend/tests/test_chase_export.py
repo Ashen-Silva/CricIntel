@@ -1,3 +1,5 @@
+# Tests that chase CSV exports contain correct chasing-team win or loss labels.
+
 # Verify the outcome labels written by the IPL CSV exporter.
 
 import csv

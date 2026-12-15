@@ -1,3 +1,5 @@
+# Writes one-match chase rows and the chasing-team outcome to a structured CSV file.
+
 # Write delivery rows and the chasing team's result to a CSV file.
 
 import csv

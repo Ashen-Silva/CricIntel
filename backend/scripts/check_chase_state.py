@@ -1,3 +1,5 @@
+# Counts matches reaching a configurable runs/balls/wickets state and reports distinct matches, wins, losses, and win rate.
+
 # Count IPL chases that reached a configurable runs, balls, and wickets situation.
 
 import argparse

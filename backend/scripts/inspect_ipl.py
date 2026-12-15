@@ -1,4 +1,6 @@
-# Run the IPL chase inspector and optionally export the results to CSV.
+#Command-line entry point for inspecting one IPL chase. It prints chase details and optionally exports them to CSV.
+# 
+# # Run the IPL chase inspector and optionally export the results to CSV.
 
 import argparse
 from pathlib import Path
