@@ -1,0 +1,167 @@
+{
+  "model_version": "chase-logistic-v1",
+  "baseline": {
+    "selected_group": "narrow",
+    "training_match_support": {
+      "matches": 138,
+      "wins": 51,
+      "losses": 87,
+      "win_rate": 0.3695652173913043
+    },
+    "win_probability": 0.3695652173913043
+  },
+  "evaluation": {
+    "split": "test",
+    "distinct_matches": 177,
+    "wins": 100,
+    "losses": 77,
+    "observation_count": 20146
+  },
+  "comparison": {
+    "overall": {
+      "baseline": {
+        "observations": 20146,
+        "brier_score": 0.2774759848568587,
+        "log_loss": 0.7498073717943482
+      },
+      "logistic": {
+        "observations": 20146,
+        "brier_score": 0.144717641717497,
+        "log_loss": 0.45424397447681186
+      }
+    },
+    "calibration": {
+      "baseline": [
+        {
+          "probability_bin": "0.3-0.4",
+          "observations": 20146,
+          "mean_predicted_probability": 0.3695652173913043,
+          "observed_win_rate": 0.5401072173136107,
+          "limited_support": false
+        }
+      ],
+      "logistic": [
+        {
+          "probability_bin": "0.0-0.1",
+          "observations": 5586,
+          "mean_predicted_probability": 0.04029303868184041,
+          "observed_win_rate": 0.08718224131757966,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.1-0.2",
+          "observations": 2420,
+          "mean_predicted_probability": 0.1438660925933157,
+          "observed_win_rate": 0.2793388429752066,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.2-0.3",
+          "observations": 1591,
+          "mean_predicted_probability": 0.24848429378310907,
+          "observed_win_rate": 0.45883092394720304,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.3-0.4",
+          "observations": 1496,
+          "mean_predicted_probability": 0.34905115742422804,
+          "observed_win_rate": 0.5955882352941176,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.4-0.5",
+          "observations": 1195,
+          "mean_predicted_probability": 0.45171970882461304,
+          "observed_win_rate": 0.6485355648535565,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.5-0.6",
+          "observations": 1202,
+          "mean_predicted_probability": 0.5498286786798915,
+          "observed_win_rate": 0.7903494176372712,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.6-0.7",
+          "observations": 1168,
+          "mean_predicted_probability": 0.6528900038074004,
+          "observed_win_rate": 0.9066780821917808,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.7-0.8",
+          "observations": 1636,
+          "mean_predicted_probability": 0.7534172900693135,
+          "observed_win_rate": 0.9511002444987775,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.8-0.9",
+          "observations": 2120,
+          "mean_predicted_probability": 0.8514431783916594,
+          "observed_win_rate": 0.9830188679245283,
+          "limited_support": false
+        },
+        {
+          "probability_bin": "0.9-1.0",
+          "observations": 1732,
+          "mean_predicted_probability": 0.9485270206236673,
+          "observed_win_rate": 0.9659353348729792,
+          "limited_support": false
+        }
+      ]
+    },
+    "stages": {
+      "opening": {
+        "baseline": {
+          "observations": 8862,
+          "brier_score": 0.28326238620408967,
+          "log_loss": 0.7616539649894721
+        },
+        "logistic": {
+          "observations": 8862,
+          "brier_score": 0.19299471376652572,
+          "log_loss": 0.5911526723810099
+        }
+      },
+      "middle": {
+        "baseline": {
+          "observations": 4311,
+          "brier_score": 0.28090086072512443,
+          "log_loss": 0.7568191756289641
+        },
+        "logistic": {
+          "observations": 4311,
+          "brier_score": 0.12683588451664396,
+          "log_loss": 0.39977816080308753
+        }
+      },
+      "death": {
+        "baseline": {
+          "observations": 4184,
+          "brier_score": 0.2778620146240787,
+          "log_loss": 0.7505976967889415
+        },
+        "logistic": {
+          "observations": 4184,
+          "brier_score": 0.09761156073289116,
+          "log_loss": 0.32195884863950147
+        }
+      },
+      "final": {
+        "baseline": {
+          "observations": 2789,
+          "brier_score": 0.25321679620382803,
+          "log_loss": 0.7001411419615782
+        },
+        "logistic": {
+          "observations": 2789,
+          "brier_score": 0.0896257398293561,
+          "log_loss": 0.3018589649478514
+        }
+      }
+    }
+  }
+}
