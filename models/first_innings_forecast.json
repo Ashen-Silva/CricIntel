@@ -1,0 +1,76 @@
+{
+  "model_version": "first-innings-linear-v1",
+  "target": "final first-innings total",
+  "features": [
+    "legal_balls_used",
+    "wickets_lost",
+    "current_runs"
+  ],
+  "estimator": "Ridge",
+  "preprocessing": "StandardScaler fitted on training observations",
+  "settings": {
+    "alpha": 1.0
+  },
+  "checkpoints_balls": [
+    36,
+    60,
+    90
+  ],
+  "training_observations": 2475,
+  "test_observations": 530,
+  "test_matches": 177,
+  "overall": {
+    "matches": 177,
+    "baseline": {
+      "observations": 530,
+      "mae": 22.989937106918237,
+      "rmse": 30.18265152086855
+    },
+    "model": {
+      "observations": 530,
+      "mae": 19.763252157053856,
+      "rmse": 25.235133774457395
+    }
+  },
+  "by_checkpoint": {
+    "36": {
+      "matches": 177,
+      "baseline": {
+        "observations": 177,
+        "mae": 32.35216572504708,
+        "rmse": 40.438998722797876
+      },
+      "model": {
+        "observations": 177,
+        "mae": 26.586867623892278,
+        "rmse": 32.041382522582815
+      }
+    },
+    "60": {
+      "matches": 177,
+      "baseline": {
+        "observations": 177,
+        "mae": 22.649717514124294,
+        "rmse": 28.191135361924506
+      },
+      "model": {
+        "observations": 177,
+        "mae": 20.997828019625896,
+        "rmse": 25.74722087518854
+      }
+    },
+    "90": {
+      "matches": 176,
+      "baseline": {
+        "observations": 176,
+        "mae": 13.916666666666664,
+        "rmse": 17.30519277470485
+      },
+      "model": {
+        "observations": 176,
+        "mae": 11.659275649635374,
+        "rmse": 14.78184784401704
+      }
+    }
+  }
+}
