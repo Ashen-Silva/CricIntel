@@ -1,0 +1,31 @@
+{
+  "model_version": "chase-logistic-v1",
+  "task": "Chasing-team win probability",
+  "target": "chasing_team_won",
+  "features": [
+    "runs_needed",
+    "balls_left",
+    "wickets_in_hand"
+  ],
+  "preprocessing": "StandardScaler fitted on training observations",
+  "estimator": "LogisticRegression",
+  "settings": {
+    "solver": "lbfgs",
+    "alpha": 1.0,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "excluded_chase_states": [
+    "Target reached",
+    "Balls exhausted",
+    "All out"
+  ],
+  "training_split": {
+    "match_count": 825,
+    "observation_count": 95136,
+    "date_range": [
+      "2008-04-18",
+      "2021-10-13"
+    ]
+  }
+}
