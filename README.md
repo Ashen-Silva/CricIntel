@@ -159,3 +159,24 @@ An exact-state rate is considered too sparse when it has fewer than 30 training 
 | Broad | 50-70 / 24-48 / 3-7 | 406 | 170 | 236 | 41.87% |
 
 The validation selection cohort contained 39 narrow-window matches (15 wins, 24 losses). The narrow estimate's validation Brier score was 0.2369, compared with 0.2378 for broad, so the narrow baseline is selected. Its reported estimate is 36.96%, supported by 138 training matches. Validation scores are used only to select the comparison window; final held-out evaluation belongs to the later model-comparison task.
+
+### First chase logistic model
+
+Install the model dependency and train the first in-progress chase model:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
+```
+
+The model uses `runs_needed`, `balls_left`, and `wickets_in_hand` from each non-terminal
+chase-state row. It excludes target reached, balls exhausted, and all-out terminal rows,
+so the features contain only information available at the prediction point. The chasing
+team outcome remains the target. `StandardScaler` and logistic regression are fitted only
+on the 825 training matches, with no validation or test data used.
+
+The command writes `models/chase_win_probability.joblib` and
+`models/chase_win_probability.json`. The training run produced 95,136 in-progress
+observations and a training-model probability of 30.06% at 60 runs needed, 36 balls left,
+and five wickets in hand. This value is not a held-out estimate and will be evaluated
+against the baseline in the next roadmap task.
