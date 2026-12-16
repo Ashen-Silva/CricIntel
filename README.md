@@ -180,3 +180,30 @@ The command writes `models/chase_win_probability.joblib` and
 observations and a training-model probability of 30.06% at 60 runs needed, 36 balls left,
 and five wickets in hand. This value is not a held-out estimate and will be evaluated
 against the baseline in the next roadmap task.
+
+### Baseline and logistic-model comparison
+
+Compare the selected training-derived baseline with the logistic model on the untouched
+test split:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
+```
+
+The comparison uses 177 test matches and 20,146 in-progress observations. The selected
+narrow baseline remains 36.96%, supported by 138 training matches. It scored 0.2775
+Brier and 0.7498 log loss on the test observations. The logistic model scored 0.1447
+Brier and 0.4542 log loss.
+
+| Chase stage | Balls left | Baseline Brier | Logistic Brier | Baseline log loss | Logistic log loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Opening | 72+ | 0.2833 | 0.1930 | 0.7617 | 0.5912 |
+| Middle | 48-71 | 0.2809 | 0.1268 | 0.7568 | 0.3998 |
+| Death | 24-47 | 0.2779 | 0.0976 | 0.7506 | 0.3220 |
+| Final | 0-23 | 0.2532 | 0.0896 | 0.7001 | 0.3019 |
+
+The logistic model was selected because it materially improved both scoring metrics and
+provided useful state-dependent calibration. Calibration buckets and stage metrics are
+saved with the comparison in `models/chase_model_comparison.json`. This is an
+observation-level held-out check: repeated states from the same match are retained rather
+than treated as independent matches.
