@@ -141,3 +141,21 @@ The script targets 70% training, 15% validation, and 15% testing by eligible mat
 | Training | 2008-04-18 to 2021-10-13 | 825 | 461 | 364 |
 | Validation | 2021-10-15 to 2024-04-16 | 177 | 85 | 92 |
 | Test | 2024-04-17 to 2026-05-31 | 177 | 100 | 77 |
+
+### Historical chase win-rate baseline
+
+After generating the match split file, run the training-only baseline:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
+```
+
+An exact-state rate is considered too sparse when it has fewer than 30 training matches. This is a practical support threshold, not a guarantee of statistical precision. When exact support is sparse, the script compares the pre-defined narrow and broad windows below. It estimates each rate from training matches and selects the window with the lower Brier score on the same validation matches that reached the narrow window. The test split is not used in fitting or selection.
+
+| Estimate | State range (runs / balls / wickets) | Training matches | Wins | Losses | Win rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Exact | 60 / 36 / 5 | 0 | 0 | 0 | Not estimable |
+| Narrow | 55-65 / 30-42 / 4-6 | 138 | 51 | 87 | 36.96% |
+| Broad | 50-70 / 24-48 / 3-7 | 406 | 170 | 236 | 41.87% |
+
+The validation selection cohort contained 39 narrow-window matches (15 wins, 24 losses). The narrow estimate's validation Brier score was 0.2369, compared with 0.2378 for broad, so the narrow baseline is selected. Its reported estimate is 36.96%, supported by 138 training matches. Validation scores are used only to select the comparison window; final held-out evaluation belongs to the later model-comparison task.
