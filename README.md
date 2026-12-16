@@ -125,3 +125,19 @@ For the archived eligible dataset, the 60/36/5 state has 1 distinct match: 0 win
 | Exact | 60 | 36 | 5 | 1 | 1 | 0 | 1 |
 | Narrow | 55-65 | 30-42 | 4-6 | 1,059 | 204 | 79 | 125 |
 | Broad | 50-70 | 24-48 | 3-7 | 6,147 | 579 | 252 | 327 |
+
+### Chronological model splits
+
+Create reproducible train, validation, and test assignments for eligible matches:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\create_date_splits.py
+```
+
+The script targets 70% training, 15% validation, and 15% testing by eligible match count. It assigns whole match dates together and places each split strictly after the previous one in time. Because matches on a date cannot be divided across splits, actual counts may differ slightly from the targets. The output is `data/processed/match_splits.csv`; it records each eligible match ID, date, split, and chasing-team outcome. The command reports each split's date range, match count, and outcome counts.
+
+| Split | Match dates | Matches | Chasing-team wins | Losses |
+| --- | --- | ---: | ---: | ---: |
+| Training | 2008-04-18 to 2021-10-13 | 825 | 461 | 364 |
+| Validation | 2021-10-15 to 2024-04-16 | 177 | 85 | 92 |
+| Test | 2024-04-17 to 2026-05-31 | 177 | 100 | 77 |
