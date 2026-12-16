@@ -23,7 +23,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 
 ## Phase 3 — Estimate win probability and forecast scores
 
-1. **Split matches by date.** Use older matches for training, a later period for validation, and the latest period for testing. Assign each whole match to one split so its deliveries stay together. Record the date boundaries and counts for each split.
+1. **Split matches by date (done).** Use older matches for training, a later period for validation, and the latest period for testing. Assign each whole match to one split so its deliveries stay together. Record the date boundaries and counts for each split.
 2. **Build the historical win-rate baseline.** Calculate the share of wins among eligible training matches that reached 60/36/5. If support is sparse, define a nearby-state rule using runs, balls, and wickets and choose its limits using training and validation data. Report the match count with every estimate.
 3. **Train a first win-probability model.** Fit logistic regression using runs needed, balls left, and wickets in hand. Use only information available at the point of prediction. Keep the final winner as the prediction target and fit any preprocessing using the training data.
 4. **Compare the baseline and model.** Evaluate both on the same held-out matches and record Brier score, log loss, and calibration. Check results at several stages of the chase and inspect where the model gives confident predictions with limited support. Record the reasons for choosing which model to serve.
