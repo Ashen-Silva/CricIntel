@@ -207,3 +207,28 @@ provided useful state-dependent calibration. Calibration buckets and stage metri
 saved with the comparison in `models/chase_model_comparison.json`. This is an
 observation-level held-out check: repeated states from the same match are retained rather
 than treated as independent matches.
+
+### First-innings score forecast
+
+Build and evaluate the current-run-rate baseline against a training-only linear forecast:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
+```
+
+The forecast uses legal balls used, wickets lost, and current runs at 6, 10, and 15 overs
+(36, 60, and 90 legal balls). It extrapolates the current-run-rate baseline to 120 legal
+balls and fits a standardized Ridge model only on training-split observations.
+
+The held-out test set contained 177 matches and 530 checkpoint observations.
+
+| Checkpoint | Matches | Baseline MAE | Model MAE | Baseline RMSE | Model RMSE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 36 balls | 177 | 32.35 | 26.59 | 40.44 | 32.04 |
+| 60 balls | 177 | 22.65 | 21.00 | 28.19 | 25.75 |
+| 90 balls | 176 | 13.92 | 11.66 | 17.31 | 14.78 |
+| Overall | 177 | 22.99 | 19.76 | 30.18 | 25.24 |
+
+The Ridge model outperformed the run-rate baseline overall and at every checkpoint.
+It is saved in `models/first_innings_forecast.joblib`, with reproducible metrics and
+feature metadata in `models/first_innings_forecast.json`.
