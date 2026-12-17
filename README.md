@@ -232,3 +232,24 @@ The held-out test set contained 177 matches and 530 checkpoint observations.
 The Ridge model outperformed the run-rate baseline overall and at every checkpoint.
 It is saved in `models/first_innings_forecast.joblib`, with reproducible metrics and
 feature metadata in `models/first_innings_forecast.json`.
+
+#### Forecast interval coverage
+
+The evaluation also calibrates symmetric 90% split-conformal intervals from absolute
+validation residuals, separately for each checkpoint. The later test split is used only
+to measure coverage. Interval bounds are not shown in the app: observed coverage fell
+short of the 90% target overall and at the 36- and 60-ball checkpoints.
+
+| Checkpoint | Test matches | Observed coverage | Mean interval width (runs) |
+| --- | ---: | ---: | ---: |
+| 36 balls | 177 | 82.49% | 87.03 |
+| 60 balls | 177 | 87.57% | 77.43 |
+| 90 balls | 176 | 90.91% | 49.14 |
+| Overall | 177 | 86.98% | 71.24 |
+
+The overall figure combines 530 checkpoint observations from 177 matches, so its
+observations are repeated within matches. This is enough to expose the current
+undercoverage, not to claim reliable coverage on future matches. Keep intervals out of
+the app until calibration and later-match coverage improve. The per-checkpoint
+calibration radii and observed results are recorded in
+`models/first_innings_forecast.json`; rerun the forecast command above to reproduce them.
