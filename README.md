@@ -135,6 +135,15 @@ the expected counts: 1,243 matches, 2,514 innings, 295,732 deliveries, and 137,2
 chase states. The second run completed with the same counts, confirming that the
 upserts preserve one row per source key.
 
+### Prediction API contract
+
+The request and response contract for chase probabilities and first-innings total
+forecasts is defined in
+[`backend/openapi.json`](backend/openapi.json). It documents supported 20-over
+conditions, forecast checkpoints, confirmed terminal results, model and dataset
+versions, training support, validation errors, unsupported conditions, and
+insufficient-evidence responses.
+
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
