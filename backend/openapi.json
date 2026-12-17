@@ -1,0 +1,568 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CricIntel Prediction API",
+    "version": "1.0.0",
+    "description": "Contract for historical IPL chase-win and first-innings score forecasts. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "/api/v1/chase/predict": {
+      "post": {
+        "operationId": "predictChaseWin",
+        "summary": "Estimate the chasing team's win probability",
+        "description": "Supports unrevised regulation chases with a 20-over allowance. A reached target, exhausted 120 legal balls, or all-out state is resolved by cricket rules without calling the probability model. If the target has been reached, that result takes precedence over other terminal fields.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChasePredictionRequest"
+              },
+              "examples": {
+                "inProgress": {
+                  "value": {
+                    "runs_needed": 60,
+                    "balls_left": 36,
+                    "wickets_in_hand": 5,
+                    "scheduled_overs": 20,
+                    "target_revised": false,
+                    "super_over": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prediction, confirmed terminal result, or valid state with insufficient model evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EstimatedChaseResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConfirmedChaseResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UnavailableChaseResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid state values or an unsupported match condition, such as a shortened, revised-target, or Super Over chase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "balls_left must be between 0 and 120.",
+                        "details": {
+                          "field": "balls_left"
+                        }
+                      }
+                    }
+                  },
+                  "unsupportedCondition": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_condition",
+                        "message": "The prediction model supports only unrevised 20-over regulation chases.",
+                        "details": {
+                          "field": "scheduled_overs",
+                          "supported_value": 20
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or dataset artifacts are unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "model_unavailable",
+                    "message": "The chase prediction model is not available."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/first-innings/forecast": {
+      "post": {
+        "operationId": "forecastFirstInningsTotal",
+        "summary": "Forecast a first-innings total",
+        "description": "Supports regulation 20-over first innings at the 36, 60, and 90 legal-ball checkpoints. An innings that is all out or has used 120 legal balls returns its confirmed total. Completed innings are resolved before checking model support.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FirstInningsForecastRequest"
+              },
+              "examples": {
+                "sixtyBallCheckpoint": {
+                  "value": {
+                    "current_runs": 82,
+                    "legal_balls_used": 60,
+                    "wickets_lost": 3,
+                    "scheduled_overs": 20,
+                    "super_over": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Forecast, confirmed completed-innings total, or valid state with insufficient model evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EstimatedForecastResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConfirmedForecastResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UnavailableForecastResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input or an unsupported condition, including a non-checkpoint in-progress state, shortened innings, or Super Over.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                },
+                "examples": {
+                  "invalidInput": {
+                    "value": {
+                      "error": {
+                        "code": "invalid_input",
+                        "message": "wickets_lost must be between 0 and 10.",
+                        "details": {
+                          "field": "wickets_lost"
+                        }
+                      }
+                    }
+                  },
+                  "unsupportedCheckpoint": {
+                    "value": {
+                      "error": {
+                        "code": "unsupported_condition",
+                        "message": "In-progress forecasts are available only after 36, 60, or 90 legal balls.",
+                        "details": {
+                          "field": "legal_balls_used",
+                          "supported_values": [
+                            36,
+                            60,
+                            90
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required model or dataset artifacts are unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "model_unavailable",
+                    "message": "The first-innings forecast model is not available."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChasePredictionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "runs_needed",
+          "balls_left",
+          "wickets_in_hand",
+          "scheduled_overs",
+          "target_revised",
+          "super_over"
+        ],
+        "properties": {
+          "runs_needed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Runs the chasing team still needs. Zero means the target has been reached."
+          },
+          "balls_left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Legal balls remaining in the innings."
+          },
+          "wickets_in_hand": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "scheduled_overs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Scheduled innings length. Only 20-over regulation chases are supported."
+          },
+          "target_revised": {
+            "type": "boolean",
+            "description": "Whether the target was revised during the match."
+          },
+          "super_over": {
+            "type": "boolean",
+            "description": "Whether this state belongs to a Super Over."
+          }
+        }
+      },
+      "FirstInningsForecastRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "current_runs",
+          "legal_balls_used",
+          "wickets_lost",
+          "scheduled_overs",
+          "super_over"
+        ],
+        "properties": {
+          "current_runs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "legal_balls_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120,
+            "description": "In-progress forecasts support checkpoints at 36, 60, and 90 legal balls. A completed innings may end earlier."
+          },
+          "wickets_lost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "scheduled_overs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Scheduled innings length. Only 20-over regulation innings are supported."
+          },
+          "super_over": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ModelSupport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "training_matches",
+          "training_observations"
+        ],
+        "properties": {
+          "training_matches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Number of distinct matches represented in training, when available."
+          },
+          "training_observations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of training state or checkpoint observations used to fit the model."
+          }
+        }
+      },
+      "EstimatedChaseResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "chasing_team_win_probability",
+          "model_version",
+          "dataset_version",
+          "support"
+        ],
+        "properties": {
+          "status": {
+            "const": "estimated"
+          },
+          "chasing_team_win_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "model_version": {
+            "const": "chase-logistic-v1"
+          },
+          "dataset_version": {
+            "type": "string",
+            "description": "Identifier for the Cricsheet archive snapshot used by the model."
+          },
+          "support": {
+            "$ref": "#/components/schemas/ModelSupport"
+          }
+        }
+      },
+      "ConfirmedChaseResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "chasing_team_win_probability",
+          "confirmed_result",
+          "model_version",
+          "dataset_version",
+          "support"
+        ],
+        "properties": {
+          "status": {
+            "const": "confirmed"
+          },
+          "chasing_team_win_probability": {
+            "type": "number",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "A rules-derived result: 1 for a chase reaching its target, 0 when the defense wins."
+          },
+          "confirmed_result": {
+            "type": "string",
+            "enum": [
+              "chasing_team_won",
+              "defending_team_won"
+            ]
+          },
+          "model_version": {
+            "const": "cricket-rules-v1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "support": {
+            "type": "null",
+            "description": "No model estimate is used for a confirmed terminal result."
+          }
+        }
+      },
+      "UnavailableChaseResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "reason",
+          "chasing_team_win_probability",
+          "model_version",
+          "dataset_version",
+          "support"
+        ],
+        "properties": {
+          "status": {
+            "const": "unavailable"
+          },
+          "reason": {
+            "const": "insufficient_evidence"
+          },
+          "chasing_team_win_probability": {
+            "type": "null"
+          },
+          "model_version": {
+            "const": "chase-logistic-v1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "support": {
+            "$ref": "#/components/schemas/ModelSupport"
+          }
+        }
+      },
+      "EstimatedForecastResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "predicted_final_total",
+          "model_version",
+          "dataset_version",
+          "support"
+        ],
+        "properties": {
+          "status": {
+            "const": "estimated"
+          },
+          "predicted_final_total": {
+            "type": "number",
+            "minimum": 0
+          },
+          "model_version": {
+            "const": "first-innings-linear-v1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "support": {
+            "$ref": "#/components/schemas/ModelSupport"
+          }
+        }
+      },
+      "ConfirmedForecastResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "confirmed_final_total",
+          "completion_reason",
+          "model_version",
+          "dataset_version",
+          "support"
+        ],
+        "properties": {
+          "status": {
+            "const": "confirmed"
+          },
+          "confirmed_final_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completion_reason": {
+            "type": "string",
+            "enum": [
+              "all_out",
+              "scheduled_balls_exhausted"
+            ]
+          },
+          "model_version": {
+            "const": "cricket-rules-v1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "support": {
+            "type": "null"
+          }
+        }
+      },
+      "UnavailableForecastResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "reason",
+          "predicted_final_total",
+          "model_version",
+          "dataset_version",
+          "support"
+        ],
+        "properties": {
+          "status": {
+            "const": "unavailable"
+          },
+          "reason": {
+            "const": "insufficient_evidence"
+          },
+          "predicted_final_total": {
+            "type": "null"
+          },
+          "model_version": {
+            "const": "first-innings-linear-v1"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "support": {
+            "$ref": "#/components/schemas/ModelSupport"
+          }
+        }
+      },
+      "ApiErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_input",
+                  "unsupported_condition",
+                  "model_unavailable"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
