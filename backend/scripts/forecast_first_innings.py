@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 CHECKPOINT_BALLS = (36, 60, 90)
 MODEL_VERSION = "first-innings-linear-v1"
+INTERVAL_COVERAGE = 0.9
 
 
 def read_split_assignments(splits_path: Path) -> dict[str, dict[str, str]]:
@@ -226,6 +228,95 @@ def forecast_metrics(actual: list[float], predicted: list[float]) -> dict:
     }
 
 
+def predict_forecast(row: dict, model: Pipeline) -> float:
+    return float(
+        model.predict(
+            [[
+                row["legal_balls_used"],
+                row["wickets_lost"],
+                row["current_runs"],
+            ]]
+        )[0]
+    )
+
+
+def absolute_error_quantile(
+    residuals: list[float], target_coverage: float
+) -> float:
+    if not 0 < target_coverage < 1:
+        raise ValueError("Target interval coverage must be between 0 and 1.")
+    if not residuals:
+        raise ValueError(
+            "Cannot calibrate an interval without validation residuals."
+        )
+
+    rank = math.ceil((len(residuals) + 1) * target_coverage)
+    if rank > len(residuals):
+        raise ValueError(
+            "Not enough validation observations for the requested interval coverage."
+        )
+    return sorted(residuals)[rank - 1]
+
+
+def calibrate_interval_radii(
+    rows: list[dict],
+    model: Pipeline,
+    target_coverage: float = INTERVAL_COVERAGE,
+) -> dict[int, float]:
+    residuals_by_checkpoint: dict[int, list[float]] = {}
+    for row in rows:
+        prediction = predict_forecast(row, model)
+        residuals_by_checkpoint.setdefault(row["checkpoint_balls"], []).append(
+            abs(row["final_total"] - prediction)
+        )
+    if not residuals_by_checkpoint:
+        raise ValueError(
+            "No validation observations are available for interval calibration."
+        )
+
+    return {
+        checkpoint: absolute_error_quantile(residuals, target_coverage)
+        for checkpoint, residuals in residuals_by_checkpoint.items()
+    }
+
+
+def evaluate_interval_coverage(
+    rows: list[dict],
+    model: Pipeline,
+    interval_radii: dict[int, float],
+    target_coverage: float = INTERVAL_COVERAGE,
+) -> dict:
+    if not rows:
+        raise ValueError(
+            "No held-out observations are available for interval evaluation."
+        )
+
+    covered = 0
+    widths = []
+    match_ids = set()
+    for row in rows:
+        checkpoint = row["checkpoint_balls"]
+        if checkpoint not in interval_radii:
+            raise ValueError(
+                f"No validation interval was calibrated for checkpoint {checkpoint}."
+            )
+        prediction = predict_forecast(row, model)
+        radius = interval_radii[checkpoint]
+        lower_bound = max(0.0, prediction - radius)
+        upper_bound = prediction + radius
+        covered += lower_bound <= row["final_total"] <= upper_bound
+        widths.append(upper_bound - lower_bound)
+        match_ids.add(row["match_id"])
+
+    return {
+        "target_coverage": target_coverage,
+        "observed_coverage": covered / len(rows),
+        "observations": len(rows),
+        "matches": len(match_ids),
+        "mean_interval_width": sum(widths) / len(widths),
+    }
+
+
 def evaluate_forecast(
     rows: list[dict],
     model: Pipeline,
@@ -239,15 +330,7 @@ def evaluate_forecast(
         for row in rows
     ]
     model_predictions = [
-        float(
-            model.predict(
-                [[
-                    row["legal_balls_used"],
-                    row["wickets_lost"],
-                    row["current_runs"],
-                ]]
-            )[0]
-        )
+        predict_forecast(row, model)
         for row in rows
     ]
     match_count = len({row["match_id"] for row in rows})
@@ -307,6 +390,11 @@ def main() -> None:
         )
         rows = collect_forecast_rows(first_innings, assignments)
         model = train_forecast_model(rows["train"])
+        interval_radii = calibrate_interval_radii(
+            rows["validation"],
+            model,
+        )
+        interval_coverage_by_checkpoint = {}
         checkpoints = {}
         for checkpoint in CHECKPOINT_BALLS:
             checkpoint_rows = [
@@ -319,7 +407,19 @@ def main() -> None:
                     checkpoint_rows,
                     model,
                 )
+                interval_coverage_by_checkpoint[str(checkpoint)] = (
+                    evaluate_interval_coverage(
+                        checkpoint_rows,
+                        model,
+                        interval_radii,
+                    )
+                )
         overall = evaluate_forecast(rows["test"], model)
+        interval_coverage_overall = evaluate_interval_coverage(
+            rows["test"],
+            model,
+            interval_radii,
+        )
     except ValueError as error:
         parser.error(str(error))
 
@@ -346,6 +446,17 @@ def main() -> None:
         "test_matches": len({row["match_id"] for row in rows["test"]}),
         "overall": overall,
         "by_checkpoint": checkpoints,
+        "prediction_intervals": {
+            "method": "split conformal intervals using absolute validation residuals",
+            "calibration_split": "validation",
+            "target_coverage": INTERVAL_COVERAGE,
+            "radii_by_checkpoint": {
+                str(checkpoint): radius
+                for checkpoint, radius in interval_radii.items()
+            },
+            "test_coverage": interval_coverage_overall,
+            "test_coverage_by_checkpoint": interval_coverage_by_checkpoint,
+        },
     }
     args.report_output.write_text(
         json.dumps(report, indent=2) + "\n",
@@ -365,6 +476,11 @@ def main() -> None:
         print(
             f"{name}: MAE={metrics['mae']:.2f}, RMSE={metrics['rmse']:.2f}"
         )
+    print(
+        f"90% interval test coverage: "
+        f"{interval_coverage_overall['observed_coverage']:.2%} "
+        f"({interval_coverage_overall['observations']:,} observations)"
+    )
     print(f"Saved model to {args.model_output}")
     print(f"Saved report to {args.report_output}")
 
