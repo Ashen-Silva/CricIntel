@@ -99,6 +99,15 @@ Store the chasing-team win label in `matches`. For an eligible chase, `1` means 
 
 The key `(1082591, 2, 38)` links the 38th delivery record of the chase to its resulting chase state. At that point the score was 54/1 after 36 legal balls, leaving 154 runs needed from 84 balls with 9 wickets in hand.
 
+### PostgreSQL schema
+
+The initial PostgreSQL migration is
+[`database/migrations/001_initial_schema.sql`](database/migrations/001_initial_schema.sql).
+It defines the four dataset tables, their primary and foreign keys, data checks, and
+indexes. Match IDs are text; innings, deliveries, and chase states use composite keys
+that preserve source ordering. The delivery primary key supports listing one innings
+by `delivery_index`, and a match-date index supports chronological match queries.
+
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
