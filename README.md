@@ -253,3 +253,73 @@ undercoverage, not to claim reliable coverage on future matches. Keep intervals 
 the app until calibration and later-match coverage improve. The per-checkpoint
 calibration radii and observed results are recorded in
 `models/first_innings_forecast.json`; rerun the forecast command above to reproduce them.
+
+### Phase 3 research summary
+
+#### Evidence for 60/36/5
+
+The archive contains just one eligible match that reached the exact 60-runs-needed,
+36-balls-left, five-wickets-in-hand state; the chasing team lost. No training match
+reached the exact state, so the data do not support a reliable empirical win rate for
+that precise situation.
+
+The selected historical baseline uses the pre-defined narrow comparison group (55–65
+runs needed, 30–42 balls left, 4–6 wickets in hand). It estimates a **36.96%** chase win
+rate from 138 training matches (51 wins, 87 losses). The comparison group was selected
+on validation data; it is a nearby-state estimate, not the observed rate at exactly
+60/36/5. The logistic model's 30.06% output at 60/36/5 is a training-model prediction,
+not a held-out estimate for that state.
+
+The logistic model performed better than the selected baseline across 20,146
+in-progress observations from 177 test matches (Brier score 0.1447 vs. 0.2775; log loss
+0.4542 vs. 0.7498). These are observation-level metrics: multiple states from a match
+are included, so they do not represent 20,146 independent matches or direct support
+for the exact 60/36/5 estimate.
+
+#### Saved configurations and results
+
+| Model | Features | Training data and preprocessing | Saved metadata and evaluation |
+| --- | --- | --- | --- |
+| Chase win probability | `runs_needed`, `balls_left`, `wickets_in_hand` | 95,136 in-progress states from 825 training matches; `StandardScaler` fitted on training states; logistic regression (`lbfgs`, `alpha=1`, `max_iter=1000`, `random_state=42`) | [`chase_win_probability.json`](models/chase_win_probability.json), [`chase_model_comparison.json`](models/chase_model_comparison.json); model artifact: `models/chase_win_probability.joblib` |
+| First-innings total | `legal_balls_used`, `wickets_lost`, `current_runs` | 2,475 training checkpoint observations; `StandardScaler` fitted on training observations; Ridge (`alpha=1`) | [`first_innings_forecast.json`](models/first_innings_forecast.json); model artifact: `models/first_innings_forecast.joblib` |
+
+The split is chronological by whole match: training, April 18, 2008–October 13, 2021
+(825 matches); validation, October 15, 2021–April 16, 2024 (177); and test, April 17,
+2024–May 31, 2026 (177). The source archive, retrieval date, format version, license,
+and SHA-256 are recorded in [Archive snapshot](#archive-snapshot).
+
+#### Reproduce Phase 3
+
+From the project root in Windows PowerShell, use the archive identified in
+[Archive snapshot](#archive-snapshot), then run the following in order:
+
+Install dependencies first if needed:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Then recreate the dataset, split, and model evaluations:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\import_ipl_batch.py --all
+.\.venv\Scripts\python.exe .\backend\scripts\create_date_splits.py
+.\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
+.\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
+.\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
+.\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
+```
+
+The import repeatability check is documented under [Reproduce the full import](#reproduce-the-full-import).
+
+#### Limitations
+
+- Results describe eligible historical men's IPL matches from this archive snapshot;
+  they do not establish probabilities for other competitions or future rule changes.
+- Exact-state support is one match overall and zero in training. The nearby baseline
+  and model output are not substitutes for that missing evidence.
+- Chase-model scores are calculated over repeated in-progress states and can give more
+  weight to matches with more recorded states.
+- The first-innings forecast's nominal 90% intervals achieved 86.98% overall test
+  coverage and undercovered at the 36- and 60-ball checkpoints. They are not exposed in
+  the app.
