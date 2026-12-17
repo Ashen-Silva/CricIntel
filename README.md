@@ -130,6 +130,11 @@ this dataset; extra rows cause the transaction to roll back rather than being de
 The import command requires an available PostgreSQL server and the schema migration to
 have been applied first.
 
+The full import was verified against PostgreSQL and then repeated. Both runs reported
+the expected counts: 1,243 matches, 2,514 innings, 295,732 deliveries, and 137,233
+chase states. The second run completed with the same counts, confirming that the
+upserts preserve one row per source key.
+
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
