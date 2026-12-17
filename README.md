@@ -103,10 +103,32 @@ The key `(1082591, 2, 38)` links the 38th delivery record of the chase to its re
 
 The initial PostgreSQL migration is
 [`database/migrations/001_initial_schema.sql`](database/migrations/001_initial_schema.sql).
+[`database/migrations/002_scheduled_overs_numeric.sql`](database/migrations/002_scheduled_overs_numeric.sql)
+preserves source values such as 9.2 scheduled overs in a numeric column.
 It defines the four dataset tables, their primary and foreign keys, data checks, and
 indexes. Match IDs are text; innings, deliveries, and chase states use composite keys
 that preserve source ordering. The delivery primary key supports listing one innings
 by `delivery_index`, and a match-date index supports chronological match queries.
+
+Apply the migration to an empty PostgreSQL database, then import the validated CSV
+tables. Install the Python dependencies first and set `CRICINTEL_DATABASE_URL` in the
+current PowerShell session to your PostgreSQL connection URL:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:CRICINTEL_DATABASE_URL = "postgresql://<user>:<password>@localhost:5432/<database>"
+psql $env:CRICINTEL_DATABASE_URL -v ON_ERROR_STOP=1 -f .\database\migrations\001_initial_schema.sql
+psql $env:CRICINTEL_DATABASE_URL -v ON_ERROR_STOP=1 -f .\database\migrations\002_scheduled_overs_numeric.sql
+.\.venv\Scripts\python.exe .\backend\scripts\import_dataset_postgres.py
+```
+
+The importer validates CSV columns, primary keys, and foreign-key relationships before
+connecting. It loads parent tables before dependent tables, uses PostgreSQL upserts so
+re-running the same import does not duplicate IDs, and verifies all four database row
+counts against the CSVs inside one transaction. It expects a database containing only
+this dataset; extra rows cause the transaction to roll back rather than being deleted.
+The import command requires an available PostgreSQL server and the schema migration to
+have been applied first.
 
 ### Reproduce the full import
 
