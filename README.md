@@ -144,6 +144,23 @@ conditions, forecast checkpoints, confirmed terminal results, model and dataset
 versions, training support, validation errors, unsupported conditions, and
 insufficient-evidence responses.
 
+### Run the prediction API
+
+Install the requirements and start the local FastAPI server from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.api.main:app --reload
+```
+
+The service loads the saved model artifacts and metadata from `models/` at startup.
+Interactive endpoint documentation is available at `http://localhost:8000/docs`.
+The prediction endpoints accept the complete match state in the request, so they do
+not query PostgreSQL; request validation, model inference, and model artifact loading
+are kept in separate modules. Missing artifacts produce a `503 model_unavailable`
+response, while supported terminal states are confirmed from cricket rules without
+calling the prediction models.
+
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
