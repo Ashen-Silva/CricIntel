@@ -1,4 +1,4 @@
-# Expose chase prediction and first-innings forecast HTTP endpoints.
+# Expose prediction endpoints and historical chase replay.
 
 from contextlib import asynccontextmanager
 import logging
@@ -15,6 +15,12 @@ from backend.api.model_service import (
     ModelArtifactError,
     PredictionService,
 )
+from backend.api.replay_service import (
+    ReplayDatasetError,
+    ReplayDelivery,
+    ReplayMatch,
+    ReplayService,
+)
 from backend.api.schemas import (
     ApiErrorResponse,
     ChasePredictionRequest,
@@ -25,6 +31,10 @@ from backend.api.schemas import (
     EstimatedForecastResponse,
     FirstInningsForecastRequest,
     FirstInningsForecastResponse,
+    HistoricalMatchReplayResponse,
+    ReplayDeliveryResponse,
+    ReplayMatchListResponse,
+    ReplayMatchSummary,
     UnavailableChaseResponse,
     UnavailableForecastResponse,
 )
@@ -33,6 +43,7 @@ from backend.api.schemas import (
 LOGGER = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODELS_DIR = PROJECT_ROOT / "models"
+DEFAULT_DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
 
 class ApiFailure(Exception):
@@ -52,6 +63,8 @@ class ApiFailure(Exception):
 def create_app(
     models_dir: Path = DEFAULT_MODELS_DIR,
     prediction_service: PredictionService | None = None,
+    data_dir: Path = DEFAULT_DATA_DIR,
+    replay_service: ReplayService | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -63,12 +76,23 @@ def create_app(
             except ModelArtifactError as error:
                 LOGGER.error("Prediction models unavailable: %s", error)
                 app.state.prediction_service = None
+        if replay_service is not None:
+            app.state.replay_service = replay_service
+        else:
+            try:
+                app.state.replay_service = ReplayService.load(data_dir)
+            except ReplayDatasetError as error:
+                LOGGER.error("Historical replay unavailable: %s", error)
+                app.state.replay_service = None
         yield
 
     app = FastAPI(
         title="CricIntel Prediction API",
         version="1.0.0",
-        description="Historical IPL chase-win and first-innings score predictions.",
+        description=(
+            "Historical IPL chase-win and first-innings score predictions, "
+            "with delivery-by-delivery match replay."
+        ),
         lifespan=lifespan,
     )
 
@@ -108,6 +132,63 @@ def create_app(
                     **({"details": details} if details is not None else {}),
                 }
             },
+        )
+
+    @app.get(
+        "/api/v1/replay/matches",
+        response_model=ReplayMatchListResponse,
+        responses={503: {"model": ApiErrorResponse}},
+        operation_id="listReplayMatches",
+    )
+    def list_replay_matches(request: Request) -> ReplayMatchListResponse:
+        replay_data = _get_replay_service(request)
+        return ReplayMatchListResponse(
+            matches=[
+                _replay_match_summary(match)
+                for match in replay_data.matches
+            ]
+        )
+
+    @app.get(
+        "/api/v1/replay/matches/{match_id}",
+        response_model=HistoricalMatchReplayResponse,
+        responses={
+            404: {"model": ApiErrorResponse},
+            503: {"model": ApiErrorResponse},
+        },
+        operation_id="getHistoricalMatchReplay",
+    )
+    def get_historical_match_replay(
+        match_id: str, request: Request
+    ) -> HistoricalMatchReplayResponse:
+        replay_data = _get_replay_service(request)
+        record = replay_data.get(match_id)
+        if record is None:
+            raise ApiFailure(
+                404,
+                "match_not_found",
+                f"No eligible historical chase was found for match {match_id}.",
+            )
+
+        models = _get_prediction_service(request)
+        training_date_range = models.chase.training_date_range
+        if training_date_range is None:
+            raise ApiFailure(
+                503,
+                "model_unavailable",
+                "The chase model training date range is unavailable.",
+            )
+        return HistoricalMatchReplayResponse(
+            match=_replay_match_summary(record.match),
+            dataset_version=DATASET_VERSION,
+            training_date_range=training_date_range,
+            replay_estimates_retrospective=(
+                record.match.match_date <= training_date_range[1]
+            ),
+            deliveries=[
+                _replay_delivery_response(delivery, models)
+                for delivery in record.deliveries
+            ],
         )
 
     @app.post(
@@ -255,6 +336,75 @@ def _get_prediction_service(request: Request) -> PredictionService:
             "Required prediction model artifacts are unavailable.",
         )
     return models
+
+
+def _get_replay_service(request: Request) -> ReplayService:
+    replay_data = getattr(request.app.state, "replay_service", None)
+    if replay_data is None:
+        raise ApiFailure(
+            503,
+            "dataset_unavailable",
+            "The historical replay dataset is not available.",
+        )
+    return replay_data
+
+
+def _replay_match_summary(match: ReplayMatch) -> ReplayMatchSummary:
+    return ReplayMatchSummary(
+        match_id=match.match_id,
+        match_date=match.match_date,
+        season=match.season,
+        team_1=match.team_1,
+        team_2=match.team_2,
+        chasing_team=match.chasing_team,
+        defending_team=match.defending_team,
+        target_runs=match.target_runs,
+        recorded_winner=match.recorded_winner,
+        chasing_team_won=match.chasing_team_won,
+    )
+
+
+def _replay_delivery_response(
+    delivery: ReplayDelivery, models: PredictionService
+) -> ReplayDeliveryResponse:
+    if delivery.chase_status == "Target reached":
+        status = "confirmed"
+        probability = 1.0
+        model_version = "cricket-rules-v1"
+    elif delivery.chase_status in {"All out", "Balls exhausted"}:
+        status = "confirmed"
+        probability = 0.0
+        model_version = "cricket-rules-v1"
+    elif not models.chase.has_training_evidence:
+        status = "unavailable"
+        probability = None
+        model_version = models.chase.model_version
+    else:
+        status = "estimated"
+        probability = models.predict_chase(
+            delivery.runs_needed,
+            delivery.balls_left,
+            delivery.wickets_in_hand,
+        )
+        model_version = models.chase.model_version
+    return ReplayDeliveryResponse(
+        delivery_index=delivery.delivery_index,
+        over_index=delivery.over_index,
+        delivery_in_over=delivery.delivery_in_over,
+        team_runs_added=delivery.team_runs_added,
+        extra_types=list(delivery.extra_types),
+        dismissal_types=list(delivery.dismissal_types),
+        total_runs=delivery.total_runs,
+        wickets_lost=delivery.wickets_lost,
+        legal_balls_used=delivery.legal_balls_used,
+        runs_needed=delivery.runs_needed,
+        balls_left=delivery.balls_left,
+        wickets_in_hand=delivery.wickets_in_hand,
+        chase_status=delivery.chase_status,
+        win_probability=probability,
+        status=status,
+        model_version=model_version,
+    )
 
 
 def _validate_supported_conditions(
