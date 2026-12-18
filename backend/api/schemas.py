@@ -20,7 +20,15 @@ class ChasePredictionRequest(StrictRequest):
 
 class FirstInningsForecastRequest(StrictRequest):
     current_runs: int = Field(ge=0, strict=True)
-    legal_balls_used: int = Field(ge=0, le=120, strict=True)
+    legal_balls_used: int = Field(
+        ge=0,
+        le=120,
+        strict=True,
+        description=(
+            "In-progress forecasts support checkpoints at 36, 60, and 90 "
+            "legal balls. A completed innings may end earlier."
+        ),
+    )
     wickets_lost: int = Field(ge=0, le=10, strict=True)
     scheduled_overs: int = Field(ge=1, le=20, strict=True)
     super_over: bool = Field(strict=True)
@@ -83,6 +91,52 @@ class UnavailableForecastResponse(BaseModel):
     support: ModelSupport
 
 
+class ReplayMatchSummary(BaseModel):
+    match_id: str
+    match_date: str
+    season: str
+    team_1: str
+    team_2: str
+    chasing_team: str
+    defending_team: str
+    target_runs: int = Field(gt=0)
+    recorded_winner: str
+    chasing_team_won: bool
+
+
+class ReplayMatchListResponse(BaseModel):
+    matches: list[ReplayMatchSummary]
+
+
+class ReplayDeliveryResponse(BaseModel):
+    delivery_index: int = Field(ge=1)
+    over_index: int = Field(ge=0)
+    delivery_in_over: int = Field(ge=1)
+    team_runs_added: int = Field(ge=0)
+    extra_types: list[str]
+    dismissal_types: list[str]
+    total_runs: int = Field(ge=0)
+    wickets_lost: int = Field(ge=0, le=10)
+    legal_balls_used: int = Field(ge=0, le=120)
+    runs_needed: int = Field(ge=0)
+    balls_left: int = Field(ge=0, le=120)
+    wickets_in_hand: int = Field(ge=0, le=10)
+    chase_status: Literal[
+        "In progress", "Target reached", "All out", "Balls exhausted"
+    ]
+    win_probability: float | None = Field(default=None, ge=0, le=1)
+    status: Literal["estimated", "confirmed", "unavailable"]
+    model_version: str
+
+
+class HistoricalMatchReplayResponse(BaseModel):
+    match: ReplayMatchSummary
+    dataset_version: str
+    training_date_range: tuple[str, str]
+    replay_estimates_retrospective: bool
+    deliveries: list[ReplayDeliveryResponse]
+
+
 ChasePredictionResponse = Annotated[
     EstimatedChaseResponse
     | ConfirmedChaseResponse
@@ -99,7 +153,13 @@ FirstInningsForecastResponse = Annotated[
 
 
 class ApiError(BaseModel):
-    code: Literal["invalid_input", "unsupported_condition", "model_unavailable"]
+    code: Literal[
+        "invalid_input",
+        "unsupported_condition",
+        "model_unavailable",
+        "dataset_unavailable",
+        "match_not_found",
+    ]
     message: str
     details: dict | None = None
 
