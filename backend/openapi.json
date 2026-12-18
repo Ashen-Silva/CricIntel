@@ -3,7 +3,7 @@
   "info": {
     "title": "CricIntel Prediction API",
     "version": "1.0.0",
-    "description": "Contract for historical IPL chase-win and first-innings score forecasts. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees."
+    "description": "Contract for historical IPL chase-win and first-innings score forecasts, with delivery-by-delivery match replay. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees."
   },
   "servers": [
     {
@@ -212,6 +212,85 @@
                     "code": "model_unavailable",
                     "message": "The first-innings forecast model is not available."
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/replay/matches": {
+      "get": {
+        "operationId": "listReplayMatches",
+        "summary": "List eligible historical chases",
+        "description": "Returns eligible unrevised 20-over IPL chases available for delivery-by-delivery replay.",
+        "responses": {
+          "200": {
+            "description": "Historical match choices with chasing teams, outcomes, and targets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayMatchListResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The processed replay dataset is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/replay/matches/{match_id}": {
+      "get": {
+        "operationId": "getHistoricalMatchReplay",
+        "summary": "Get a delivery-by-delivery chase replay",
+        "description": "Returns recorded delivery metadata, the validated chase state after each delivery, and model probabilities or rules-confirmed terminal results. Estimates are labeled retrospective when the match date falls within the model's training date range.",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Cricsheet source match ID from the replay match list."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Match metadata and ordered replay delivery states.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalMatchReplayResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No eligible chase exists for the requested match ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The replay dataset or chase model metadata is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -529,6 +608,220 @@
           }
         }
       },
+      "ReplayMatchSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "match_id",
+          "match_date",
+          "season",
+          "team_1",
+          "team_2",
+          "chasing_team",
+          "defending_team",
+          "target_runs",
+          "recorded_winner",
+          "chasing_team_won"
+        ],
+        "properties": {
+          "match_id": {
+            "type": "string",
+            "description": "Cricsheet source match ID."
+          },
+          "match_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "season": {
+            "type": "string"
+          },
+          "team_1": {
+            "type": "string"
+          },
+          "team_2": {
+            "type": "string"
+          },
+          "chasing_team": {
+            "type": "string"
+          },
+          "defending_team": {
+            "type": "string"
+          },
+          "target_runs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "recorded_winner": {
+            "type": "string"
+          },
+          "chasing_team_won": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ReplayMatchListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "matches"
+        ],
+        "properties": {
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayMatchSummary"
+            }
+          }
+        }
+      },
+      "ReplayDeliveryResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "delivery_index",
+          "over_index",
+          "delivery_in_over",
+          "team_runs_added",
+          "extra_types",
+          "dismissal_types",
+          "total_runs",
+          "wickets_lost",
+          "legal_balls_used",
+          "runs_needed",
+          "balls_left",
+          "wickets_in_hand",
+          "chase_status",
+          "win_probability",
+          "status",
+          "model_version"
+        ],
+        "properties": {
+          "delivery_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "over_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "delivery_in_over": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "team_runs_added": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "extra_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dismissal_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_runs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "wickets_lost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "legal_balls_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "runs_needed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "balls_left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "wickets_in_hand": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "chase_status": {
+            "type": "string",
+            "enum": [
+              "In progress",
+              "Target reached",
+              "All out",
+              "Balls exhausted"
+            ]
+          },
+          "win_probability": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Estimated probability, rules-confirmed 0/1 result, or null when model evidence is unavailable."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "estimated",
+              "confirmed",
+              "unavailable"
+            ]
+          },
+          "model_version": {
+            "type": "string",
+            "description": "Chase model for estimates or cricket-rules-v1 for terminal states."
+          }
+        }
+      },
+      "HistoricalMatchReplayResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "match",
+          "dataset_version",
+          "training_date_range",
+          "replay_estimates_retrospective",
+          "deliveries"
+        ],
+        "properties": {
+          "match": {
+            "$ref": "#/components/schemas/ReplayMatchSummary"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "training_date_range": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "replay_estimates_retrospective": {
+            "type": "boolean",
+            "description": "True when the selected match date is within the model training date range."
+          },
+          "deliveries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayDeliveryResponse"
+            }
+          }
+        }
+      },
       "ApiErrorResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -549,7 +842,9 @@
                 "enum": [
                   "invalid_input",
                   "unsupported_condition",
-                  "model_unavailable"
+                  "model_unavailable",
+                  "dataset_unavailable",
+                  "match_not_found"
                 ]
               },
               "message": {
