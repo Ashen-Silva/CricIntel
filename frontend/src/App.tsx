@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import './App.css'
 
@@ -86,6 +86,52 @@ type ForecastForm = {
   wicketsLost: string
 }
 
+type ReplayMatch = {
+  match_id: string
+  match_date: string
+  season: string
+  team_1: string
+  team_2: string
+  chasing_team: string
+  defending_team: string
+  target_runs: number
+  recorded_winner: string
+  chasing_team_won: boolean
+}
+
+type ReplayDelivery = {
+  delivery_index: number
+  over_index: number
+  delivery_in_over: number
+  team_runs_added: number
+  extra_types: string[]
+  dismissal_types: string[]
+  total_runs: number
+  wickets_lost: number
+  legal_balls_used: number
+  runs_needed: number
+  balls_left: number
+  wickets_in_hand: number
+  chase_status: 'In progress' | 'Target reached' | 'All out' | 'Balls exhausted'
+  win_probability: number | null
+  status: 'estimated' | 'confirmed' | 'unavailable'
+  model_version: string
+}
+
+type HistoricalReplay = {
+  match: ReplayMatch
+  dataset_version: string
+  training_date_range: [string, string]
+  replay_estimates_retrospective: boolean
+  deliveries: ReplayDelivery[]
+}
+
+type ReplayRequestState = {
+  loading: boolean
+  error: string | null
+  result: HistoricalReplay | null
+}
+
 const initialChaseForm: ChaseForm = {
   runsNeeded: '60',
   ballsLeft: '36',
@@ -125,6 +171,25 @@ async function postJson<T>(path: string, payload: object): Promise<T> {
     body: JSON.stringify(payload),
   })
 
+  let body: unknown
+  try {
+    body = await response.json()
+  } catch {
+    throw new Error('The prediction API returned an unreadable response.')
+  }
+
+  if (!response.ok) {
+    const message = isApiErrorEnvelope(body)
+      ? body.error.message
+      : `The prediction request failed (HTTP ${response.status}).`
+    throw new Error(message)
+  }
+
+  return body as T
+}
+
+async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(path, { signal })
   let body: unknown
   try {
     body = await response.json()
@@ -389,6 +454,365 @@ function RequestFeedback<T>({
   )
 }
 
+function ReplayProbabilityChart({
+  deliveries,
+  selectedIndex,
+}: {
+  deliveries: ReplayDelivery[]
+  selectedIndex: number
+}) {
+  const width = 720
+  const height = 220
+  const left = 48
+  const right = 18
+  const top = 14
+  const bottom = 36
+  const chartWidth = width - left - right
+  const chartHeight = height - top - bottom
+  const x = (index: number) =>
+    left + (index / Math.max(deliveries.length - 1, 1)) * chartWidth
+  const y = (probability: number) =>
+    top + (1 - probability) * chartHeight
+  const points = deliveries
+    .map((delivery, index) =>
+      delivery.win_probability === null
+        ? null
+        : `${x(index)},${y(delivery.win_probability)}`,
+    )
+    .filter((point): point is string => point !== null)
+    .join(' ')
+  const current = deliveries[selectedIndex]
+  const currentProbability = current?.win_probability
+
+  return (
+    <div className="replay-chart">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Chasing team win probability across the match replay"
+      >
+        {[0, 0.5, 1].map((probability) => (
+          <g key={probability}>
+            <line
+              x1={left}
+              x2={width - right}
+              y1={y(probability)}
+              y2={y(probability)}
+              className="chart-grid"
+            />
+            <text x={left - 9} y={y(probability) + 4} className="chart-axis">
+              {Math.round(probability * 100)}%
+            </text>
+          </g>
+        ))}
+        <polyline points={points} className="chart-line" />
+        {currentProbability !== null && currentProbability !== undefined && (
+          <circle
+            cx={x(selectedIndex)}
+            cy={y(currentProbability)}
+            r="6"
+            className="chart-current-point"
+          />
+        )}
+        <text
+          x={left}
+          y={height - 8}
+          textAnchor="start"
+          className="chart-axis"
+        >
+          Start of chase
+        </text>
+        <text
+          x={width - right}
+          y={height - 8}
+          textAnchor="end"
+          className="chart-axis"
+        >
+          End of chase
+        </text>
+      </svg>
+      <p className="chart-caption">
+        Estimated chance of a chasing-team win after each recorded delivery.
+      </p>
+    </div>
+  )
+}
+
+function HistoricalReplay({
+  matches,
+  matchesLoading,
+  matchesError,
+  selectedMatchId,
+  onSelectMatch,
+  replay,
+  selectedDeliveryIndex,
+  onSelectDelivery,
+}: {
+  matches: ReplayMatch[]
+  matchesLoading: boolean
+  matchesError: string | null
+  selectedMatchId: string
+  onSelectMatch: (matchId: string) => void
+  replay: ReplayRequestState
+  selectedDeliveryIndex: number
+  onSelectDelivery: (index: number) => void
+}) {
+  const [matchSearch, setMatchSearch] = useState('')
+  const replayData = replay.result
+  const currentDelivery = replayData?.deliveries[selectedDeliveryIndex]
+  const deliveryCount = replayData?.deliveries.length ?? 0
+  const match = replayData?.match
+  const searchTerm = matchSearch.trim().toLocaleLowerCase()
+  const matchingMatches = searchTerm
+    ? matches.filter((item) =>
+        [
+          item.match_id,
+          item.match_date,
+          item.season,
+          item.team_1,
+          item.team_2,
+          item.chasing_team,
+          item.defending_team,
+        ]
+          .join(' ')
+          .toLocaleLowerCase()
+          .includes(searchTerm),
+      )
+    : matches.slice(0, 100)
+  const displayedMatches = [...matchingMatches]
+  const currentMatch = matches.find(
+    (item) => item.match_id === selectedMatchId,
+  )
+  if (
+    currentMatch &&
+    !displayedMatches.some((item) => item.match_id === currentMatch.match_id)
+  ) {
+    displayedMatches.unshift(currentMatch)
+  }
+  const legalOvers = currentDelivery
+    ? `${Math.floor(currentDelivery.legal_balls_used / 6)}.${
+        currentDelivery.legal_balls_used % 6
+      }`
+    : ''
+
+  return (
+    <section className="replay-section" aria-labelledby="replay-title">
+      <div className="replay-intro">
+        <div>
+          <p className="eyebrow">Historical match replay</p>
+          <h2 id="replay-title">One delivery at a time.</h2>
+        </div>
+        <p>
+          Step through an eligible IPL chase and see how the model’s estimated
+          win probability changes.
+        </p>
+      </div>
+
+      <div className="replay-card">
+        <div className="replay-selector">
+          <div className="replay-match-select">
+            <div className="replay-search">
+              <label htmlFor="replay-match-search">
+                Find by team, date, season, or match ID
+              </label>
+              <input
+                id="replay-match-search"
+                type="search"
+                value={matchSearch}
+                onChange={(event) => setMatchSearch(event.target.value)}
+                placeholder="For example, Kolkata or 335982"
+                disabled={matchesLoading || matches.length === 0}
+              />
+            </div>
+            <label htmlFor="replay-match">Select an eligible chase</label>
+            <select
+              id="replay-match"
+              value={selectedMatchId}
+              onChange={(event) => onSelectMatch(event.target.value)}
+              disabled={matchesLoading || matches.length === 0}
+            >
+              {matches.length === 0 && (
+                <option value="">
+                  {matchesLoading ? 'Loading matches…' : 'No matches available'}
+                </option>
+              )}
+              {displayedMatches.map((item) => (
+                <option key={item.match_id} value={item.match_id}>
+                  {item.match_id === selectedMatchId &&
+                  searchTerm &&
+                  !matchingMatches.some(
+                    (candidate) => candidate.match_id === item.match_id,
+                  )
+                    ? 'Current selection · '
+                    : ''}
+                  {item.match_date} · {item.chasing_team} vs {item.defending_team}
+                  {' · '}
+                  {item.chasing_team_won ? 'Chasing win' : 'Defending win'}
+                </option>
+              ))}
+            </select>
+            <p className="field-help">
+              {searchTerm
+                ? `${matchingMatches.length.toLocaleString()} matching ${
+                    matchingMatches.length === 1 ? 'match' : 'matches'
+                  }`
+                : `Showing the latest ${Math.min(
+                    matches.length,
+                    100,
+                  )} of ${matches.length.toLocaleString()} eligible chases; search to find others.`}
+            </p>
+          </div>
+          {match && (
+            <p className="replay-target">
+              Target <strong>{match.target_runs}</strong>
+              <span aria-hidden="true"> · </span>
+              Season {match.season}
+            </p>
+          )}
+        </div>
+
+        {matchesError && (
+          <p className="request-error" role="alert">
+            {matchesError}
+          </p>
+        )}
+        {replay.loading && (
+          <p className="request-message" role="status">
+            Loading match replay…
+          </p>
+        )}
+        {replay.error && (
+          <p className="request-error" role="alert">
+            {replay.error}
+          </p>
+        )}
+        {replayData && match && currentDelivery && (
+          <>
+            <div
+              className={`retrospective-banner ${
+                replayData.replay_estimates_retrospective
+                  ? 'retrospective-warning'
+                  : ''
+              }`}
+              role="note"
+            >
+              <span className="retrospective-icon" aria-hidden="true">
+                {replayData.replay_estimates_retrospective ? '↶' : 'i'}
+              </span>
+              <span>
+                {replayData.replay_estimates_retrospective
+                  ? `Retrospective replay: this model was trained through ${replayData.training_date_range[1]}, after this match took place.`
+                  : `The model was trained through ${replayData.training_date_range[1]}, before this match.`}
+              </span>
+            </div>
+
+            <ReplayProbabilityChart
+              deliveries={replayData.deliveries}
+              selectedIndex={selectedDeliveryIndex}
+            />
+
+            <div className="replay-current-state" aria-live="polite">
+              <div className="replay-score">
+                <p className="eyebrow">Chase state</p>
+                <p className="replay-score-value">
+                  {currentDelivery.total_runs}/{currentDelivery.wickets_lost}
+                </p>
+                <p className="replay-overs">
+                  {legalOvers} overs · Target {match.target_runs}
+                </p>
+              </div>
+              <div className="replay-stat">
+                <span>Runs needed</span>
+                <strong>{currentDelivery.runs_needed}</strong>
+              </div>
+              <div className="replay-stat">
+                <span>Balls left</span>
+                <strong>{currentDelivery.balls_left}</strong>
+              </div>
+              <div className="replay-stat">
+                <span>Wickets in hand</span>
+                <strong>{currentDelivery.wickets_in_hand}</strong>
+              </div>
+              <div className="replay-stat replay-probability">
+                <span>Chase win probability</span>
+                <strong>
+                  {currentDelivery.win_probability === null
+                    ? 'Unavailable'
+                    : `${(
+                        currentDelivery.win_probability * 100
+                      ).toFixed(1)}%`}
+                </strong>
+              </div>
+            </div>
+
+            <div className="delivery-controls">
+              <button
+                type="button"
+                className="step-button"
+                onClick={() =>
+                  onSelectDelivery(Math.max(0, selectedDeliveryIndex - 1))
+                }
+                disabled={selectedDeliveryIndex === 0}
+                aria-label="Previous delivery"
+              >
+                ← Previous
+              </button>
+              <label htmlFor="replay-delivery">
+                Delivery {currentDelivery.over_index + 1}.
+                {currentDelivery.delivery_in_over}
+                {' · '}
+                {selectedDeliveryIndex + 1} of {deliveryCount}
+              </label>
+              <button
+                type="button"
+                className="step-button"
+                onClick={() =>
+                  onSelectDelivery(
+                    Math.min(deliveryCount - 1, selectedDeliveryIndex + 1),
+                  )
+                }
+                disabled={selectedDeliveryIndex >= deliveryCount - 1}
+                aria-label="Next delivery"
+              >
+                Next →
+              </button>
+            </div>
+            <input
+              id="replay-delivery"
+              className="delivery-range"
+              type="range"
+              min={0}
+              max={deliveryCount - 1}
+              step={1}
+              value={selectedDeliveryIndex}
+              onChange={(event) =>
+                onSelectDelivery(Number(event.target.value))
+              }
+              aria-label="Choose replay delivery"
+            />
+            <div className="delivery-outcome">
+              <span className={`delivery-status status-${currentDelivery.status}`}>
+                {currentDelivery.chase_status}
+              </span>
+              <span>
+                Delivery runs: {currentDelivery.team_runs_added}
+                {currentDelivery.extra_types.length > 0 &&
+                  ` · Extras: ${currentDelivery.extra_types.join(', ')}`}
+                {currentDelivery.dismissal_types.length > 0 &&
+                  ` · Wickets: ${currentDelivery.dismissal_types.join(', ')}`}
+              </span>
+            </div>
+            <ModelDetails
+              modelVersion={currentDelivery.model_version}
+              datasetVersion={replayData.dataset_version}
+            />
+          </>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function App() {
   const [chaseForm, setChaseForm] = useState(initialChaseForm)
   const [forecastForm, setForecastForm] = useState(initialForecastForm)
@@ -398,6 +822,84 @@ function App() {
   const [forecastRequest, setForecastRequest] = useState<
     RequestState<ForecastResponse>
   >(emptyRequestState)
+  const [replayMatches, setReplayMatches] = useState<ReplayMatch[]>([])
+  const [replayMatchesLoading, setReplayMatchesLoading] = useState(true)
+  const [replayMatchesError, setReplayMatchesError] = useState<string | null>(
+    null,
+  )
+  const [selectedMatchId, setSelectedMatchId] = useState('')
+  const [replayRequest, setReplayRequest] = useState<ReplayRequestState>({
+    loading: false,
+    error: null,
+    result: null,
+  })
+  const [selectedDeliveryIndex, setSelectedDeliveryIndex] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadMatches() {
+      setReplayMatchesLoading(true)
+      setReplayMatchesError(null)
+      try {
+        const response = await getJson<{ matches: ReplayMatch[] }>(
+          '/api/v1/replay/matches',
+          controller.signal,
+        )
+        setReplayMatches(response.matches)
+        const firstMatchId = response.matches[0]?.match_id ?? ''
+        if (firstMatchId) {
+          setReplayRequest({ loading: true, error: null, result: null })
+        }
+        setSelectedMatchId(firstMatchId)
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setReplayMatchesError(
+            error instanceof Error
+              ? error.message
+              : 'Unable to load historical matches.',
+          )
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setReplayMatchesLoading(false)
+        }
+      }
+    }
+
+    void loadMatches()
+    return () => controller.abort()
+  }, [])
+
+  useEffect(() => {
+    if (!selectedMatchId) {
+      return
+    }
+
+    const controller = new AbortController()
+    async function loadReplay() {
+      try {
+        const result = await getJson<HistoricalReplay>(
+          `/api/v1/replay/matches/${encodeURIComponent(selectedMatchId)}`,
+          controller.signal,
+        )
+        setReplayRequest({ loading: false, error: null, result })
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setReplayRequest({
+            loading: false,
+            error:
+              error instanceof Error
+                ? error.message
+                : 'Unable to load this match replay.',
+            result: null,
+          })
+        }
+      }
+    }
+
+    void loadReplay()
+    return () => controller.abort()
+  }, [selectedMatchId])
 
   function updateChaseField(field: keyof ChaseForm, value: string) {
     setChaseForm((current) => ({ ...current, [field]: value }))
@@ -405,6 +907,16 @@ function App() {
 
   function updateForecastField(field: keyof ForecastForm, value: string) {
     setForecastForm((current) => ({ ...current, [field]: value }))
+  }
+
+  function selectReplayMatch(matchId: string) {
+    setSelectedDeliveryIndex(0)
+    setReplayRequest({
+      loading: Boolean(matchId),
+      error: null,
+      result: null,
+    })
+    setSelectedMatchId(matchId)
   }
 
   function handleChaseSubmit(event: FormEvent<HTMLFormElement>) {
@@ -483,6 +995,17 @@ function App() {
             </p>
           </div>
         </section>
+
+        <HistoricalReplay
+          matches={replayMatches}
+          matchesLoading={replayMatchesLoading}
+          matchesError={replayMatchesError}
+          selectedMatchId={selectedMatchId}
+          onSelectMatch={selectReplayMatch}
+          replay={replayRequest}
+          selectedDeliveryIndex={selectedDeliveryIndex}
+          onSelectDelivery={setSelectedDeliveryIndex}
+        />
 
         <section className="tools-grid" aria-label="Prediction tools">
           <article className="tool-card">
