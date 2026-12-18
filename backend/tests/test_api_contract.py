@@ -21,6 +21,21 @@ class ApiContractTests(unittest.TestCase):
         self.assertIn("post", paths["/api/v1/chase/predict"])
         self.assertIn("post", paths["/api/v1/first-innings/forecast"])
 
+    def test_defines_historical_replay_operations(self):
+        paths = self.contract["paths"]
+
+        self.assertIn("/api/v1/replay/matches", paths)
+        self.assertIn("/api/v1/replay/matches/{match_id}", paths)
+        self.assertIn("get", paths["/api/v1/replay/matches"])
+        self.assertIn("get", paths["/api/v1/replay/matches/{match_id}"])
+        schemas = self.contract["components"]["schemas"]
+        replay_delivery = schemas["ReplayDeliveryResponse"]
+        self.assertIn("win_probability", replay_delivery["required"])
+        self.assertEqual(
+            replay_delivery["properties"]["status"]["enum"],
+            ["estimated", "confirmed", "unavailable"],
+        )
+
     def test_chase_contract_includes_state_and_terminal_response_schemas(self):
         schemas = self.contract["components"]["schemas"]
         request = schemas["ChasePredictionRequest"]
