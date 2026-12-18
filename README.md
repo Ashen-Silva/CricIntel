@@ -176,6 +176,15 @@ Open the local URL printed by Vite. The interface provides forms for chase-win
 probabilities and first-innings total forecasts. During development, Vite forwards
 `/api` requests to `http://127.0.0.1:8000`; keep the API running in the other terminal.
 
+The historical replay view lists eligible chases from `data/processed/`. If those
+dataset files have not been generated, run the full import described in
+[Reproduce the full import](#reproduce-the-full-import) and restart the API. Select a
+match, then use the delivery slider or Previous/Next buttons to step through the
+chase. The chart shows the model's estimated chasing-team win probability after each
+delivery; reaching the target, being all out, or using all scheduled balls is shown as
+a rules-confirmed result. Replays are labeled retrospective when their match date is
+within the model's training date range.
+
 #### Smoke-test the app
 
 With both servers running, use the browser interface to check the main request flows:
