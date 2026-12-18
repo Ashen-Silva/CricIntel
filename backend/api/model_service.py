@@ -1,6 +1,7 @@
 # Load model artifacts and expose isolated prediction methods.
 
 from dataclasses import dataclass
+from datetime import date
 import json
 import math
 from pathlib import Path
@@ -31,6 +32,7 @@ class ModelArtifact:
     training_matches: int | None
     training_observations: int
     checkpoints_balls: tuple[int, ...] = ()
+    training_date_range: tuple[str, str] | None = None
 
     @property
     def has_training_evidence(self) -> bool:
@@ -72,6 +74,9 @@ class PredictionService:
             training_observations=_required_nonnegative_int(
                 chase_split.get("observation_count"),
                 "chase training observation_count",
+            ),
+            training_date_range=_required_date_range(
+                chase_split.get("date_range"), "chase training date_range"
             ),
         )
 
@@ -188,3 +193,19 @@ def _required_checkpoints(metadata: dict) -> tuple[int, ...]:
             "Invalid first-innings checkpoint list in model metadata."
         )
     return tuple(checkpoints)
+
+
+def _required_date_range(value: object, description: str) -> tuple[str, str]:
+    if (
+        not isinstance(value, list)
+        or len(value) != 2
+        or any(not isinstance(item, str) for item in value)
+    ):
+        raise ModelArtifactError(f"Invalid {description} in model metadata.")
+    try:
+        start, end = (date.fromisoformat(item) for item in value)
+    except ValueError as error:
+        raise ModelArtifactError(f"Invalid {description} in model metadata.") from error
+    if start > end:
+        raise ModelArtifactError(f"Invalid {description} in model metadata.")
+    return value[0], value[1]
