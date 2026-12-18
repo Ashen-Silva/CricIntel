@@ -161,6 +161,21 @@ are kept in separate modules. Missing artifacts produce a `503 model_unavailable
 response, while supported terminal states are confirmed from cricket rules without
 calling the prediction models.
 
+### Run the web interface
+
+Start the API as described above, then open a second PowerShell terminal from the
+project root and run the React development server:
+
+```powershell
+Set-Location .\frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The interface provides forms for chase-win
+probabilities and first-innings total forecasts. During development, Vite forwards
+`/api` requests to `http://127.0.0.1:8000`; keep the API running in the other terminal.
+
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
