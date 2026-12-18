@@ -176,6 +176,25 @@ Open the local URL printed by Vite. The interface provides forms for chase-win
 probabilities and first-innings total forecasts. During development, Vite forwards
 `/api` requests to `http://127.0.0.1:8000`; keep the API running in the other terminal.
 
+#### Smoke-test the app
+
+With both servers running, use the browser interface to check the main request flows:
+
+1. Submit the default chase state (60 runs, 36 balls, 5 wickets). It should return an
+   estimated probability of about 30.1%. Expand **Model and dataset details** to see
+   the model version and archive identifier.
+2. Set runs needed to `0` and submit again. The result should be confirmed as a
+   chasing-team win.
+3. Submit the default forecast (82 runs after 60 balls, 3 wickets lost). It should
+   return an estimated total of about 165.8 runs. Expand the details to verify its
+   model and dataset versions.
+4. To check API validation, open `http://localhost:8000/docs`, expand
+   `POST /api/v1/chase/predict`, and submit the example request with `balls_left` set
+   to `121`. The API should return HTTP `422` with error code `invalid_input`.
+   The interface also prevents out-of-range values in the form before sending them.
+
+The browser's Network panel can be used to inspect each POST request and response.
+
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
