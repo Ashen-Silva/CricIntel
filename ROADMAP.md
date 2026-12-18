@@ -38,7 +38,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 3. **Define the API requests and responses (done).** Specify the inputs for chase prediction and first-innings forecasting. Include the estimate, model version, and available support in the response. Define how the API reports invalid inputs, completed innings, unsupported conditions, and insufficient evidence.
 4. **Build the FastAPI endpoints (done).** Keep request handling separate from database access and model inference. Load the selected model artifacts and validate score, wicket, and ball values before prediction. Use the chase rules to return confirmed results for supported completed chases.
 5. **Build the React interface (done).** Added responsive, keyboard-accessible chase and first-innings forecast forms. The interface displays match state, result, support counts, model and dataset versions, and loading, validation, API error, and unavailable states.
-6. **Connect the app from end to end.** Submit a supported chase, a completed chase, an invalid input, and a forecast through the browser. Check the request, API response, and displayed result. Confirm that the app identifies which model and dataset version produced each estimate.
+6. **Connect the app from end to end (done).** Browser-tested an estimated chase, a rules-confirmed completed chase, invalid API input, and a first-innings forecast. Verified the requests and responses, displayed results, and model/dataset identifiers. Reproduction steps are documented in the README.
 
 ## Phase 5 — Add replay and analysis features
 
