@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
+from backend.api.main import create_app
+
 
 CONTRACT_PATH = Path(__file__).resolve().parents[1] / "openapi.json"
 
@@ -12,6 +14,7 @@ class ApiContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+        cls.generated_contract = create_app().openapi()
 
     def test_defines_chase_and_first_innings_operations(self):
         paths = self.contract["paths"]
@@ -67,5 +70,81 @@ class ApiContractTests(unittest.TestCase):
         self.assertEqual(
             schemas["ModelSupport"]["required"],
             ["training_matches", "training_observations"],
+        )
+
+    def test_prediction_contract_matches_fastapi_request_and_response_shapes(self):
+        prediction_paths = (
+            "/api/v1/chase/predict",
+            "/api/v1/first-innings/forecast",
+        )
+        for path in prediction_paths:
+            with self.subTest(path=path):
+                documented = self.contract["paths"][path]["post"]
+                generated = self.generated_contract["paths"][path]["post"]
+                self.assertEqual(
+                    set(documented["responses"]),
+                    set(generated["responses"]),
+                )
+                documented_request = documented["requestBody"]["content"][
+                    "application/json"
+                ]["schema"]["$ref"].rsplit("/", 1)[-1]
+                generated_request = generated["requestBody"]["content"][
+                    "application/json"
+                ]["schema"]["$ref"].rsplit("/", 1)[-1]
+                documented_schema = self.contract["components"]["schemas"][
+                    documented_request
+                ]
+                generated_schema = self.generated_contract["components"]["schemas"][
+                    generated_request
+                ]
+                self.assertEqual(documented_schema["required"], generated_schema["required"])
+                self.assertEqual(
+                    set(documented_schema["properties"]),
+                    set(generated_schema["properties"]),
+                )
+
+    def test_estimates_and_errors_include_version_support_and_known_codes(self):
+        schemas = self.contract["components"]["schemas"]
+        expected_responses = {
+            "/api/v1/chase/predict": {
+                "EstimatedChaseResponse",
+                "ConfirmedChaseResponse",
+                "UnavailableChaseResponse",
+            },
+            "/api/v1/first-innings/forecast": {
+                "EstimatedForecastResponse",
+                "ConfirmedForecastResponse",
+                "UnavailableForecastResponse",
+            },
+        }
+        for path, expected in expected_responses.items():
+            response = self.contract["paths"][path]["post"]["responses"]["200"][
+                "content"
+            ]["application/json"]["schema"]["oneOf"]
+            actual = {
+                item["$ref"].rsplit("/", 1)[-1]
+                for item in response
+            }
+            self.assertEqual(actual, expected)
+            for schema_name in expected:
+                properties = schemas[schema_name]["properties"]
+                self.assertTrue(
+                    {"model_version", "dataset_version", "support"}.issubset(
+                        properties
+                    )
+                )
+
+        error_codes = schemas["ApiErrorResponse"]["properties"]["error"][
+            "properties"
+        ]["code"]["enum"]
+        self.assertEqual(
+            set(error_codes),
+            {
+                "invalid_input",
+                "unsupported_condition",
+                "model_unavailable",
+                "dataset_unavailable",
+                "match_not_found",
+            },
         )
 
