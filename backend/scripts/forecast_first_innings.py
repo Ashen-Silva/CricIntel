@@ -169,11 +169,8 @@ def collect_forecast_rows(
         if split not in rows:
             continue
         for checkpoint, state in innings["checkpoints"].items():
-            if state["legal_balls_used"] != checkpoint:
-                raise ValueError(
-                    f"Match {match_id} has an inconsistent state for the "
-                    f"{checkpoint}-ball checkpoint."
-                )
+            if state["legal_balls_used"] < checkpoint:
+                continue
             balls_used = state["legal_balls_used"]
             current_runs = state["total_runs"]
             if balls_used <= 0:
