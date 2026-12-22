@@ -235,5 +235,18 @@ evaluated on 530 observations from 177 test matches. One test innings did not re
 
 The script saves `models/first_innings_forecast.joblib` and the JSON evaluation report
 at `models/first_innings_forecast.json`. The report also includes experimental interval
-coverage diagnostics; intervals are not served because observed coverage did not meet
-the 90% target at every checkpoint.
+coverage diagnostics. Symmetric split-conformal intervals target 90% coverage, using
+absolute residuals from the validation split to calibrate a separate radius at each
+checkpoint. On the later test split, coverage was:
+
+| Checkpoint | Test predictions | Intended coverage | Observed coverage | Mean interval width |
+| --- | ---: | ---: | ---: | ---: |
+| 36 legal balls | 177 | 90% | 82.49% | 87.03 runs |
+| 60 legal balls | 177 | 90% | 87.57% | 77.43 runs |
+| 90 legal balls | 176 | 90% | 90.91% | 49.14 runs |
+| All checkpoints | 530 | 90% | 86.98% | 71.24 runs |
+
+The test set contains 177 distinct matches; matches contribute up to three checkpoint
+predictions, so these observation counts are not independent-match counts. Since the
+first two checkpoints fall below the intended coverage, intervals remain diagnostic and
+are not exposed by the API or app. Revisit calibration before serving them.
