@@ -99,111 +99,6 @@ Store the chasing-team win label in `matches`. For an eligible chase, `1` means 
 
 The key `(1082591, 2, 38)` links the 38th delivery record of the chase to its resulting chase state. At that point the score was 54/1 after 36 legal balls, leaving 154 runs needed from 84 balls with 9 wickets in hand.
 
-### PostgreSQL schema
-
-The initial PostgreSQL migration is
-[`database/migrations/001_initial_schema.sql`](database/migrations/001_initial_schema.sql).
-[`database/migrations/002_scheduled_overs_numeric.sql`](database/migrations/002_scheduled_overs_numeric.sql)
-preserves source values such as 9.2 scheduled overs in a numeric column.
-It defines the four dataset tables, their primary and foreign keys, data checks, and
-indexes. Match IDs are text; innings, deliveries, and chase states use composite keys
-that preserve source ordering. The delivery primary key supports listing one innings
-by `delivery_index`, and a match-date index supports chronological match queries.
-
-Apply the migration to an empty PostgreSQL database, then import the validated CSV
-tables. Install the Python dependencies first and set `CRICINTEL_DATABASE_URL` in the
-current PowerShell session to your PostgreSQL connection URL:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:CRICINTEL_DATABASE_URL = "postgresql://<user>:<password>@localhost:5432/<database>"
-psql $env:CRICINTEL_DATABASE_URL -v ON_ERROR_STOP=1 -f .\database\migrations\001_initial_schema.sql
-psql $env:CRICINTEL_DATABASE_URL -v ON_ERROR_STOP=1 -f .\database\migrations\002_scheduled_overs_numeric.sql
-.\.venv\Scripts\python.exe .\backend\scripts\import_dataset_postgres.py
-```
-
-The importer validates CSV columns, primary keys, and foreign-key relationships before
-connecting. It loads parent tables before dependent tables, uses PostgreSQL upserts so
-re-running the same import does not duplicate IDs, and verifies all four database row
-counts against the CSVs inside one transaction. It expects a database containing only
-this dataset; extra rows cause the transaction to roll back rather than being deleted.
-The import command requires an available PostgreSQL server and the schema migration to
-have been applied first.
-
-The full import was verified against PostgreSQL and then repeated. Both runs reported
-the expected counts: 1,243 matches, 2,514 innings, 295,732 deliveries, and 137,233
-chase states. The second run completed with the same counts, confirming that the
-upserts preserve one row per source key.
-
-### Prediction API contract
-
-The request and response contract for chase probabilities and first-innings total
-forecasts is defined in
-[`backend/openapi.json`](backend/openapi.json). It documents supported 20-over
-conditions, forecast checkpoints, confirmed terminal results, model and dataset
-versions, training support, validation errors, unsupported conditions, and
-insufficient-evidence responses.
-
-### Run the prediction API
-
-Install the requirements and start the local FastAPI server from the project root:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.api.main:app --reload
-```
-
-The service loads the saved model artifacts and metadata from `models/` at startup.
-Interactive endpoint documentation is available at `http://localhost:8000/docs`.
-The prediction endpoints accept the complete match state in the request, so they do
-not query PostgreSQL; request validation, model inference, and model artifact loading
-are kept in separate modules. Missing artifacts produce a `503 model_unavailable`
-response, while supported terminal states are confirmed from cricket rules without
-calling the prediction models.
-
-### Run the web interface
-
-Start the API as described above, then open a second PowerShell terminal from the
-project root and run the React development server:
-
-```powershell
-Set-Location .\frontend
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. The interface provides forms for chase-win
-probabilities and first-innings total forecasts. During development, Vite forwards
-`/api` requests to `http://127.0.0.1:8000`; keep the API running in the other terminal.
-
-The historical replay view lists eligible chases from `data/processed/`. If those
-dataset files have not been generated, run the full import described in
-[Reproduce the full import](#reproduce-the-full-import) and restart the API. Select a
-match, then use the delivery slider or Previous/Next buttons to step through the
-chase. The chart shows the model's estimated chasing-team win probability after each
-delivery; reaching the target, being all out, or using all scheduled balls is shown as
-a rules-confirmed result. Replays are labeled retrospective when their match date is
-within the model's training date range.
-
-#### Smoke-test the app
-
-With both servers running, use the browser interface to check the main request flows:
-
-1. Submit the default chase state (60 runs, 36 balls, 5 wickets). It should return an
-   estimated probability of about 30.1%. Expand **Model and dataset details** to see
-   the model version and archive identifier.
-2. Set runs needed to `0` and submit again. The result should be confirmed as a
-   chasing-team win.
-3. Submit the default forecast (82 runs after 60 balls, 3 wickets lost). It should
-   return an estimated total of about 165.8 runs. Expand the details to verify its
-   model and dataset versions.
-4. To check API validation, open `http://localhost:8000/docs`, expand
-   `POST /api/v1/chase/predict`, and submit the example request with `balls_left` set
-   to `121`. The API should return HTTP `422` with error code `invalid_input`.
-   The interface also prevents out-of-range values in the form before sending them.
-
-The browser's Network panel can be used to inspect each POST request and response.
-
 ### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
@@ -283,8 +178,8 @@ on the 825 training matches, with no validation or test data used.
 The command writes `models/chase_win_probability.joblib` and
 `models/chase_win_probability.json`. The training run produced 95,136 in-progress
 observations and a training-model probability of 30.06% at 60 runs needed, 36 balls left,
-and five wickets in hand. This value is not a held-out estimate and will be evaluated
-against the baseline in the next roadmap task.
+and five wickets in hand. This value is not a held-out estimate; see the test-set
+comparison below.
 
 ### Baseline and logistic-model comparison
 
@@ -313,118 +208,37 @@ saved with the comparison in `models/chase_model_comparison.json`. This is an
 observation-level held-out check: repeated states from the same match are retained rather
 than treated as independent matches.
 
-### First-innings score forecast
+### First-innings total forecast
 
-Build and evaluate the current-run-rate baseline against a training-only linear forecast:
+Rebuild and evaluate the first-innings total forecast:
 
 ```powershell
 .\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
 ```
 
-The forecast uses legal balls used, wickets lost, and current runs at 6, 10, and 15 overs
-(36, 60, and 90 legal balls). It extrapolates the current-run-rate baseline to 120 legal
-balls and fits a standardized Ridge model only on training-split observations.
+The forecast uses the same chronological match splits and the first innings from
+eligible, scheduled 20-over matches. It compares current-run-rate extrapolation
+(`current_runs * 120 / legal_balls_used`) with a Ridge regression (`alpha=1.0`) using
+legal balls used, wickets lost, and current runs. A `StandardScaler` is fitted only on
+training data. Checkpoints are 36, 60, and 90 legal balls (6, 10, and 15 overs).
 
-The held-out test set contained 177 matches and 530 checkpoint observations.
+The model trained on 2,475 checkpoint observations from 825 training matches and was
+evaluated on 530 observations from 177 test matches. One test innings did not reach the
+90-ball checkpoint.
 
-| Checkpoint | Matches | Baseline MAE | Model MAE | Baseline RMSE | Model RMSE |
+| Checkpoint | Test matches | Run-rate MAE | Model MAE | Run-rate RMSE | Model RMSE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 36 balls | 177 | 32.35 | 26.59 | 40.44 | 32.04 |
-| 60 balls | 177 | 22.65 | 21.00 | 28.19 | 25.75 |
-| 90 balls | 176 | 13.92 | 11.66 | 17.31 | 14.78 |
-| Overall | 177 | 22.99 | 19.76 | 30.18 | 25.24 |
+| 36 legal balls | 177 | 32.35 | 26.59 | 40.44 | 32.04 |
+| 60 legal balls | 177 | 22.65 | 21.00 | 28.19 | 25.75 |
+| 90 legal balls | 176 | 13.92 | 11.66 | 17.31 | 14.78 |
+| All checkpoints | 177 | 22.99 | 19.76 | 30.18 | 25.24 |
 
-The Ridge model outperformed the run-rate baseline overall and at every checkpoint.
-It is saved in `models/first_innings_forecast.joblib`, with reproducible metrics and
-feature metadata in `models/first_innings_forecast.json`.
+The script saves `models/first_innings_forecast.joblib` and
+`models/first_innings_forecast.json`; the metadata includes the checkpoints and training
+support required by the API model loader.
 
-#### Forecast interval coverage
-
-The evaluation also calibrates symmetric 90% split-conformal intervals from absolute
-validation residuals, separately for each checkpoint. The later test split is used only
-to measure coverage. Interval bounds are not shown in the app: observed coverage fell
-short of the 90% target overall and at the 36- and 60-ball checkpoints.
-
-| Checkpoint | Test matches | Observed coverage | Mean interval width (runs) |
-| --- | ---: | ---: | ---: |
-| 36 balls | 177 | 82.49% | 87.03 |
-| 60 balls | 177 | 87.57% | 77.43 |
-| 90 balls | 176 | 90.91% | 49.14 |
-| Overall | 177 | 86.98% | 71.24 |
-
-The overall figure combines 530 checkpoint observations from 177 matches, so its
-observations are repeated within matches. This is enough to expose the current
-undercoverage, not to claim reliable coverage on future matches. Keep intervals out of
-the app until calibration and later-match coverage improve. The per-checkpoint
-calibration radii and observed results are recorded in
-`models/first_innings_forecast.json`; rerun the forecast command above to reproduce them.
-
-### Phase 3 research summary
-
-#### Evidence for 60/36/5
-
-The archive contains just one eligible match that reached the exact 60-runs-needed,
-36-balls-left, five-wickets-in-hand state; the chasing team lost. No training match
-reached the exact state, so the data do not support a reliable empirical win rate for
-that precise situation.
-
-The selected historical baseline uses the pre-defined narrow comparison group (55–65
-runs needed, 30–42 balls left, 4–6 wickets in hand). It estimates a **36.96%** chase win
-rate from 138 training matches (51 wins, 87 losses). The comparison group was selected
-on validation data; it is a nearby-state estimate, not the observed rate at exactly
-60/36/5. The logistic model's 30.06% output at 60/36/5 is a training-model prediction,
-not a held-out estimate for that state.
-
-The logistic model performed better than the selected baseline across 20,146
-in-progress observations from 177 test matches (Brier score 0.1447 vs. 0.2775; log loss
-0.4542 vs. 0.7498). These are observation-level metrics: multiple states from a match
-are included, so they do not represent 20,146 independent matches or direct support
-for the exact 60/36/5 estimate.
-
-#### Saved configurations and results
-
-| Model | Features | Training data and preprocessing | Saved metadata and evaluation |
-| --- | --- | --- | --- |
-| Chase win probability | `runs_needed`, `balls_left`, `wickets_in_hand` | 95,136 in-progress states from 825 training matches; `StandardScaler` fitted on training states; logistic regression (`lbfgs`, `alpha=1`, `max_iter=1000`, `random_state=42`) | [`chase_win_probability.json`](models/chase_win_probability.json), [`chase_model_comparison.json`](models/chase_model_comparison.json); model artifact: `models/chase_win_probability.joblib` |
-| First-innings total | `legal_balls_used`, `wickets_lost`, `current_runs` | 2,475 training checkpoint observations; `StandardScaler` fitted on training observations; Ridge (`alpha=1`) | [`first_innings_forecast.json`](models/first_innings_forecast.json); model artifact: `models/first_innings_forecast.joblib` |
-
-The split is chronological by whole match: training, April 18, 2008–October 13, 2021
-(825 matches); validation, October 15, 2021–April 16, 2024 (177); and test, April 17,
-2024–May 31, 2026 (177). The source archive, retrieval date, format version, license,
-and SHA-256 are recorded in [Archive snapshot](#archive-snapshot).
-
-#### Reproduce Phase 3
-
-From the project root in Windows PowerShell, use the archive identified in
-[Archive snapshot](#archive-snapshot), then run the following in order:
-
-Install dependencies first if needed:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Then recreate the dataset, split, and model evaluations:
-
-```powershell
-.\.venv\Scripts\python.exe .\backend\scripts\import_ipl_batch.py --all
-.\.venv\Scripts\python.exe .\backend\scripts\create_date_splits.py
-.\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
-.\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
-.\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
-.\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
-```
-
-The import repeatability check is documented under [Reproduce the full import](#reproduce-the-full-import).
-
-#### Limitations
-
-- Results describe eligible historical men's IPL matches from this archive snapshot;
-  they do not establish probabilities for other competitions or future rule changes.
-- Exact-state support is one match overall and zero in training. The nearby baseline
-  and model output are not substitutes for that missing evidence.
-- Chase-model scores are calculated over repeated in-progress states and can give more
-  weight to matches with more recorded states.
-- The first-innings forecast's nominal 90% intervals achieved 86.98% overall test
-  coverage and undercovered at the 36- and 60-ball checkpoints. They are not exposed in
-  the app.
+The report also evaluates experimental 90% split-conformal intervals, calibrated using
+validation residuals. Their observed test coverage was 86.98% overall; by checkpoint it
+was 82.49% (36 balls), 87.57% (60 balls), and 90.91% (90 balls). Since coverage fell
+below target at the first two checkpoints, these intervals are diagnostic only and
+should not be shown in the app without further calibration.
