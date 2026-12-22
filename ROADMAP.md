@@ -33,7 +33,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 
 ## Phase 4 — Build the database, API, and frontend
 
-1. **Define the PostgreSQL schema.** Place database migrations in `database/`. Translate the verified dataset fields into tables with primary keys and relationships. Add indexes for the queries the app needs first, such as lookup by match ID and listing deliveries in order.
+1. **Define the PostgreSQL schema (done).** Place database migrations in `database/`. Translate the verified dataset fields into tables with primary keys and relationships. Add indexes for the queries the app needs first, such as lookup by match ID and listing deliveries in order.
 2. **Import the validated dataset into PostgreSQL.** Add a repeatable import command and check database counts against the generated dataset. Running the import a second time should preserve one record per source ID.
 3. **Define the API requests and responses.** Specify the inputs for chase prediction and first-innings forecasting. Include the estimate, model version, and available support in the response. Define how the API reports invalid inputs, completed innings, unsupported conditions, and insufficient evidence.
 4. **Build the FastAPI endpoints.** Keep request handling separate from database access and model inference. Load the selected model artifacts and validate score, wicket, and ball values before prediction. Use the chase rules to return confirmed results for supported completed chases.
