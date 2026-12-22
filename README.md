@@ -216,8 +216,8 @@ Rebuild and evaluate the first-innings total forecast:
 .\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
 ```
 
-The forecast uses the same chronological match splits and the first innings from
-eligible, scheduled 20-over matches. It compares current-run-rate extrapolation
+The forecast uses the same chronological match splits and first innings from eligible,
+scheduled 20-over matches. It compares current-run-rate extrapolation
 (`current_runs * 120 / legal_balls_used`) with a Ridge regression (`alpha=1.0`) using
 legal balls used, wickets lost, and current runs. A `StandardScaler` is fitted only on
 training data. Checkpoints are 36, 60, and 90 legal balls (6, 10, and 15 overs).
@@ -233,12 +233,7 @@ evaluated on 530 observations from 177 test matches. One test innings did not re
 | 90 legal balls | 176 | 13.92 | 11.66 | 17.31 | 14.78 |
 | All checkpoints | 177 | 22.99 | 19.76 | 30.18 | 25.24 |
 
-The script saves `models/first_innings_forecast.joblib` and
-`models/first_innings_forecast.json`; the metadata includes the checkpoints and training
-support required by the API model loader.
-
-The report also evaluates experimental 90% split-conformal intervals, calibrated using
-validation residuals. Their observed test coverage was 86.98% overall; by checkpoint it
-was 82.49% (36 balls), 87.57% (60 balls), and 90.91% (90 balls). Since coverage fell
-below target at the first two checkpoints, these intervals are diagnostic only and
-should not be shown in the app without further calibration.
+The script saves `models/first_innings_forecast.joblib` and the JSON evaluation report
+at `models/first_innings_forecast.json`. The report also includes experimental interval
+coverage diagnostics; intervals are not served because observed coverage did not meet
+the 90% target at every checkpoint.
