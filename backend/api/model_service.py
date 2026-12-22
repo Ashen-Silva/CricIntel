@@ -17,7 +17,7 @@ FORECAST_FEATURES = ("legal_balls_used", "wickets_lost", "current_runs")
 FORECAST_CHECKPOINTS = (36, 60, 90)
 DATASET_VERSION = (
     "cricsheet-ipl-male-2026-12-07-sha256-"
-    "96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0b0b5f4c"
+    "96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c"
 )
 
 
