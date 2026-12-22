@@ -55,5 +55,44 @@ An additional index on `matches(match_date)` supports chronological match querie
 
 Column names and types correspond to the processed CSVs and
 `backend/scripts/import_dataset_postgres.py`. The importer checks key uniqueness and
-CSV relationships before inserting data. Database import execution is covered by the
-next roadmap task.
+CSV relationships before inserting data.
+
+## Importing the validated snapshot
+
+Apply the migrations above to a PostgreSQL database, then configure
+`CRICINTEL_DATABASE_URL` in the local environment without adding connection details to
+source control. In this workspace, the local development database is the
+`cricintel-postgres-local` container, bound only to `127.0.0.1:5433` and using password
+authentication. Its connection URL is stored in the Git-ignored `.env.local`; never
+commit that file.
+
+Load the URL into the current PowerShell session and run the importer:
+
+```powershell
+$connection = Get-Content .\.env.local | Where-Object { $_ -like 'CRICINTEL_DATABASE_URL=*' } | Select-Object -First 1
+$env:CRICINTEL_DATABASE_URL = $connection.Substring('CRICINTEL_DATABASE_URL='.Length)
+.\.venv\Scripts\python.exe .\backend\scripts\import_dataset_postgres.py
+```
+
+The importer reads the four CSVs from `data/processed/` by default. It upserts in
+parent-to-child order using each table's primary key, then compares database row counts
+with the CSV counts in the same transaction. Rerunning it for the same snapshot updates
+the existing source IDs rather than inserting duplicates. The destination database must
+contain only this dataset snapshot; extra rows cause a count mismatch and roll back the
+import instead of silently mixing datasets.
+
+For the current processed snapshot, expected counts are:
+
+| Table | CSV rows and expected database rows |
+| --- | ---: |
+| `matches` | 1,243 |
+| `innings` | 2,514 |
+| `deliveries` | 295,732 |
+| `chase_states` | 137,233 |
+
+Use `--data-dir` to import from another directory containing the same four CSV files.
+The command reports verified row counts only after the transaction commits.
+
+The current snapshot was imported twice into the local PostgreSQL database. Both runs
+reported the expected counts above; final distinct primary-key counts matched the row
+counts for all four tables.
