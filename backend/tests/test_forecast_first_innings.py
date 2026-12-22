@@ -127,6 +127,25 @@ class ForecastFirstInningsTests(unittest.TestCase):
         self.assertEqual(len(rows["test"]), 1)
         self.assertEqual(rows["train"][0]["checkpoint_balls"], 36)
 
+    def test_uses_actual_legal_balls_when_checkpoint_is_crossed(self):
+        first_innings = {
+            "match": {
+                "final_total": 180,
+                "checkpoints": {
+                    36: {
+                        "total_runs": 53,
+                        "wickets_lost": 2,
+                        "legal_balls_used": 37,
+                    },
+                },
+            },
+        }
+
+        rows = collect_forecast_rows(first_innings, {"match": "train"})
+
+        self.assertEqual(rows["train"][0]["checkpoint_balls"], 36)
+        self.assertEqual(rows["train"][0]["legal_balls_used"], 37)
+
     def test_mae_and_rmse_are_calculated(self):
         metrics = forecast_metrics([100.0, 150.0], [110.0, 140.0])
 
