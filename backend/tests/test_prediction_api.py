@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from backend.api.main import create_app
 from backend.api.model_service import (
+    DATASET_VERSION,
     ModelArtifact,
     PredictionService,
 )
@@ -46,6 +47,12 @@ class PredictionApiTests(unittest.TestCase):
         self.assertGreaterEqual(body["chasing_team_win_probability"], 0)
         self.assertLessEqual(body["chasing_team_win_probability"], 1)
         self.assertEqual(body["model_version"], "chase-logistic-v1")
+        self.assertEqual(
+            DATASET_VERSION,
+            "cricsheet-ipl-male-2026-12-07-sha256-"
+            "96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c",
+        )
+        self.assertEqual(body["dataset_version"], DATASET_VERSION)
         self.assertEqual(body["support"]["training_matches"], 825)
         self.assertEqual(body["support"]["training_observations"], 95136)
 
