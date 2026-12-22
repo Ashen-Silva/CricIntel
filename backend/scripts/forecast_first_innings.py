@@ -169,9 +169,12 @@ def collect_forecast_rows(
         if split not in rows:
             continue
         for checkpoint, state in innings["checkpoints"].items():
-            if state["legal_balls_used"] < checkpoint:
-                continue
-            balls_used = checkpoint
+            if state["legal_balls_used"] != checkpoint:
+                raise ValueError(
+                    f"Match {match_id} has an inconsistent state for the "
+                    f"{checkpoint}-ball checkpoint."
+                )
+            balls_used = state["legal_balls_used"]
             current_runs = state["total_runs"]
             if balls_used <= 0:
                 continue
@@ -213,6 +216,8 @@ def train_forecast_model(rows: list[dict]) -> Pipeline:
 def forecast_metrics(actual: list[float], predicted: list[float]) -> dict:
     if not actual:
         raise ValueError("Cannot calculate forecast metrics without observations.")
+    if len(actual) != len(predicted):
+        raise ValueError("Actual and predicted totals must have matching lengths.")
     errors = [
         predicted_value - actual_value
         for actual_value, predicted_value in zip(actual, predicted)
@@ -441,6 +446,7 @@ def main() -> None:
             "alpha": 1.0,
         },
         "checkpoints_balls": list(CHECKPOINT_BALLS),
+        "training_matches": len({row["match_id"] for row in rows["train"]}),
         "training_observations": len(rows["train"]),
         "test_observations": len(rows["test"]),
         "test_matches": len({row["match_id"] for row in rows["test"]}),
