@@ -16,6 +16,7 @@
     60,
     90
   ],
+  "training_matches": 825,
   "training_observations": 2475,
   "test_observations": 530,
   "test_matches": 177,
@@ -28,8 +29,8 @@
     },
     "model": {
       "observations": 530,
-      "mae": 19.763252157053852,
-      "rmse": 25.235133774457395
+      "mae": 19.763252157053874,
+      "rmse": 25.23513377445742
     }
   },
   "by_checkpoint": {
@@ -42,8 +43,8 @@
       },
       "model": {
         "observations": 177,
-        "mae": 26.586867623892278,
-        "rmse": 32.041382522582815
+        "mae": 26.586867623892292,
+        "rmse": 32.04138252258283
       }
     },
     "60": {
@@ -55,8 +56,8 @@
       },
       "model": {
         "observations": 177,
-        "mae": 20.997828019625892,
-        "rmse": 25.74722087518854
+        "mae": 20.997828019625913,
+        "rmse": 25.747220875188564
       }
     },
     "90": {
@@ -68,8 +69,8 @@
       },
       "model": {
         "observations": 176,
-        "mae": 11.659275649635367,
-        "rmse": 14.781847844017031
+        "mae": 11.659275649635406,
+        "rmse": 14.781847844017074
       }
     }
   },
@@ -80,14 +81,14 @@
     "radii_by_checkpoint": {
       "36": 43.51676418408758,
       "60": 38.71480421844612,
-      "90": 24.572484903970278
+      "90": 24.572484903970306
     },
     "test_coverage": {
       "target_coverage": 0.9,
       "observed_coverage": 0.869811320754717,
       "observations": 530,
       "matches": 177,
-      "mean_interval_width": 71.24432056734805
+      "mean_interval_width": 71.24432056734807
     },
     "test_coverage_by_checkpoint": {
       "36": {
@@ -109,7 +110,7 @@
         "observed_coverage": 0.9090909090909091,
         "observations": 176,
         "matches": 176,
-        "mean_interval_width": 49.14496980794056
+        "mean_interval_width": 49.144969807940605
       }
     }
   }
