@@ -98,11 +98,20 @@ class PostgresImportTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing from innings.csv"):
                 load_dataset(data_dir)
 
-    def test_upsert_uses_primary_key_for_conflict_handling(self):
-        statement = build_upsert_statement("matches")
+    def test_upsert_uses_each_tables_primary_key_for_conflict_handling(self):
+        for table, spec in TABLE_SPECS.items():
+            with self.subTest(table=table):
+                statement = build_upsert_statement(table)
+                conflict_target = ", ".join(spec["keys"])
 
-        self.assertIn("ON CONFLICT (match_id) DO UPDATE SET", statement)
-        self.assertIn("chase_eligible = EXCLUDED.chase_eligible", statement)
+                self.assertIn(
+                    f"ON CONFLICT ({conflict_target}) DO UPDATE SET",
+                    statement,
+                )
+                self.assertIn(
+                    f"{spec['columns'][-1]} = EXCLUDED.{spec['columns'][-1]}",
+                    statement,
+                )
 
     def test_loads_fractional_overs_and_empty_delivery_descriptions(self):
         with TemporaryDirectory() as temporary_directory:
