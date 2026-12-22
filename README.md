@@ -6,7 +6,8 @@ CricIntel is the Cricket Intelligence & Prediction System, a research project ex
 
 What is the probability that a chasing team wins when it needs 60 runs from 36 legal balls with five wickets remaining?
 
-The first model will estimate that probability from comparable historical chases. I’ll report how many matches support the estimate and compare the baseline with logistic regression on later matches.
+The results, supporting evidence, model comparison, limitations, and reproduction commands
+are collected in the [Phase 3 research report](reports/phase3_research_results.md).
 
 ## Project status
 
@@ -38,7 +39,7 @@ This snapshot contains historical men's IPL ball-by-ball records from Cricsheet.
 | Observed match dates | April 18, 2008 to May 31, 2026 |
 | Cricsheet JSON format version | `1.3.0` |
 | License | [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/) |
-| SHA-256 | `96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0b0b5f4c` |
+| SHA-256 | `96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c` |
 
 The match count and date range describe the contents of this ZIP before any eligibility filtering. The SHA-256 checksum identifies the exact archive used by the project.
 
