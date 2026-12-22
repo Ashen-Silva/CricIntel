@@ -77,6 +77,9 @@ For eligible matches, `Chasing team won` is `1` for a chasing-team win and `0` f
 
 The batch importer will write four related tables under `data/processed/`. Each table has a key that uniquely identifies a row and lets it link back to the source match.
 
+The matching PostgreSQL tables, constraints, migration order, and index choices are
+documented in the [database schema notes](database/README.md).
+
 | Table | One row represents | Unique key | Main fields |
 | --- | --- | --- | --- |
 | `matches` | One IPL match | `match_id` | Match date, season, both team names, recorded winner, chase eligibility, exclusion reason, chasing-team win label |
