@@ -29,7 +29,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 4. **Compare the baseline and model (done).** Evaluate both on the same held-out matches and record Brier score, log loss, and calibration. Check results at several stages of the chase and inspect where the model gives confident predictions with limited support. Record the reasons for choosing which model to serve.
 5. **Build a first-innings score forecast (done).** Start with a current-run-rate baseline and compare it with a model that also uses overs or legal balls used and wickets lost. Evaluate at consistent points in the innings using mean absolute error and root mean squared error.
 6. **Evaluate forecast intervals (done; not served).** Calibrate proposed intervals on validation data, test empirical coverage on later matches, and document intended and observed coverage. Keep intervals out of the app until coverage is adequate.
-7. **Save reproducible research results.** Record the archive version, feature list, data split, preprocessing steps, model settings, metrics, and limitations. Save the model artifacts and the commands needed to reproduce the evaluation. Report how much evidence supports the answer to 60/36/5.
+7. **Save reproducible research results (done).** Record the archive version, feature list, data split, preprocessing steps, model settings, metrics, and limitations. Save the model artifacts and the commands needed to reproduce the evaluation. Report how much evidence supports the answer to 60/36/5.
 
 ## Phase 4 — Build the database, API, and frontend
 
