@@ -77,8 +77,8 @@ For eligible matches, `Chasing team won` is `1` for a chasing-team win and `0` f
 
 The batch importer will write four related tables under `data/processed/`. Each table has a key that uniquely identifies a row and lets it link back to the source match.
 
-The matching PostgreSQL tables, constraints, migration order, and index choices are
-documented in the [database schema notes](database/README.md).
+The PostgreSQL table definitions, constraints, indexes, migration order, and repeatable
+import command are documented in the [database notes](database/README.md).
 
 | Table | One row represents | Unique key | Main fields |
 | --- | --- | --- | --- |
