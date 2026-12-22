@@ -254,3 +254,22 @@ The test set contains 177 distinct matches; matches contribute up to three check
 predictions, so these observation counts are not independent-match counts. Since the
 first two checkpoints fall below the intended coverage, intervals remain diagnostic and
 are not exposed by the API or app. Revisit calibration before serving them.
+
+## Prediction API contract
+
+The request and response schemas, examples, and error formats are specified in the
+[OpenAPI contract](backend/openapi.json). FastAPI also serves interactive documentation
+at `/docs`.
+
+| Operation | Required request state | Supported conditions |
+| --- | --- | --- |
+| `POST /api/v1/chase/predict` | `runs_needed`, `balls_left`, `wickets_in_hand`, `scheduled_overs`, `target_revised`, `super_over` | Unrevised, non-Super-Over regulation chases scheduled for 20 overs. |
+| `POST /api/v1/first-innings/forecast` | `current_runs`, `legal_balls_used`, `wickets_lost`, `scheduled_overs`, `super_over` | Non-Super-Over regulation innings scheduled for 20 overs; in-progress estimates at 36, 60, or 90 legal balls. |
+
+Both operations return HTTP 200 with a discriminated `status`: `estimated` includes
+the estimate, model and dataset versions, and available training support; `confirmed`
+returns a rules-derived terminal result with `support: null`; `unavailable` identifies
+`insufficient_evidence` and includes the support available. Invalid values or unsupported
+conditions return HTTP 422 with `error.code` set to `invalid_input` or
+`unsupported_condition`. Missing model artifacts return HTTP 503 with
+`model_unavailable`. The OpenAPI document defines the response fields and examples.
