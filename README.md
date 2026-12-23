@@ -37,7 +37,8 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Open `http://127.0.0.1:5173/`. The Vite development server proxies `/api`
 requests to the local FastAPI server. The API loads prediction artifacts from
-`models/` and replay data from `data/processed/`.
+`models/` and replay data from `data/processed/`. Player and team analysis reads
+the Cricsheet source archive from `data/raw/ipl_male_json.zip` when first requested.
 
 ## Data source
 
@@ -282,6 +283,8 @@ at `/docs`.
 | --- | --- | --- |
 | `POST /api/v1/chase/predict` | `runs_needed`, `balls_left`, `wickets_in_hand`, `scheduled_overs`, `target_revised`, `super_over` | Unrevised, non-Super-Over regulation chases scheduled for 20 overs. |
 | `POST /api/v1/first-innings/forecast` | `current_runs`, `legal_balls_used`, `wickets_lost`, `scheduled_overs`, `super_over` | Non-Super-Over regulation innings scheduled for 20 overs; in-progress estimates at 36, 60, or 90 legal balls. |
+| `GET /api/v1/analysis/options` | None | Lists available players, teams, seasons, and venues from the source archive. |
+| `GET /api/v1/analysis` | `entity_type`, `entity`; optional `season`, `venue`, `opponent`, `phase` | Historical player batting/bowling or team scoring/results, filtered to recorded regulation innings. |
 
 Both operations return HTTP 200 with a discriminated `status`: `estimated` includes
 the estimate, model and dataset versions, and available training support; `confirmed`
@@ -290,6 +293,28 @@ returns a rules-derived terminal result with `support: null`; `unavailable` iden
 conditions return HTTP 422 with `error.code` set to `invalid_input` or
 `unsupported_condition`. Missing model artifacts return HTTP 503 with
 `model_unavailable`. The OpenAPI document defines the response fields and examples.
+
+## Player and team analysis
+
+The app's analysis view uses Cricsheet's source JSON so player names, batter runs,
+bowlers, and venue are retained without changing the validated prediction CSVs.
+The archive is loaded on the first analysis request; analysis reports an unavailable
+state if that archive is missing or invalid. Super Over innings are excluded.
+
+The filters cover season, recorded venue, opponent, and innings phase. Phases use
+legal balls within each innings: powerplay is the first 36 legal balls, middle overs
+are legal balls 37–90, and death overs start after 90 legal balls. A phase filter
+limits delivery metrics; team match results continue to reflect all matches matching
+the season, venue, and opponent filters.
+
+Batting runs use Cricsheet's batter-run field. Wides do not count as balls faced;
+no-balls do. Batting dismissals exclude retired hurt. Bowling runs conceded include
+wides and no-balls but exclude byes, leg-byes, and penalty runs; bowling balls exclude
+wides and no-balls. Bowler wickets include bowled, caught, caught and bowled, hit the
+ball twice, hit wicket, lbw, and stumped, and exclude run outs. Averages are not
+reported where their denominator is zero. Each result includes its match or innings
+sample size, and the interface labels unsupported averages as unavailable rather than
+displaying a misleading zero.
 
 ## Research Lab
 
