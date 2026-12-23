@@ -3,12 +3,16 @@
 from contextlib import asynccontextmanager
 import logging
 from pathlib import Path
-from typing import AsyncIterator
+from typing import AsyncIterator, Literal
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from backend.api.analytics_service import (
+    AnalyticsDatasetError,
+    PlayerAnalyticsService,
+)
 from backend.api.model_service import (
     DATASET_VERSION,
     FORECAST_CHECKPOINTS,
@@ -23,6 +27,8 @@ from backend.api.replay_service import (
 )
 from backend.api.schemas import (
     ApiErrorResponse,
+    AnalysisOptionsResponse,
+    AnalysisResponse,
     ChasePredictionRequest,
     ChasePredictionResponse,
     ConfirmedChaseResponse,
@@ -32,9 +38,11 @@ from backend.api.schemas import (
     FirstInningsForecastRequest,
     FirstInningsForecastResponse,
     HistoricalMatchReplayResponse,
+    PlayerAnalysisResponse,
     ReplayDeliveryResponse,
     ReplayMatchListResponse,
     ReplayMatchSummary,
+    TeamAnalysisResponse,
     UnavailableChaseResponse,
     UnavailableForecastResponse,
 )
@@ -44,6 +52,7 @@ LOGGER = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODELS_DIR = PROJECT_ROOT / "models"
 DEFAULT_DATA_DIR = PROJECT_ROOT / "data" / "processed"
+DEFAULT_ANALYTICS_ARCHIVE = PROJECT_ROOT / "data" / "raw" / "ipl_male_json.zip"
 
 
 class ApiFailure(Exception):
@@ -65,6 +74,8 @@ def create_app(
     prediction_service: PredictionService | None = None,
     data_dir: Path = DEFAULT_DATA_DIR,
     replay_service: ReplayService | None = None,
+    analytics_archive_path: Path = DEFAULT_ANALYTICS_ARCHIVE,
+    analytics_service: PlayerAnalyticsService | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -84,6 +95,8 @@ def create_app(
             except ReplayDatasetError as error:
                 LOGGER.error("Historical replay unavailable: %s", error)
                 app.state.replay_service = None
+        app.state.analytics_service = analytics_service
+        app.state.analytics_archive_path = analytics_archive_path
         yield
 
     app = FastAPI(
@@ -91,7 +104,7 @@ def create_app(
         version="1.0.0",
         description=(
             "Historical IPL chase-win and first-innings score predictions, "
-            "with delivery-by-delivery match replay."
+            "delivery-by-delivery match replay, and player and team analysis."
         ),
         lifespan=lifespan,
     )
@@ -148,6 +161,59 @@ def create_app(
                 for match in replay_data.matches
             ]
         )
+
+    @app.get(
+            "/api/v1/analysis/options",
+            response_model=AnalysisOptionsResponse,
+            responses={503: {"model": ApiErrorResponse}},
+            operation_id="getAnalysisOptions",
+    )
+    def get_analysis_options(request: Request) -> AnalysisOptionsResponse:
+            analytics = _get_analytics_service(request)
+            return AnalysisOptionsResponse(
+                players=list(analytics.players),
+                teams=list(analytics.teams),
+                seasons=list(analytics.seasons),
+                venues=list(analytics.venues),
+            )
+
+    @app.get(
+            "/api/v1/analysis",
+            response_model=AnalysisResponse,
+            responses={
+                404: {"model": ApiErrorResponse},
+                422: {"model": ApiErrorResponse},
+                503: {"model": ApiErrorResponse},
+            },
+            operation_id="getPlayerOrTeamAnalysis",
+    )
+    def get_analysis(
+            request: Request,
+            entity_type: Literal["player", "team"],
+            entity: str = Query(min_length=1),
+            season: str | None = None,
+            venue: str | None = None,
+            opponent: str | None = None,
+            phase: Literal["powerplay", "middle", "death"] | None = None,
+    ) -> AnalysisResponse:
+            analytics = _get_analytics_service(request)
+            if entity_type == "player":
+                result = analytics.analyze_player(
+                    entity, season=season, venue=venue, opponent=opponent, phase=phase
+                )
+            else:
+                result = analytics.analyze_team(
+                    entity, season=season, venue=venue, opponent=opponent, phase=phase
+                )
+            if result is None:
+                raise ApiFailure(
+                    404,
+                    "analysis_not_found",
+                    "No matching records were found for the selected entity and filters.",
+                )
+            if entity_type == "player":
+                return PlayerAnalysisResponse.model_validate(result)
+            return TeamAnalysisResponse.model_validate(result)
 
     @app.get(
         "/api/v1/replay/matches/{match_id}",
@@ -347,6 +413,24 @@ def _get_replay_service(request: Request) -> ReplayService:
             "The historical replay dataset is not available.",
         )
     return replay_data
+
+
+def _get_analytics_service(request: Request) -> PlayerAnalyticsService:
+    analytics = getattr(request.app.state, "analytics_service", None)
+    if analytics is None:
+        try:
+            analytics = PlayerAnalyticsService.load(
+                request.app.state.analytics_archive_path
+            )
+        except AnalyticsDatasetError as error:
+            LOGGER.error("Player and team analytics unavailable: %s", error)
+            raise ApiFailure(
+                503,
+                "analysis_unavailable",
+                "The Cricsheet source archive is not available for player and team analysis.",
+            ) from error
+        request.app.state.analytics_service = analytics
+    return analytics
 
 
 def _replay_match_summary(match: ReplayMatch) -> ReplayMatchSummary:
