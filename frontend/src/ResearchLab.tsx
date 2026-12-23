@@ -1,33 +1,35 @@
-import comparison from '../../models/chase_model_comparison.json'
-import coverage from '../../models/chase_state_coverage.json'
+import coverageReport from '../../models/chase_state_coverage.json'
+import modelComparison from '../../models/chase_model_comparison.json'
 import './ResearchLab.css'
 
-const calibration = comparison.comparison.calibration
-const stageMetrics = comparison.comparison.stages
-const exactCoverage = coverage.state_groups.find((group) => group.name === 'exact')
-const narrowCoverage = coverage.state_groups.find((group) => group.name === 'narrow')
-const broadCoverage = coverage.state_groups.find((group) => group.name === 'broad')
+const calibrationModels = ['baseline', 'logistic'] as const
+const evaluationSplits = ['training', 'validation', 'test'] as const
 
-function percentage(value: number) {
+function formatNumber(value: number): string {
+  return value.toLocaleString()
+}
+
+function formatPercent(value: number): string {
   return `${(value * 100).toFixed(1)}%`
 }
 
-function dateRange(range: string[] | null) {
-  return range ? `${range[0]} to ${range[1]}` : 'Not available'
+function outcomeCount(wins: number, losses: number): string {
+  return `${formatNumber(wins)}W / ${formatNumber(losses)}L`
 }
 
-function CalibrationChart() {
-  const width = 560
-  const height = 330
-  const left = 58
+function CalibrationPlot() {
+  const bins = modelComparison.comparison.calibration.logistic
+  const width = 620
+  const height = 270
+  const left = 48
   const right = 18
-  const top = 18
-  const bottom = 48
+  const top = 14
+  const bottom = 38
   const plotWidth = width - left - right
   const plotHeight = height - top - bottom
   const x = (value: number) => left + value * plotWidth
   const y = (value: number) => top + (1 - value) * plotHeight
-  const logisticPoints = calibration.logistic
+  const points = bins
     .map(
       (bin) =>
         `${x(bin.mean_predicted_probability)},${y(bin.observed_win_rate)}`,
@@ -35,106 +37,118 @@ function CalibrationChart() {
     .join(' ')
 
   return (
-    <figure className="research-calibration">
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-label="Test-set calibration: predicted win probability compared with observed win rate"
+    <svg
+      className="research-calibration-plot"
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="Logistic model calibration: predicted win probability compared with observed win rate"
+    >
+      {[0, 0.5, 1].map((tick) => (
+        <g key={tick}>
+          <line
+            x1={left}
+            x2={width - right}
+            y1={y(tick)}
+            y2={y(tick)}
+            className="research-grid-line"
+          />
+          <line
+            x1={x(tick)}
+            x2={x(tick)}
+            y1={top}
+            y2={height - bottom}
+            className="research-grid-line"
+          />
+          <text
+            x={left - 8}
+            y={y(tick) + 4}
+            textAnchor="end"
+            className="research-chart-label"
+          >
+            {formatPercent(tick)}
+          </text>
+          <text
+            x={x(tick)}
+            y={height - 13}
+            textAnchor="middle"
+            className="research-chart-label"
+          >
+            {formatPercent(tick)}
+          </text>
+        </g>
+      ))}
+      <line
+        x1={x(0)}
+        y1={y(0)}
+        x2={x(1)}
+        y2={y(1)}
+        className="research-ideal-line"
+      />
+      <polyline points={points} className="research-calibration-line" />
+      {bins.map((bin) => (
+        <circle
+          key={bin.probability_bin}
+          cx={x(bin.mean_predicted_probability)}
+          cy={y(bin.observed_win_rate)}
+          r="4.5"
+          className="research-calibration-point"
+        >
+          <title>
+            {`${bin.probability_bin}: predicted ${formatPercent(
+              bin.mean_predicted_probability,
+            )}, observed ${formatPercent(bin.observed_win_rate)}`}
+          </title>
+        </circle>
+      ))}
+      <text
+        x={width / 2}
+        y={height - 1}
+        textAnchor="middle"
+        className="research-chart-label"
       >
-        <title>Predicted probability versus observed win rate</title>
-        {[0, 0.25, 0.5, 0.75, 1].map((value) => (
-          <g key={value}>
-            <line
-              x1={left}
-              x2={width - right}
-              y1={y(value)}
-              y2={y(value)}
-              className="research-grid"
-            />
-            <line
-              x1={x(value)}
-              x2={x(value)}
-              y1={top}
-              y2={height - bottom}
-              className="research-grid"
-            />
-            <text x={left - 10} y={y(value) + 4} className="research-axis">
-              {Math.round(value * 100)}%
-            </text>
-            <text
-              x={x(value)}
-              y={height - bottom + 19}
-              textAnchor="middle"
-              className="research-axis"
-            >
-              {Math.round(value * 100)}%
-            </text>
-          </g>
-        ))}
-        <line
-          x1={x(0)}
-          y1={y(0)}
-          x2={x(1)}
-          y2={y(1)}
-          className="research-perfect-line"
-        />
-        <polyline points={logisticPoints} className="research-calibration-line" />
-        {calibration.logistic.map((bin) => (
-          <circle
-            key={bin.probability_bin}
-            cx={x(bin.mean_predicted_probability)}
-            cy={y(bin.observed_win_rate)}
-            r="4"
-            className="research-calibration-point"
-          >
-            <title>
-              {`${bin.probability_bin}: predicted ${percentage(
-                bin.mean_predicted_probability,
-              )}, observed ${percentage(bin.observed_win_rate)} (${bin.observations.toLocaleString()} observations)`}
-            </title>
-          </circle>
-        ))}
-        {calibration.baseline.map((bin) => (
-          <circle
-            key={bin.probability_bin}
-            cx={x(bin.mean_predicted_probability)}
-            cy={y(bin.observed_win_rate)}
-            r="6"
-            className="research-baseline-point"
-          >
-            <title>
-              {`Baseline ${bin.probability_bin}: predicted ${percentage(
-                bin.mean_predicted_probability,
-              )}, observed ${percentage(bin.observed_win_rate)}`}
-            </title>
-          </circle>
-        ))}
-        <text
-          x={left + plotWidth / 2}
-          y={height - 7}
-          textAnchor="middle"
-          className="research-axis-label"
-        >
-          Mean predicted win probability
-        </text>
-        <text
-          transform={`translate(14 ${top + plotHeight / 2}) rotate(-90)`}
-          textAnchor="middle"
-          className="research-axis-label"
-        >
-          Observed win rate
-        </text>
-      </svg>
-      <figcaption className="research-chart-legend">
-        <span><i className="legend-perfect" />Perfect calibration</span>
-        <span><i className="legend-logistic" />Logistic model</span>
-        <span><i className="legend-baseline" />Historical baseline</span>
-      </figcaption>
-    </figure>
+        Mean predicted win probability
+      </text>
+      <text
+        x="12"
+        y={height / 2}
+        textAnchor="middle"
+        transform={`rotate(-90 12 ${height / 2})`}
+        className="research-chart-label"
+      >
+        Observed win rate
+      </text>
+    </svg>
   )
 }
 
 function ResearchLab() {
+  const dataset = coverageReport.dataset
+  const evaluation = modelComparison.evaluation
+  const baseline = modelComparison.comparison.overall.baseline
+  const logistic = modelComparison.comparison.overall.logistic
+  const exactGroup = coverageReport.state_groups.find(
+    (group) => group.name === 'exact',
+  )
+  const narrowGroup = coverageReport.state_groups.find(
+    (group) => group.name === 'narrow',
+  )
+  const baselineSupport = modelComparison.baseline.training_match_support
+
+  if (!exactGroup || !narrowGroup) {
+    throw new Error('Research coverage report is missing a required state group.')
+  }
+
+  const summaries = [
+    { label: 'Archive records', value: dataset.archive_records },
+    { label: 'Eligible chases', value: dataset.eligible_matches },
+    { label: 'Excluded records', value: dataset.excluded_records },
+    {
+      label: 'Test matches',
+      value: evaluation.distinct_matches,
+      detail: `${formatNumber(evaluation.observation_count)} state observations`,
+    },
+  ]
+
   return (
     <section className="research-lab" aria-labelledby="research-lab-title">
       <header className="research-lab-heading">
@@ -143,240 +157,248 @@ function ResearchLab() {
           <h2 id="research-lab-title">Evidence behind the estimates.</h2>
         </div>
         <p>
-          Results use saved evaluation reports for this Cricsheet snapshot.
-          They are reproducible from the project data and model scripts.
+          Dataset coverage, held-out model performance, calibration, and the
+          historical support behind the 60/36/5 chase state.
         </p>
       </header>
 
-      <div className="research-panel">
-        <div className="research-section-heading">
+      <div className="research-summary-grid">
+        {summaries.map((summary) => (
+          <article className="research-summary-card" key={summary.label}>
+            <p>{summary.label}</p>
+            <strong>{formatNumber(summary.value)}</strong>
+            {'detail' in summary && summary.detail && (
+              <span>{summary.detail}</span>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <section className="research-panel" aria-labelledby="coverage-title">
+        <div className="research-panel-heading">
           <div>
             <p className="eyebrow">Dataset coverage</p>
-            <h3>One cohort, three chronological splits.</h3>
+            <h3 id="coverage-title">Chronological match splits</h3>
           </div>
-          <code>{coverage.dataset_version}</code>
-        </div>
-        <div className="research-stat-grid">
-          <div className="research-stat">
-            <span>Archive records</span>
-            <strong>{coverage.dataset.archive_records.toLocaleString()}</strong>
-          </div>
-          <div className="research-stat">
-            <span>Eligible chases</span>
-            <strong>{coverage.dataset.eligible_matches.toLocaleString()}</strong>
-          </div>
-          <div className="research-stat">
-            <span>Excluded records</span>
-            <strong>{coverage.dataset.excluded_records.toLocaleString()}</strong>
-          </div>
-          <div className="research-stat">
-            <span>Test evaluation</span>
-            <strong>{comparison.evaluation.distinct_matches.toLocaleString()} matches</strong>
-          </div>
+          <p>
+            {dataset.date_range[0]} to {dataset.date_range[1]}
+          </p>
         </div>
         <div className="research-table-wrap">
           <table className="research-table">
-            <caption>Whole-match chronological dataset splits</caption>
             <thead>
               <tr>
                 <th scope="col">Split</th>
-                <th scope="col">Dates</th>
                 <th scope="col">Matches</th>
+                <th scope="col">Date range</th>
               </tr>
             </thead>
             <tbody>
-              {Object.entries(coverage.dataset.splits).map(([name, split]) => (
-                <tr key={name}>
-                  <th scope="row">{name}</th>
-                  <td>{dateRange(split.date_range)}</td>
-                  <td>{split.matches.toLocaleString()}</td>
-                </tr>
-              ))}
+              {evaluationSplits.map((split) => {
+                const details = dataset.splits[split]
+                return (
+                  <tr key={split}>
+                    <th scope="row">{split}</th>
+                    <td>{formatNumber(details.matches)}</td>
+                    <td>
+                      {details.date_range[0]} – {details.date_range[1]}
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
-      </div>
+        <p className="research-version">
+          Dataset snapshot: <code>{coverageReport.dataset_version}</code>
+        </p>
+      </section>
 
-      <div className="research-panel">
-        <div className="research-section-heading">
+      <section className="research-panel" aria-labelledby="comparison-title">
+        <div className="research-panel-heading">
           <div>
             <p className="eyebrow">Chase model evaluation</p>
-            <h3>Logistic regression versus nearby-state baseline.</h3>
+            <h3 id="comparison-title">Logistic model vs. historical baseline</h3>
           </div>
-          <div className="research-model-meta">
-            <code>{comparison.model_version}</code>
-            <span className="research-note">
-              {comparison.evaluation.observation_count.toLocaleString()} test
-              observations · {comparison.evaluation.wins} wins ·{' '}
-              {comparison.evaluation.losses} losses
-            </span>
+          <p>
+            Test split · {formatNumber(evaluation.wins)} wins ·{' '}
+            {formatNumber(evaluation.losses)} losses
+          </p>
+        </div>
+        <p className="research-section-note">
+          Lower Brier score and log loss indicate better probabilistic
+          predictions. Both methods were scored on the same test observations.
+        </p>
+        <div className="research-metric-grid">
+          {(
+            [
+              ['brier_score', 'Brier score'],
+              ['log_loss', 'Log loss'],
+            ] as const
+          ).map(([key, label]) => {
+            const baselineScore = baseline[key]
+            const logisticScore = logistic[key]
+            const scale = Math.max(baselineScore, logisticScore)
+            return (
+              <article className="research-metric-card" key={key}>
+                <h4>{label}</h4>
+                <div className="research-score-row">
+                  <span>Baseline</span>
+                  <div className="research-score-track" aria-hidden="true">
+                    <span
+                      className="research-score-fill baseline"
+                      style={{ width: `${(baselineScore / scale) * 100}%` }}
+                    />
+                  </div>
+                  <strong>{baselineScore.toFixed(3)}</strong>
+                </div>
+                <div className="research-score-row">
+                  <span>Logistic</span>
+                  <div className="research-score-track" aria-hidden="true">
+                    <span
+                      className="research-score-fill logistic"
+                      style={{ width: `${(logisticScore / scale) * 100}%` }}
+                    />
+                  </div>
+                  <strong>{logisticScore.toFixed(3)}</strong>
+                </div>
+                <p>
+                  {formatNumber(baseline.observations)} observations each
+                </p>
+              </article>
+            )
+          })}
+        </div>
+
+        <div className="research-calibration-heading">
+          <div>
+            <h4>Calibration by predicted probability</h4>
+            <p>
+              Points nearer the diagonal better match predicted probabilities
+              to observed win rates.
+            </p>
           </div>
         </div>
-        <p className="research-explainer">
-          Lower Brier score and log loss indicate better probability predictions.
-          The logistic model improves both aggregate test metrics; calibration
-          still shows probabilities below observed win rates in most bins.
-        </p>
+        <CalibrationPlot />
         <div className="research-table-wrap">
           <table className="research-table">
-            <caption>Held-out test metrics</caption>
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col">Brier score</th>
-                <th scope="col">Log loss</th>
+                <th scope="col">Predicted bin</th>
                 <th scope="col">Observations</th>
+                <th scope="col">Mean predicted</th>
+                <th scope="col">Observed wins</th>
               </tr>
             </thead>
             <tbody>
-              {(['baseline', 'logistic'] as const).map((modelName) => {
-                const metrics = comparison.comparison.overall[modelName]
-                return (
-                  <tr key={modelName}>
+              {calibrationModels.flatMap((model) =>
+                modelComparison.comparison.calibration[model].map((bin) => (
+                  <tr key={`${model}-${bin.probability_bin}`}>
                     <th scope="row">
-                      {modelName === 'baseline'
-                        ? `Nearby baseline (${percentage(comparison.baseline.win_probability)})`
-                        : 'Logistic regression'}
+                      {model === 'baseline' ? 'Baseline' : 'Logistic'}
                     </th>
-                    <td>{metrics.brier_score.toFixed(4)}</td>
-                    <td>{metrics.log_loss.toFixed(4)}</td>
-                    <td>{metrics.observations.toLocaleString()}</td>
+                    <td>{bin.probability_bin}</td>
+                    <td>{formatNumber(bin.observations)}</td>
+                    <td>{formatPercent(bin.mean_predicted_probability)}</td>
+                    <td>{formatPercent(bin.observed_win_rate)}</td>
                   </tr>
-                )
-              })}
+                )),
+              )}
             </tbody>
           </table>
         </div>
-        <div className="research-stage-grid">
-          {Object.entries(stageMetrics).map(([stage, metrics]) => (
-            <div className="research-stage" key={stage}>
-              <h4>{stage}</h4>
-              <span>
-                Brier {metrics.baseline.brier_score.toFixed(3)} →{' '}
-                {metrics.logistic.brier_score.toFixed(3)}
-              </span>
-              <span>
-                Log loss {metrics.baseline.log_loss.toFixed(3)} →{' '}
-                {metrics.logistic.log_loss.toFixed(3)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      </section>
 
-      <div className="research-panel research-calibration-panel">
-        <div className="research-section-heading">
+      <section className="research-panel" aria-labelledby="state-coverage-title">
+        <div className="research-panel-heading">
           <div>
-            <p className="eyebrow">Calibration</p>
-            <h3>Predictions are under-confident on the test period.</h3>
+            <p className="eyebrow">The 60/36/5 question</p>
+            <h3 id="state-coverage-title">How much comparable evidence?</h3>
           </div>
+          <p>
+            Training baseline: {formatPercent(baselineSupport.win_rate)} from{' '}
+            {formatNumber(baselineSupport.wins)} wins and{' '}
+            {formatNumber(baselineSupport.losses)} losses across{' '}
+            {formatNumber(baselineSupport.matches)} nearby chases.
+          </p>
         </div>
-        <p className="research-explainer">
-          Points above the diagonal mean the observed win rate exceeded the
-          predicted probability. Each bin shows repeated states from matches;
-          observations within a match are not independent.
-        </p>
-        <CalibrationChart />
+        <div className="research-exact-callout">
+          <strong>
+            Exact 60/36/5: {exactGroup.wins} wins, {exactGroup.losses} loss
+          </strong>
+          <span>
+            Only {exactGroup.distinct_matches} exact match exists; it is in the
+            test split, with no exact training or validation support.
+          </span>
+          <span>
+            Nearby narrow-group test support: {narrowGroup.split_support.test.distinct_matches}{' '}
+            matches, {narrowGroup.split_support.test.wins} wins, and{' '}
+            {narrowGroup.split_support.test.losses} losses.
+          </span>
+        </div>
         <div className="research-table-wrap">
-          <table className="research-table research-calibration-table">
-            <caption>Logistic model calibration by predicted-probability bin</caption>
+          <table className="research-table research-state-table">
             <thead>
               <tr>
-                <th scope="col">Predicted bin</th>
-                <th scope="col">Mean predicted</th>
-                <th scope="col">Observed wins</th>
+                <th scope="col">State group</th>
+                <th scope="col">Tolerance</th>
                 <th scope="col">Observations</th>
+                <th scope="col">Distinct matches</th>
+                <th scope="col">All outcomes</th>
+                <th scope="col">Train · validation · test matches</th>
               </tr>
             </thead>
             <tbody>
-              {calibration.logistic.map((bin) => (
-                <tr key={bin.probability_bin}>
-                  <th scope="row">{bin.probability_bin}</th>
-                  <td>{percentage(bin.mean_predicted_probability)}</td>
-                  <td>{percentage(bin.observed_win_rate)}</td>
-                  <td>{bin.observations.toLocaleString()}</td>
+              {coverageReport.state_groups.map((group) => (
+                <tr key={group.name}>
+                  <th scope="row">{group.name}</th>
+                  <td>
+                    ±{group.tolerance.runs_needed} runs, ±
+                    {group.tolerance.balls_left} balls, ±
+                    {group.tolerance.wickets_in_hand} wickets
+                  </td>
+                  <td>{formatNumber(group.observations)}</td>
+                  <td>{formatNumber(group.distinct_matches)}</td>
+                  <td>{outcomeCount(group.wins, group.losses)}</td>
+                  <td>
+                    {evaluationSplits
+                      .map((split) =>
+                        formatNumber(
+                          group.split_support[split].distinct_matches,
+                        ),
+                      )
+                      .join(' · ')}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
-
-      <div className="research-panel research-question-panel">
-        <div className="research-section-heading">
-          <div>
-            <p className="eyebrow">The 60/36/5 question</p>
-            <h3>Direct support is extremely limited.</h3>
-          </div>
-          <strong className="exact-support">
-            {exactCoverage?.distinct_matches ?? 0} exact match
-          </strong>
+        <div className="research-state-outcomes">
+          {coverageReport.state_groups.map((group) => (
+            <article key={`${group.name}-outcomes`}>
+              <h4>{group.name} group outcomes by split</h4>
+              <p>
+                {evaluationSplits
+                  .map((split) => {
+                    const support = group.split_support[split]
+                    return `${split}: ${outcomeCount(
+                      support.wins,
+                      support.losses,
+                    )}`
+                  })
+                  .join(' · ')}
+              </p>
+            </article>
+          ))}
         </div>
-        <p className="research-explainer">
-          The sole exact-state match was in the test split and ended in a loss.
-          There are no exact-state training or validation matches, so this is
-          not enough evidence for an empirical exact-state win rate.
+        <p className="research-caveat">
+          A match can contribute multiple state observations. Match counts and
+          outcome totals are shown separately so correlated deliveries are not
+          mistaken for independent matches.
         </p>
-        <div className="research-table-wrap">
-          <table className="research-table">
-            <caption>Comparable chase-state support; matches counted once</caption>
-            <thead>
-              <tr>
-                <th scope="col">Group</th>
-                <th scope="col">State tolerance</th>
-                <th scope="col">All matches</th>
-                <th scope="col">Training matches</th>
-                <th scope="col">Training wins-losses</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ['Exact', exactCoverage],
-                ['Narrow', narrowCoverage],
-                ['Broad', broadCoverage],
-              ].map(([label, group]) => {
-                if (!group || typeof group === 'string') return null
-                const support = group.split_support.training
-                return (
-                  <tr key={label as string}>
-                    <th scope="row">{label as string}</th>
-                    <td>
-                      {group.name === 'exact' ? (
-                        '60 needed, 36 balls, 5 wickets'
-                      ) : (
-                        <>
-                          ±{group.tolerance.runs_needed} runs, ±
-                          {group.tolerance.balls_left} balls, ±
-                          {group.tolerance.wickets_in_hand}{' '}
-                          {group.tolerance.wickets_in_hand === 1
-                            ? 'wicket'
-                            : 'wickets'}
-                        </>
-                      )}
-                    </td>
-                    <td>{group.distinct_matches.toLocaleString()}</td>
-                    <td>{support.distinct_matches.toLocaleString()}</td>
-                    <td>
-                      {support.wins}-{support.losses}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-        <p className="research-baseline-note">
-          Selected baseline: {comparison.baseline.selected_group} window,
-          {' '}{comparison.baseline.training_match_support.matches} training
-          matches, {comparison.baseline.training_match_support.wins} wins, and{' '}
-          {comparison.baseline.training_match_support.losses} losses (
-          {percentage(comparison.baseline.win_probability)}).
-        </p>
-      </div>
-      <p className="research-footnote">
-        Archive dates: {dateRange(coverage.dataset.date_range)}. Research snapshot:{' '}
-        <code>{coverage.dataset_version}</code>.
-      </p>
+      </section>
     </section>
   )
 }
