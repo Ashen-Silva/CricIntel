@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
-import ResearchLab from './ResearchLab'
 import './App.css'
+import ResearchLab from './ResearchLab'
 
 type ModelSupport = {
   training_matches: number | null
@@ -1008,8 +1008,6 @@ function App() {
           onSelectDelivery={setSelectedDeliveryIndex}
         />
 
-        <ResearchLab />
-
         <section className="tools-grid" aria-label="Prediction tools">
           <article className="tool-card">
             <div className="card-kicker">
@@ -1141,6 +1139,7 @@ function App() {
             />
           </article>
         </section>
+        <ResearchLab />
       </main>
 
       <footer className="site-footer">
