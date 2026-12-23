@@ -108,6 +108,57 @@ class ReplayMatchListResponse(BaseModel):
     matches: list[ReplayMatchSummary]
 
 
+class AnalysisOptionsResponse(BaseModel):
+    players: list[str]
+    teams: list[str]
+    seasons: list[str]
+    venues: list[str]
+
+
+class PlayerAnalysisResponse(BaseModel):
+    entity_type: Literal["player"]
+    entity: str
+    matches: int = Field(ge=0)
+    batting_innings: int = Field(ge=0)
+    runs: int = Field(ge=0)
+    balls_faced: int = Field(ge=0)
+    strike_rate: float | None = Field(default=None, ge=0)
+    fours: int = Field(ge=0)
+    sixes: int = Field(ge=0)
+    dismissals: int = Field(ge=0)
+    batting_average: float | None = Field(default=None, ge=0)
+    bowling_innings: int = Field(ge=0)
+    runs_conceded: int = Field(ge=0)
+    legal_balls_bowled: int = Field(ge=0)
+    wickets: int = Field(ge=0)
+    economy: float | None = Field(default=None, ge=0)
+    bowling_average: float | None = Field(default=None, ge=0)
+
+
+class TeamAnalysisResponse(BaseModel):
+    entity_type: Literal["team"]
+    entity: str
+    matches: int = Field(ge=0)
+    wins: int = Field(ge=0)
+    losses: int = Field(ge=0)
+    unresolved_results: int = Field(ge=0)
+    team_innings: int = Field(ge=0)
+    runs_scored: int = Field(ge=0)
+    batting_balls: int = Field(ge=0)
+    run_rate: float | None = Field(default=None, ge=0)
+    runs_conceded: int = Field(ge=0)
+    bowling_balls: int = Field(ge=0)
+    economy: float | None = Field(default=None, ge=0)
+    wickets_lost: int = Field(ge=0)
+    wickets_taken: int = Field(ge=0)
+
+
+AnalysisResponse = Annotated[
+    PlayerAnalysisResponse | TeamAnalysisResponse,
+    Field(discriminator="entity_type"),
+]
+
+
 class ReplayDeliveryResponse(BaseModel):
     delivery_index: int = Field(ge=1)
     over_index: int = Field(ge=0)
@@ -159,6 +210,8 @@ class ApiError(BaseModel):
         "model_unavailable",
         "dataset_unavailable",
         "match_not_found",
+        "analysis_unavailable",
+        "analysis_not_found",
     ]
     message: str
     details: dict | None = None
