@@ -3,7 +3,7 @@
   "info": {
     "title": "CricIntel Prediction API",
     "version": "1.0.0",
-    "description": "Contract for historical IPL chase-win and first-innings score forecasts, with delivery-by-delivery match replay. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees."
+    "description": "Contract for historical IPL chase-win and first-innings score forecasts, with delivery-by-delivery match replay. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees. Player and team analysis uses the Cricsheet source archive."
   },
   "servers": [
     {
@@ -294,6 +294,191 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/analysis/options": {
+      "get": {
+        "summary": "Get Analysis Options",
+        "operationId": "getAnalysisOptions",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisOptionsResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analysis": {
+      "get": {
+        "summary": "Get Analysis",
+        "operationId": "getPlayerOrTeamAnalysis",
+        "parameters": [
+          {
+            "name": "entity_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "player",
+                "team"
+              ],
+              "type": "string",
+              "title": "Entity Type"
+            }
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Entity"
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Season"
+            }
+          },
+          {
+            "name": "venue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Venue"
+            }
+          },
+          {
+            "name": "opponent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Opponent"
+            }
+          },
+          {
+            "name": "phase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "powerplay",
+                    "middle",
+                    "death"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Phase"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PlayerAnalysisResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TeamAnalysisResponse"
+                    }
+                  ],
+                  "discriminator": {
+                    "propertyName": "entity_type",
+                    "mapping": {
+                      "player": "#/components/schemas/PlayerAnalysisResponse",
+                      "team": "#/components/schemas/TeamAnalysisResponse"
+                    }
+                  },
+                  "title": "Response Getplayerorteamanalysis"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         }
       }
@@ -844,7 +1029,9 @@
                   "unsupported_condition",
                   "model_unavailable",
                   "dataset_unavailable",
-                  "match_not_found"
+                  "match_not_found",
+                  "analysis_unavailable",
+                  "analysis_not_found"
                 ]
               },
               "message": {
@@ -857,6 +1044,288 @@
             }
           }
         }
+      },
+      "AnalysisOptionsResponse": {
+        "properties": {
+          "players": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Players"
+          },
+          "teams": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Teams"
+          },
+          "seasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Seasons"
+          },
+          "venues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Venues"
+          }
+        },
+        "type": "object",
+        "required": [
+          "players",
+          "teams",
+          "seasons",
+          "venues"
+        ],
+        "title": "AnalysisOptionsResponse"
+      },
+      "PlayerAnalysisResponse": {
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "const": "player",
+            "title": "Entity Type"
+          },
+          "entity": {
+            "type": "string",
+            "title": "Entity"
+          },
+          "matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matches"
+          },
+          "batting_innings": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Batting Innings"
+          },
+          "runs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Runs"
+          },
+          "balls_faced": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Balls Faced"
+          },
+          "strike_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strike Rate"
+          },
+          "fours": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fours"
+          },
+          "sixes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sixes"
+          },
+          "dismissals": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Dismissals"
+          },
+          "batting_average": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batting Average"
+          },
+          "bowling_innings": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Bowling Innings"
+          },
+          "runs_conceded": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Runs Conceded"
+          },
+          "legal_balls_bowled": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Legal Balls Bowled"
+          },
+          "wickets": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Wickets"
+          },
+          "economy": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Economy"
+          },
+          "bowling_average": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bowling Average"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_type",
+          "entity",
+          "matches",
+          "batting_innings",
+          "runs",
+          "balls_faced",
+          "fours",
+          "sixes",
+          "dismissals",
+          "bowling_innings",
+          "runs_conceded",
+          "legal_balls_bowled",
+          "wickets"
+        ],
+        "title": "PlayerAnalysisResponse"
+      },
+      "TeamAnalysisResponse": {
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "const": "team",
+            "title": "Entity Type"
+          },
+          "entity": {
+            "type": "string",
+            "title": "Entity"
+          },
+          "matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matches"
+          },
+          "wins": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Wins"
+          },
+          "losses": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Losses"
+          },
+          "unresolved_results": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unresolved Results"
+          },
+          "team_innings": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Team Innings"
+          },
+          "runs_scored": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Runs Scored"
+          },
+          "batting_balls": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Batting Balls"
+          },
+          "run_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Rate"
+          },
+          "runs_conceded": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Runs Conceded"
+          },
+          "bowling_balls": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Bowling Balls"
+          },
+          "economy": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Economy"
+          },
+          "wickets_lost": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Wickets Lost"
+          },
+          "wickets_taken": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Wickets Taken"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entity_type",
+          "entity",
+          "matches",
+          "wins",
+          "losses",
+          "unresolved_results",
+          "team_innings",
+          "runs_scored",
+          "batting_balls",
+          "runs_conceded",
+          "bowling_balls",
+          "wickets_lost",
+          "wickets_taken"
+        ],
+        "title": "TeamAnalysisResponse"
       }
     }
   }
