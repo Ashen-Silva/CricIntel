@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import './App.css'
+import PlayerAnalysis from './PlayerAnalysis'
 import ResearchLab from './ResearchLab'
 
 type ModelSupport = {
@@ -1139,6 +1140,7 @@ function App() {
             />
           </article>
         </section>
+        <PlayerAnalysis />
         <ResearchLab />
       </main>
 
