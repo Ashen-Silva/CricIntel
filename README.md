@@ -293,18 +293,12 @@ conditions return HTTP 422 with `error.code` set to `invalid_input` or
 
 ## Research Lab
 
-The app's Research Lab reads the saved model comparison in
-`models/chase_model_comparison.json` and the generated cohort and 60/36/5 coverage
-snapshot in `models/chase_state_coverage.json`. Rebuild the comparison and coverage
-reports after changing the source dataset, splits, or model:
+The app's Research Lab reads the saved evaluation reports in
+`models/chase_state_coverage.json` and `models/chase_model_comparison.json`. It shows
+the dataset and chronological split coverage, held-out Brier and log-loss scores,
+probability calibration, and exact/narrow/broad support for the 60/36/5 state.
+The exact state has one test match and no training or validation support; the
+nearby-state baseline is displayed separately.
 
-```powershell
-.\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
-.\.venv\Scripts\python.exe .\backend\scripts\measure_chase_coverage.py
-```
-
-Then rebuild the frontend from `frontend/` with `npm run build`. The Research Lab
-shows archive and split counts, test metrics and calibration, and exact, narrow, and
-broad comparable-state support. The exact 60/36/5 estimate remains clearly
-distinguished from its nearby-state baseline because the dataset has only one exact
-match and none in training or validation.
+After updating the dataset or model evaluation reports, rebuild the frontend from
+`frontend/` with `npm run build` so the view bundles the current saved report data.
