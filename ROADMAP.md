@@ -42,7 +42,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 
 ## Phase 5 — Add replay and analysis features
 
-1. **Build historical match replay.** Let the user select a match and step through its recorded deliveries. Reuse the chase-state calculations and plot how win probability changes. Label replay estimates as retrospective when the model was trained after the match took place.
+1. **Build historical match replay (done).** Let the user select a match and step through its recorded deliveries. Reuse the chase-state calculations and plot how win probability changes. Label replay estimates as retrospective when the model was trained after the match took place.
 2. **Create a Research Lab view.** Show the dataset coverage, model comparison metrics, calibration, and the number of comparable chases for the 60/36/5 question. Use the saved evaluation results so the page can be reproduced when the dataset or model changes.
 3. **Add player and team analysis.** Calculate batting and bowling statistics using the correct attribution rules. Add filters for phase, season, venue, and opponent as the data supports them. Show sample sizes and identify metrics that cannot be calculated for the selected group.
 4. **Explore pre-match predictions.** Add a separate pre-match model if historical team and venue information gives it enough support. Calculate inputs using information available before the match date. Evaluate the result against a simple historical baseline.
