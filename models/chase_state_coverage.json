@@ -1,0 +1,160 @@
+{
+  "dataset_version": "cricsheet-ipl-male-2026-12-07-sha256-96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c",
+  "dataset": {
+    "archive_records": 1243,
+    "eligible_matches": 1179,
+    "excluded_records": 64,
+    "date_range": [
+      "2008-04-18",
+      "2026-05-31"
+    ],
+    "splits": {
+      "training": {
+        "matches": 825,
+        "date_range": [
+          "2008-04-18",
+          "2021-10-13"
+        ]
+      },
+      "validation": {
+        "matches": 177,
+        "date_range": [
+          "2021-10-15",
+          "2024-04-16"
+        ]
+      },
+      "test": {
+        "matches": 177,
+        "date_range": [
+          "2024-04-17",
+          "2026-05-31"
+        ]
+      }
+    }
+  },
+  "state_groups": [
+    {
+      "name": "exact",
+      "center": {
+        "runs_needed": 60,
+        "balls_left": 36,
+        "wickets_in_hand": 5
+      },
+      "tolerance": {
+        "runs_needed": 0,
+        "balls_left": 0,
+        "wickets_in_hand": 0
+      },
+      "observations": 1,
+      "distinct_matches": 1,
+      "decided_matches": 1,
+      "wins": 0,
+      "losses": 1,
+      "split_support": {
+        "training": {
+          "observations": 0,
+          "distinct_matches": 0,
+          "decided_matches": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "validation": {
+          "observations": 0,
+          "distinct_matches": 0,
+          "decided_matches": 0,
+          "wins": 0,
+          "losses": 0
+        },
+        "test": {
+          "observations": 1,
+          "distinct_matches": 1,
+          "decided_matches": 1,
+          "wins": 0,
+          "losses": 1
+        }
+      }
+    },
+    {
+      "name": "narrow",
+      "center": {
+        "runs_needed": 60,
+        "balls_left": 36,
+        "wickets_in_hand": 5
+      },
+      "tolerance": {
+        "runs_needed": 5,
+        "balls_left": 6,
+        "wickets_in_hand": 1
+      },
+      "observations": 1059,
+      "distinct_matches": 204,
+      "decided_matches": 204,
+      "wins": 79,
+      "losses": 125,
+      "split_support": {
+        "training": {
+          "observations": 721,
+          "distinct_matches": 138,
+          "decided_matches": 138,
+          "wins": 51,
+          "losses": 87
+        },
+        "validation": {
+          "observations": 203,
+          "distinct_matches": 39,
+          "decided_matches": 39,
+          "wins": 15,
+          "losses": 24
+        },
+        "test": {
+          "observations": 135,
+          "distinct_matches": 27,
+          "decided_matches": 27,
+          "wins": 13,
+          "losses": 14
+        }
+      }
+    },
+    {
+      "name": "broad",
+      "center": {
+        "runs_needed": 60,
+        "balls_left": 36,
+        "wickets_in_hand": 5
+      },
+      "tolerance": {
+        "runs_needed": 10,
+        "balls_left": 12,
+        "wickets_in_hand": 2
+      },
+      "observations": 6147,
+      "distinct_matches": 579,
+      "decided_matches": 579,
+      "wins": 252,
+      "losses": 327,
+      "split_support": {
+        "training": {
+          "observations": 4378,
+          "distinct_matches": 406,
+          "decided_matches": 406,
+          "wins": 170,
+          "losses": 236
+        },
+        "validation": {
+          "observations": 1020,
+          "distinct_matches": 94,
+          "decided_matches": 94,
+          "wins": 38,
+          "losses": 56
+        },
+        "test": {
+          "observations": 749,
+          "distinct_matches": 79,
+          "decided_matches": 79,
+          "wins": 44,
+          "losses": 35
+        }
+      }
+    }
+  ]
+}
