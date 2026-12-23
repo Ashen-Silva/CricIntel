@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Dispatch, FormEvent, SetStateAction } from 'react'
+import ResearchLab from './ResearchLab'
 import './App.css'
 
 type ModelSupport = {
@@ -1006,6 +1007,8 @@ function App() {
           selectedDeliveryIndex={selectedDeliveryIndex}
           onSelectDelivery={setSelectedDeliveryIndex}
         />
+
+        <ResearchLab />
 
         <section className="tools-grid" aria-label="Prediction tools">
           <article className="tool-card">
