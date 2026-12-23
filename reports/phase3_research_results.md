@@ -187,14 +187,12 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
 .\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
 .\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
-.\.venv\Scripts\python.exe .\backend\scripts\measure_chase_coverage.py
 .\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 ```
 
 The scripts write the generated CSV datasets under `data/processed/` and the model
-artifacts and JSON evaluation reports under `models/`, including the chase-state
-coverage snapshot used by the Research Lab. Repeatability and reported
+artifacts and JSON evaluation reports under `models/`. Repeatability and reported
 metrics are tied to the archive checksum, eligibility rules, split dates, and model
 settings recorded above.
 
