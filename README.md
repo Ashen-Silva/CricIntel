@@ -22,6 +22,23 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe --version
 ```
 
+To run the application locally, start the API and frontend in separate
+PowerShell terminals from the project folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
+```
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Open `http://127.0.0.1:5173/`. The Vite development server proxies `/api`
+requests to the local FastAPI server. The API loads prediction artifacts from
+`models/` and replay data from `data/processed/`.
+
 ## Data source
 
 The project uses historical ball-by-ball data from [Cricsheet](https://cricsheet.org/), available under the [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/). The original IPL JSON archive is stored locally under `data/raw/`.
