@@ -39,6 +39,26 @@ class ApiContractTests(unittest.TestCase):
             ["estimated", "confirmed", "unavailable"],
         )
 
+    def test_defines_player_and_team_analysis_operations(self):
+        paths = self.contract["paths"]
+        for path in ("/api/v1/analysis/options", "/api/v1/analysis"):
+            with self.subTest(path=path):
+                self.assertIn(path, paths)
+                self.assertIn("get", paths[path])
+                self.assertEqual(
+                    paths[path]["get"],
+                    self.generated_contract["paths"][path]["get"],
+                )
+        schemas = self.contract["components"]["schemas"]
+        self.assertIn("AnalysisOptionsResponse", schemas)
+        self.assertIn("PlayerAnalysisResponse", schemas)
+        self.assertIn("TeamAnalysisResponse", schemas)
+        error_codes = schemas["ApiErrorResponse"]["properties"]["error"][
+            "properties"
+        ]["code"]["enum"]
+        self.assertIn("analysis_unavailable", error_codes)
+        self.assertIn("analysis_not_found", error_codes)
+
     def test_chase_contract_includes_state_and_terminal_response_schemas(self):
         schemas = self.contract["components"]["schemas"]
         request = schemas["ChasePredictionRequest"]
@@ -145,6 +165,8 @@ class ApiContractTests(unittest.TestCase):
                 "model_unavailable",
                 "dataset_unavailable",
                 "match_not_found",
+                "analysis_unavailable",
+                "analysis_not_found",
             },
         )
 
