@@ -47,7 +47,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 3. **Add player and team analysis (done).** The app reads player and venue fields from the Cricsheet archive and provides batting, bowling, team scoring, and match-result summaries with phase, season, venue, and opponent filters. Attribution rules, sample sizes, and unavailable averages are documented in the README.
 4. **Explore pre-match predictions (evaluated; not served).** Built a chronological Elo-and-venue model using pre-match-only history and evaluated it against a 50% baseline. The learned models underperformed the baseline on held-out data, so they remain research artifacts and are not exposed in the app.
 5. **Add a chase simulator (done; research preview).** Resample historical training-period delivery transitions from a chase state with a fixed seed. Show outcome frequencies at increasing simulation counts and the changes between checkpoints; document the transition-sampling limitations.
-6. **Explore playing XI selection if the player data supports it.** Define the selection objective and constraints for availability and squad composition before choosing an optimization method. Return the selected XI and its objective value, or explain which constraints prevented a feasible selection.
+6. **Explore playing XI selection (evaluated; deferred).** The archive has per-match player names but no verified squad availability, player roles, or nationality. The README records a proposed objective and required squad constraints; without those inputs, no feasible XI or objective value can be established.
 
 ## Phase 6 — Verify and release
 
