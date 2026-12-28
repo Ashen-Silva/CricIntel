@@ -120,6 +120,112 @@
   margin-bottom: 42px;
 }
 
+.simulator-section {
+  margin-bottom: 42px;
+}
+
+.simulator-card {
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 12px 30px rgb(25 48 36 / 4%);
+}
+
+.simulator-form {
+  max-width: 760px;
+}
+
+.simulation-results {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.simulation-outcome-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.simulation-outcome-summary p {
+  margin: 0;
+  padding: 13px;
+  border-radius: 8px;
+  background: #f6f8f4;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.simulation-outcome-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.simulation-reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.simulation-reasons li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid #e8ece6;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.simulation-reasons strong {
+  color: var(--ink);
+}
+
+.simulation-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.simulation-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 11px;
+}
+
+.simulation-table th,
+.simulation-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e8ece6;
+  white-space: nowrap;
+}
+
+.simulation-table thead th {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.simulation-table tbody th {
+  color: var(--ink);
+}
+
+.simulation-note {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 .replay-intro {
   display: flex;
   align-items: flex-end;
@@ -829,6 +935,27 @@
 
   .replay-section {
     margin-bottom: 30px;
+  }
+
+  .simulator-section {
+    margin-bottom: 30px;
+  }
+
+  .simulator-card {
+    padding: 17px;
+  }
+
+  .simulation-outcome-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simulation-reasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simulation-table th,
+  .simulation-table td {
+    padding: 9px 8px;
   }
 
   .replay-intro {

@@ -128,6 +128,35 @@ type HistoricalReplay = {
   deliveries: ReplayDelivery[]
 }
 
+type ChaseSimulationCheckpoint = {
+  simulations: number
+  chasing_team_wins: number
+  defending_team_wins: number
+  chasing_team_win_probability: number
+  change_from_previous: number | null
+  outcome_distribution: Record<string, number>
+}
+
+type ChaseSimulation = {
+  state: {
+    runs_needed: number
+    balls_left: number
+    wickets_in_hand: number
+  }
+  seed: number
+  dataset_version: string
+  method: 'historical_transition_resampling'
+  reference_training_matches: number
+  initial_transition_support: number
+  checkpoints: ChaseSimulationCheckpoint[]
+}
+
+type SimulationForm = {
+  runsNeeded: string
+  ballsLeft: string
+  wicketsInHand: string
+}
+
 type ReplayRequestState = {
   loading: boolean
   error: string | null
@@ -144,6 +173,12 @@ const initialForecastForm: ForecastForm = {
   currentRuns: '82',
   legalBallsUsed: '60',
   wicketsLost: '3',
+}
+
+const initialSimulationForm: SimulationForm = {
+  runsNeeded: '60',
+  ballsLeft: '36',
+  wicketsInHand: '5',
 }
 
 const emptyRequestState = {
@@ -815,14 +850,185 @@ function HistoricalReplay({
   )
 }
 
+function ChaseSimulatorPanel({
+  form,
+  request,
+  onFieldChange,
+  onSubmit,
+}: {
+  form: SimulationForm
+  request: RequestState<ChaseSimulation>
+  onFieldChange: (field: keyof SimulationForm, value: string) => void
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void
+}) {
+  const result = request.result?.response
+  const finalCheckpoint = result?.checkpoints.at(-1)
+
+  return (
+    <section className="simulator-section" aria-labelledby="simulator-title">
+      <div className="replay-intro">
+        <div>
+          <p className="eyebrow">Chase simulator · research preview</p>
+          <h2 id="simulator-title">Explore possible chase outcomes.</h2>
+        </div>
+        <p>
+          Simulated deliveries are resampled from similar states in historical
+          training chases. Results are exploratory, not match predictions.
+        </p>
+      </div>
+      <div className="simulator-card">
+        <form className="simulator-form" onSubmit={onSubmit}>
+          <div className="field-grid">
+            <NumberField
+              id="simulation-runs-needed"
+              label="Runs still needed"
+              value={form.runsNeeded}
+              min={1}
+              max={500}
+              onChange={(value) => onFieldChange('runsNeeded', value)}
+            />
+            <NumberField
+              id="simulation-balls-left"
+              label="Legal balls left"
+              value={form.ballsLeft}
+              min={1}
+              max={120}
+              onChange={(value) => onFieldChange('ballsLeft', value)}
+            />
+            <NumberField
+              id="simulation-wickets-in-hand"
+              label="Wickets in hand"
+              value={form.wicketsInHand}
+              min={1}
+              max={10}
+              onChange={(value) => onFieldChange('wicketsInHand', value)}
+            />
+          </div>
+          <p className="form-note">
+            Fixed seed 42 · checkpoints at 100, 1,000, and 5,000 simulations.
+          </p>
+          <button
+            className="submit-button"
+            type="submit"
+            disabled={request.loading}
+          >
+            {request.loading ? 'Simulating…' : 'Simulate chase outcomes'}
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+
+        {request.loading && (
+          <p className="request-message" role="status">
+            Simulating historical delivery paths…
+          </p>
+        )}
+        {request.error && (
+          <p className="request-error" role="alert">
+            {request.error}
+          </p>
+        )}
+        {result && finalCheckpoint && (
+          <div className="simulation-results" aria-live="polite">
+            <p className="eyebrow">
+              Outcome frequencies at {finalCheckpoint.simulations.toLocaleString()}{' '}
+              simulations
+            </p>
+            <div className="simulation-outcome-summary">
+              <p>
+                Chasing wins <strong>{finalCheckpoint.chasing_team_wins.toLocaleString()}</strong>
+              </p>
+              <p>
+                Defending wins <strong>{finalCheckpoint.defending_team_wins.toLocaleString()}</strong>
+              </p>
+              <p>
+                Chase-win frequency{' '}
+                <strong>
+                  {(finalCheckpoint.chasing_team_win_probability * 100).toFixed(1)}%
+                </strong>
+              </p>
+            </div>
+            <ul className="simulation-reasons" aria-label="Final outcome breakdown">
+              {Object.entries(finalCheckpoint.outcome_distribution).map(
+                ([reason, count]) => (
+                  <li key={reason}>
+                    <span>
+                      {reason === 'target_reached'
+                        ? 'Target reached'
+                        : reason === 'all_out'
+                          ? 'All out'
+                          : 'Balls exhausted'}
+                    </span>
+                    <strong>{count.toLocaleString()}</strong>
+                  </li>
+                ),
+              )}
+            </ul>
+            <div className="simulation-table-wrap">
+              <table className="simulation-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Simulations</th>
+                    <th scope="col">Chasing wins</th>
+                    <th scope="col">Defending wins</th>
+                    <th scope="col">Chase-win frequency</th>
+                    <th scope="col">Change from prior</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.checkpoints.map((checkpoint) => (
+                    <tr key={checkpoint.simulations}>
+                      <th scope="row">{checkpoint.simulations.toLocaleString()}</th>
+                      <td>{checkpoint.chasing_team_wins.toLocaleString()}</td>
+                      <td>{checkpoint.defending_team_wins.toLocaleString()}</td>
+                      <td>
+                        {(checkpoint.chasing_team_win_probability * 100).toFixed(1)}%
+                      </td>
+                      <td>
+                        {checkpoint.change_from_previous === null
+                          ? '—'
+                          : `${(checkpoint.change_from_previous * 100).toFixed(1)} points`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="simulation-note">
+              Resampled {result.initial_transition_support.toLocaleString()} nearby
+              historical delivery transitions at the starting state from{' '}
+              {result.reference_training_matches.toLocaleString()} training matches.
+              A fixed seed makes this run reproducible; later checkpoints reuse the
+              same path sequence. Frequencies depend on this historical sample and
+              the transition-matching method.
+            </p>
+            <ModelDetails
+              modelVersion="historical-transition-resampling-v1"
+              datasetVersion={result.dataset_version}
+            />
+          </div>
+        )}
+        {!request.loading && !request.error && !result && (
+          <div className="result-placeholder">
+            Simulation outcomes and convergence will appear here.
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function App() {
   const [chaseForm, setChaseForm] = useState(initialChaseForm)
   const [forecastForm, setForecastForm] = useState(initialForecastForm)
+  const [simulationForm, setSimulationForm] = useState(initialSimulationForm)
   const [chaseRequest, setChaseRequest] = useState<RequestState<ChaseResponse>>(
     emptyRequestState,
   )
   const [forecastRequest, setForecastRequest] = useState<
     RequestState<ForecastResponse>
+  >(emptyRequestState)
+  const [simulationRequest, setSimulationRequest] = useState<
+    RequestState<ChaseSimulation>
   >(emptyRequestState)
   const [replayMatches, setReplayMatches] = useState<ReplayMatch[]>([])
   const [replayMatchesLoading, setReplayMatchesLoading] = useState(true)
@@ -911,6 +1117,10 @@ function App() {
     setForecastForm((current) => ({ ...current, [field]: value }))
   }
 
+  function updateSimulationField(field: keyof SimulationForm, value: string) {
+    setSimulationForm((current) => ({ ...current, [field]: value }))
+  }
+
   function selectReplayMatch(matchId: string) {
     setSelectedDeliveryIndex(0)
     setReplayRequest({
@@ -966,6 +1176,31 @@ function App() {
     )
   }
 
+  function handleSimulationSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!event.currentTarget.reportValidity()) return
+
+    const runsNeeded = Number(simulationForm.runsNeeded)
+    const ballsLeft = Number(simulationForm.ballsLeft)
+    const wicketsInHand = Number(simulationForm.wicketsInHand)
+
+    void submitRequest(
+      '/api/v1/chase/simulate',
+      {
+        runs_needed: runsNeeded,
+        balls_left: ballsLeft,
+        wickets_in_hand: wicketsInHand,
+        scheduled_overs: 20,
+        target_revised: false,
+        super_over: false,
+        simulation_counts: [100, 1000, 5000],
+        seed: 42,
+      },
+      `${runsNeeded} runs needed · ${ballsLeft} balls left · ${wicketsInHand} wickets in hand`,
+      setSimulationRequest,
+    )
+  }
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -1007,6 +1242,13 @@ function App() {
           replay={replayRequest}
           selectedDeliveryIndex={selectedDeliveryIndex}
           onSelectDelivery={setSelectedDeliveryIndex}
+        />
+
+        <ChaseSimulatorPanel
+          form={simulationForm}
+          request={simulationRequest}
+          onFieldChange={updateSimulationField}
+          onSubmit={handleSimulationSubmit}
         />
 
         <section className="tools-grid" aria-label="Prediction tools">
