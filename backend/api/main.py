@@ -29,6 +29,8 @@ from backend.api.schemas import (
     ApiErrorResponse,
     AnalysisOptionsResponse,
     AnalysisResponse,
+    ChaseSimulationRequest,
+    ChaseSimulationResponse,
     ChasePredictionRequest,
     ChasePredictionResponse,
     ConfirmedChaseResponse,
@@ -45,6 +47,11 @@ from backend.api.schemas import (
     TeamAnalysisResponse,
     UnavailableChaseResponse,
     UnavailableForecastResponse,
+)
+from backend.api.simulator_service import (
+    ChaseSimulator,
+    ChaseSimulatorError,
+    SimulationState,
 )
 
 
@@ -76,6 +83,7 @@ def create_app(
     replay_service: ReplayService | None = None,
     analytics_archive_path: Path = DEFAULT_ANALYTICS_ARCHIVE,
     analytics_service: PlayerAnalyticsService | None = None,
+    chase_simulator: ChaseSimulator | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -95,6 +103,18 @@ def create_app(
             except ReplayDatasetError as error:
                 LOGGER.error("Historical replay unavailable: %s", error)
                 app.state.replay_service = None
+        if chase_simulator is not None:
+            app.state.chase_simulator = chase_simulator
+        elif app.state.replay_service is not None:
+            try:
+                app.state.chase_simulator = ChaseSimulator.load(
+                    data_dir, app.state.replay_service
+                )
+            except ChaseSimulatorError as error:
+                LOGGER.error("Chase simulation unavailable: %s", error)
+                app.state.chase_simulator = None
+        else:
+            app.state.chase_simulator = None
         app.state.analytics_service = analytics_service
         app.state.analytics_archive_path = analytics_archive_path
         yield
@@ -104,7 +124,7 @@ def create_app(
         version="1.0.0",
         description=(
             "Historical IPL chase-win and first-innings score predictions, "
-            "delivery-by-delivery match replay, and player and team analysis."
+            "delivery-by-delivery match replay and simulation, and player and team analysis."
         ),
         lifespan=lifespan,
     )
@@ -255,6 +275,51 @@ def create_app(
                 _replay_delivery_response(delivery, models)
                 for delivery in record.deliveries
             ],
+        )
+
+    @app.post(
+        "/api/v1/chase/simulate",
+        summary="Simulate a chase using historical delivery transitions",
+        description=(
+            "Runs reproducible Monte Carlo paths by resampling transitions from "
+            "eligible training-period chases and reports cumulative outcomes."
+        ),
+        response_model=ChaseSimulationResponse,
+        responses={
+            422: {"model": ApiErrorResponse},
+            503: {"model": ApiErrorResponse},
+        },
+        operation_id="simulateChase",
+    )
+    def simulate_chase(
+        payload: ChaseSimulationRequest, request: Request
+    ) -> ChaseSimulationResponse:
+        _validate_supported_conditions(
+            scheduled_overs=payload.scheduled_overs,
+            super_over=payload.super_over,
+            revised=payload.target_revised,
+            revised_field="target_revised",
+            match_description="chases",
+        )
+        simulator = _get_chase_simulator(request)
+        try:
+            result = simulator.simulate(
+                SimulationState(
+                    runs_needed=payload.runs_needed,
+                    balls_left=payload.balls_left,
+                    wickets_in_hand=payload.wickets_in_hand,
+                ),
+                payload.simulation_counts,
+                payload.seed,
+            )
+        except ChaseSimulatorError as error:
+            raise ApiFailure(
+                503,
+                "simulation_unavailable",
+                str(error),
+            ) from error
+        return ChaseSimulationResponse.model_validate(
+            {**result, "dataset_version": DATASET_VERSION}
         )
 
     @app.post(
@@ -413,6 +478,17 @@ def _get_replay_service(request: Request) -> ReplayService:
             "The historical replay dataset is not available.",
         )
     return replay_data
+
+
+def _get_chase_simulator(request: Request) -> ChaseSimulator:
+    simulator = getattr(request.app.state, "chase_simulator", None)
+    if simulator is None:
+        raise ApiFailure(
+            503,
+            "simulation_unavailable",
+            "Historical delivery data for the chase simulator is unavailable.",
+        )
+    return simulator
 
 
 def _get_analytics_service(request: Request) -> PlayerAnalyticsService:

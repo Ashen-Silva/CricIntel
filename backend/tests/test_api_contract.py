@@ -39,6 +39,46 @@ class ApiContractTests(unittest.TestCase):
             ["estimated", "confirmed", "unavailable"],
         )
 
+    def test_defines_chase_simulation_operation(self):
+        path = "/api/v1/chase/simulate"
+        self.assertIn(path, self.contract["paths"])
+        self.assertEqual(
+            self.contract["paths"][path]["post"],
+            self.generated_contract["paths"][path]["post"],
+        )
+        request = self.contract["components"]["schemas"][
+            "ChaseSimulationRequest"
+        ]
+        generated_request_name = self.generated_contract["paths"][path]["post"][
+            "requestBody"
+        ]["content"]["application/json"]["schema"]["$ref"].rsplit("/", 1)[-1]
+        generated_request = self.generated_contract["components"]["schemas"][
+            generated_request_name
+        ]
+        self.assertEqual(request["required"], generated_request["required"])
+        self.assertEqual(
+            set(request["properties"]),
+            set(generated_request["properties"]),
+        )
+        self.assertTrue(
+            {
+                "runs_needed",
+                "balls_left",
+                "wickets_in_hand",
+                "scheduled_overs",
+                "target_revised",
+                "super_over",
+                "simulation_counts",
+                "seed",
+            }.issubset(request["properties"])
+        )
+        self.assertIn(
+            "dataset_version",
+            self.contract["components"]["schemas"][
+                "ChaseSimulationResponse"
+            ]["properties"],
+        )
+
     def test_defines_player_and_team_analysis_operations(self):
         paths = self.contract["paths"]
         for path in ("/api/v1/analysis/options", "/api/v1/analysis"):
@@ -167,6 +207,7 @@ class ApiContractTests(unittest.TestCase):
                 "match_not_found",
                 "analysis_unavailable",
                 "analysis_not_found",
+                "simulation_unavailable",
             },
         )
 

@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class StrictRequest(BaseModel):
@@ -32,6 +32,33 @@ class FirstInningsForecastRequest(StrictRequest):
     wickets_lost: int = Field(ge=0, le=10, strict=True)
     scheduled_overs: int = Field(ge=1, le=20, strict=True)
     super_over: bool = Field(strict=True)
+
+
+class ChaseSimulationRequest(StrictRequest):
+    runs_needed: int = Field(ge=1, le=500, strict=True)
+    balls_left: int = Field(ge=1, le=120, strict=True)
+    wickets_in_hand: int = Field(ge=1, le=10, strict=True)
+    scheduled_overs: int = Field(ge=1, le=20, strict=True)
+    target_revised: bool = Field(strict=True)
+    super_over: bool = Field(strict=True)
+    simulation_counts: list[Annotated[int, Field(ge=1, le=20000, strict=True)]] = (
+        Field(
+            default_factory=lambda: [100, 1000, 5000],
+            min_length=2,
+            max_length=4,
+            description=(
+                "Increasing cumulative checkpoints; defaults to 100, 1000, and 5000."
+            ),
+        )
+    )
+    seed: int = Field(default=42, ge=0, le=2147483647, strict=True)
+
+    @field_validator("simulation_counts")
+    @classmethod
+    def counts_must_increase(cls, values: list[int]) -> list[int]:
+        if any(current <= previous for previous, current in zip(values, values[1:])):
+            raise ValueError("simulation_counts must be strictly increasing.")
+        return values
 
 
 class ModelSupport(BaseModel):
@@ -188,6 +215,31 @@ class HistoricalMatchReplayResponse(BaseModel):
     deliveries: list[ReplayDeliveryResponse]
 
 
+class ChaseSimulationState(BaseModel):
+    runs_needed: int
+    balls_left: int
+    wickets_in_hand: int
+
+
+class ChaseSimulationCheckpoint(BaseModel):
+    simulations: int
+    chasing_team_wins: int
+    defending_team_wins: int
+    chasing_team_win_probability: float = Field(ge=0, le=1)
+    change_from_previous: float | None = Field(default=None, ge=0, le=1)
+    outcome_distribution: dict[str, int]
+
+
+class ChaseSimulationResponse(BaseModel):
+    state: ChaseSimulationState
+    seed: int
+    dataset_version: str
+    method: Literal["historical_transition_resampling"]
+    reference_training_matches: int = Field(ge=1)
+    initial_transition_support: int = Field(ge=1)
+    checkpoints: list[ChaseSimulationCheckpoint]
+
+
 ChasePredictionResponse = Annotated[
     EstimatedChaseResponse
     | ConfirmedChaseResponse
@@ -209,6 +261,7 @@ class ApiError(BaseModel):
         "unsupported_condition",
         "model_unavailable",
         "dataset_unavailable",
+        "simulation_unavailable",
         "match_not_found",
         "analysis_unavailable",
         "analysis_not_found",

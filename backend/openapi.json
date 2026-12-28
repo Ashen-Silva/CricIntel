@@ -3,7 +3,7 @@
   "info": {
     "title": "CricIntel Prediction API",
     "version": "1.0.0",
-    "description": "Contract for historical IPL chase-win and first-innings score forecasts, with delivery-by-delivery match replay. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees. Player and team analysis uses the Cricsheet source archive."
+    "description": "Contract for historical IPL chase-win and first-innings score forecasts, delivery-by-delivery match replay and chase simulation. Predictions are estimates from the documented Cricsheet dataset and model versions, not guarantees. Player and team analysis uses the Cricsheet source archive."
   },
   "servers": [
     {
@@ -107,6 +107,55 @@
                     "code": "model_unavailable",
                     "message": "The chase prediction model is not available."
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chase/simulate": {
+      "post": {
+        "summary": "Simulate a chase using historical delivery transitions",
+        "description": "Runs reproducible Monte Carlo paths by resampling transitions from eligible training-period chases and reports cumulative outcomes.",
+        "operationId": "simulateChase",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChaseSimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChaseSimulationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -527,6 +576,64 @@
           "super_over": {
             "type": "boolean",
             "description": "Whether this state belongs to a Super Over."
+          }
+        }
+      },
+      "ChaseSimulationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "runs_needed",
+          "balls_left",
+          "wickets_in_hand",
+          "scheduled_overs",
+          "target_revised",
+          "super_over"
+        ],
+        "properties": {
+          "runs_needed": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "balls_left": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "wickets_in_hand": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "scheduled_overs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Only 20-over regulation chases are supported."
+          },
+          "target_revised": {
+            "type": "boolean"
+          },
+          "super_over": {
+            "type": "boolean"
+          },
+          "simulation_counts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20000
+            },
+            "minItems": 2,
+            "maxItems": 4,
+            "description": "Increasing cumulative checkpoints; defaults to 100, 1000, and 5000."
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 42
           }
         }
       },
@@ -1007,6 +1114,106 @@
           }
         }
       },
+      "ChaseSimulationResponse": {
+        "type": "object",
+        "required": [
+          "state",
+          "seed",
+          "dataset_version",
+          "method",
+          "reference_training_matches",
+          "initial_transition_support",
+          "checkpoints"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/ChaseSimulationState"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "dataset_version": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string",
+            "const": "historical_transition_resampling"
+          },
+          "reference_training_matches": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "initial_transition_support": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checkpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChaseSimulationCheckpoint"
+            }
+          }
+        }
+      },
+      "ChaseSimulationState": {
+        "type": "object",
+        "required": [
+          "runs_needed",
+          "balls_left",
+          "wickets_in_hand"
+        ],
+        "properties": {
+          "runs_needed": {
+            "type": "integer"
+          },
+          "balls_left": {
+            "type": "integer"
+          },
+          "wickets_in_hand": {
+            "type": "integer"
+          }
+        }
+      },
+      "ChaseSimulationCheckpoint": {
+        "type": "object",
+        "required": [
+          "simulations",
+          "chasing_team_wins",
+          "defending_team_wins",
+          "chasing_team_win_probability",
+          "outcome_distribution"
+        ],
+        "properties": {
+          "simulations": {
+            "type": "integer"
+          },
+          "chasing_team_wins": {
+            "type": "integer"
+          },
+          "defending_team_wins": {
+            "type": "integer"
+          },
+          "chasing_team_win_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "change_from_previous": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "outcome_distribution": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      },
       "ApiErrorResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -1031,7 +1238,8 @@
                   "dataset_unavailable",
                   "match_not_found",
                   "analysis_unavailable",
-                  "analysis_not_found"
+                  "analysis_not_found",
+                  "simulation_unavailable"
                 ]
               },
               "message": {
