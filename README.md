@@ -301,6 +301,24 @@ team-and-venue signal did not improve prediction enough to justify serving it. T
 is retained for research and is not exposed by the API or app. It also lacks toss,
 lineup, player-availability, and explicit home-team inputs.
 
+## Chase simulator
+
+The research-preview simulator samples observed delivery transitions from eligible
+training-period chases. For each step it selects up to 300 historical transitions with
+similar overs remaining and wickets in hand, preferring the closest required run rates;
+if the local pool is sparse it expands to nearby overs and wicket counts. It advances
+runs, wickets, and legal balls until the chase is won, the side is all out, or the
+scheduled balls are exhausted.
+
+The app runs cumulative checkpoints at 100, 1,000, and 5,000 paths with seed 42. The API
+allows a caller to provide a seed and increasing simulation checkpoints (up to 20,000
+paths per checkpoint). The response includes the chase-win frequency and outcome counts
+at each checkpoint, its change from the previous checkpoint, and the historical
+transition support at the initial state. The same seed and request reproduce the same
+paths. This is a historical transition-resampling experiment, not the calibrated chase
+model or a reliable forecast: source deliveries are sampled independently, rare events
+may be poorly represented, and no uncertainty guarantee is implied.
+
 ## Prediction API contract
 
 The request and response schemas, examples, and error formats are specified in the
@@ -310,6 +328,7 @@ at `/docs`.
 | Operation | Required request state | Supported conditions |
 | --- | --- | --- |
 | `POST /api/v1/chase/predict` | `runs_needed`, `balls_left`, `wickets_in_hand`, `scheduled_overs`, `target_revised`, `super_over` | Unrevised, non-Super-Over regulation chases scheduled for 20 overs. |
+| `POST /api/v1/chase/simulate` | `runs_needed`, `balls_left`, `wickets_in_hand`, `scheduled_overs`, `target_revised`, `super_over`; optional `simulation_counts`, `seed` | Unrevised, non-Super-Over in-progress regulation chase scheduled for 20 overs; samples historical delivery transitions and reports cumulative outcomes at increasing simulation counts. |
 | `POST /api/v1/first-innings/forecast` | `current_runs`, `legal_balls_used`, `wickets_lost`, `scheduled_overs`, `super_over` | Non-Super-Over regulation innings scheduled for 20 overs; in-progress estimates at 36, 60, or 90 legal balls. |
 | `GET /api/v1/analysis/options` | None | Lists available players, teams, seasons, and venues from the source archive. |
 | `GET /api/v1/analysis` | `entity_type`, `entity`; optional `season`, `venue`, `opponent`, `phase` | Historical player batting/bowling or team scoring/results, filtered to recorded regulation innings. |
@@ -319,7 +338,9 @@ the estimate, model and dataset versions, and available training support; `confi
 returns a rules-derived terminal result with `support: null`; `unavailable` identifies
 `insufficient_evidence` and includes the support available. Invalid values or unsupported
 conditions return HTTP 422 with `error.code` set to `invalid_input` or
-`unsupported_condition`. Missing model artifacts return HTTP 503 with
+`unsupported_condition`. The simulator returns cumulative outcome frequencies and
+training transition support; missing transition data returns HTTP 503 with
+`simulation_unavailable`. Missing prediction model artifacts return HTTP 503 with
 `model_unavailable`. The OpenAPI document defines the response fields and examples.
 
 ## Player and team analysis
