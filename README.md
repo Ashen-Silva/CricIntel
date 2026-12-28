@@ -15,15 +15,78 @@ CricIntel is in early development. The first milestone is to inspect Cricsheet m
 
 ## Local setup
 
-From the project folder in Windows PowerShell:
+The generated datasets and model artifacts are ignored by Git, so a clean checkout
+needs the source archive and a rebuild before the app can run. From the project
+folder in Windows PowerShell, create the Python environment, install dependencies,
+and install the frontend packages:
 
 ```powershell
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Push-Location .\frontend
+npm ci
+Pop-Location
 ```
 
-To run the application locally, start the API and frontend in separate
-PowerShell terminals from the project folder:
+Download the archive snapshot and verify its checksum before importing it:
+
+```powershell
+New-Item -ItemType Directory -Force .\data\raw | Out-Null
+Invoke-WebRequest -Uri "https://cricsheet.org/downloads/ipl_male_json.zip" -OutFile ".\data\raw\ipl_male_json.zip"
+$expectedHash = "96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c"
+$actualHash = (Get-FileHash ".\data\raw\ipl_male_json.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actualHash -ne $expectedHash) { throw "Cricsheet archive checksum does not match the documented snapshot." }
+```
+
+Rebuild the datasets, splits, and research artifacts in this order:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\import_ipl_batch.py --all
+.\backend\scripts\check_import_repeatability.ps1
+.\.venv\Scripts\python.exe .\backend\scripts\create_date_splits.py
+.\.venv\Scripts\python.exe .\backend\scripts\measure_chase_coverage.py
+.\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
+.\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
+.\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
+.\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
+.\.venv\Scripts\python.exe .\backend\scripts\train_prematch_model.py
+```
+
+To run the checks used for a clean rebuild:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s backend\tests -p "test_*.py"
+Push-Location .\frontend
+npm run build
+npm run lint
+Pop-Location
+```
+
+The full import writes four CSVs under `data/processed/`. For this archive it
+reports 1,243 records, 1,179 eligible chases, and 64 exclusions. The repeatability
+check runs the importer twice and compares all four CSV hashes and both summaries.
+The optional PostgreSQL migration/import is separate; see the
+[database notes](database/README.md).
+
+### Clean-checkout verification
+
+The Phase 6.1 rebuild was verified on Windows with Python 3.14.0, Node.js 24.14.0,
+and npm 11.9.0. All 61 backend tests passed, and the frontend build and lint
+passed. The generated CSVs matched across repeat imports. Published chase metrics
+were reproduced at their reported precision: the logistic model scored 0.1447
+Brier / 0.4542 log loss, versus 0.2775 / 0.7498 for the baseline. Forecast metrics
+also matched at the precision shown in the forecast table.
+
+The forecast model's serialized artifacts are not byte-identical across rebuilds:
+13 numeric fields in the JSON evaluation report differed by at most
+`1.14e-13`, while the published metrics remained unchanged at their displayed
+precision. The clean-checkout API and Vite frontend also passed local smoke tests
+for replay listing, chase prediction, first-innings forecasting, and simulation.
+
+### Run the application
+
+After rebuilding the artifacts, start the API and frontend in separate PowerShell
+terminals from the project folder:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
@@ -31,7 +94,6 @@ PowerShell terminals from the project folder:
 
 ```powershell
 Set-Location frontend
-npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
