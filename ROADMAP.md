@@ -51,7 +51,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 
 ## Phase 6 — Verify and release
 
-1. **Rebuild the project from a clean checkout.** Follow the setup instructions to install dependencies, obtain the archive, generate the dataset, recreate the models, and start the app. Record any missing setup steps and check that the published metrics can be reproduced.
+1. **Rebuild the project from a clean checkout (done).** Document the dependency setup, archive checksum verification, dataset/model rebuild sequence, and runtime smoke checks. The generated CSVs reproduced exactly, published metrics matched at displayed precision, and the forecast serialization varied only at floating-point precision.
 2. **Run the final end-to-end checks.** Verify the archive import, prediction and forecast endpoints, and browser flows. Include cases for valid inputs, terminal states, unsupported situations, and missing model artifacts. Check any replay or analysis features included in the release.
 3. **Review the app’s usability and response time.** Test keyboard navigation, chart labels, readability on narrow screens, and error messages. Time a typical local prediction request and record the conditions under which it was measured.
 4. **Write the research report.** Explain the source data, eligibility rules, chronological split, models, evaluation results, and limitations. Give the observed support for 60/36/5 and show how the estimate changes when the comparison group changes.
