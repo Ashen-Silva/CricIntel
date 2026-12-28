@@ -365,6 +365,29 @@ reported where their denominator is zero. Each result includes its match or inni
 sample size, and the interface labels unsupported averages as unavailable rather than
 displaying a misleading zero.
 
+## Playing XI selection feasibility
+
+The Cricsheet archive snapshot contains per-match `info.players` lists for all 1,243
+matches (2,486 team-match lists total). Those lists contain names only: 1,929 lists
+contain 11 names, 551 contain 12, and 6 contain 13. The records have player registry
+IDs, but no player-role, current availability, squad-membership, or nationality fields.
+A historical match list therefore cannot establish a present-day selection pool, who is
+available, wicketkeeper or bowling roles, or the IPL overseas-player limit.
+
+A future selector's proposed objective is to maximize projected net runs above a
+defined replacement level for one fixture: projected batting runs plus expected
+bowling runs saved, using only pre-fixture player history and reporting the supporting
+sample. Proposed constraints are exactly 11 distinct players from the confirmed,
+available match squad; at least one designated wicketkeeper; at least five designated
+bowling options; and no more than four overseas players. These constraints require
+explicit squad, availability, role, and nationality inputs.
+
+This selection problem is **not currently feasible to evaluate from the archive**:
+the candidate pool and required composition constraints cannot be verified, and there
+is no validated projection objective to report. No optimization method was selected,
+and no XI or objective value is fabricated. Revisit after adding a dated squad and
+availability source with player roles and nationality.
+
 ## Research Lab
 
 The app's Research Lab reads the saved evaluation reports in
