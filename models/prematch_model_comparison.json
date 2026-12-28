@@ -1,0 +1,241 @@
+{
+  "model_version": "prematch-elo-venue-v1",
+  "source": {
+    "archive": "ipl_male_json.zip",
+    "archive_sha256": "96095d5d091d155a459f99c20fcc5e641bcfe1812f81be5514e758a0ba0b5f4c",
+    "match_count": 1218,
+    "winner_definition": "Recorded source winner, including the recorded match winner when a tie-breaker decided the match."
+  },
+  "features": {
+    "model_inputs": [
+      "elo_difference",
+      "venue_win_rate_difference",
+      "venue_experience_difference",
+      "venue_experience_share_difference"
+    ],
+    "elo": {
+      "initial_rating": 1500.0,
+      "k_factor": 20.0,
+      "expected_score_scale": 400.0
+    },
+    "venue_prior_matches": 10.0,
+    "team_identity_aliases": {
+      "Delhi Daredevils": "Delhi Capitals",
+      "Kings XI Punjab": "Punjab Kings",
+      "Rising Pune Supergiant": "Rising Pune Supergiants",
+      "Royal Challengers Bangalore": "Royal Challengers Bengaluru"
+    },
+    "venue_definition": "Cricsheet venue string; missing values use 'Unknown venue'.",
+    "availability": "Each rating and venue statistic uses only completed matches from dates before the predicted match. All matches on a date share the same pre-date snapshot."
+  },
+  "training": {
+    "split": "train",
+    "matches": 852,
+    "features_fit": "StandardScaler fit on training matches only.",
+    "classifier": "LogisticRegression(alpha=1.0, max_iter=1000, random_state=42)"
+  },
+  "splits": {
+    "train": {
+      "matches": 852,
+      "date_range": [
+        "2008-04-18",
+        "2021-10-07"
+      ]
+    },
+    "validation": {
+      "matches": 183,
+      "date_range": [
+        "2021-10-08",
+        "2024-04-15"
+      ]
+    },
+    "test": {
+      "matches": 183,
+      "date_range": [
+        "2024-04-16",
+        "2026-05-31"
+      ]
+    }
+  },
+  "evaluation": {
+    "validation": {
+      "matches": 183,
+      "date_range": [
+        "2021-10-08",
+        "2024-04-15"
+      ],
+      "team_1_wins": 94,
+      "team_2_wins": 89,
+      "metrics": {
+        "coin_flip_baseline": {
+          "matches": 183,
+          "brier_score": 0.25,
+          "log_loss": 0.6931471805599453,
+          "accuracy": 0.5136612021857924
+        },
+        "elo_expected_probability": {
+          "matches": 183,
+          "brier_score": 0.2607247806261579,
+          "log_loss": 0.7150941184158255,
+          "accuracy": 0.45901639344262296
+        },
+        "elo_venue_logistic": {
+          "matches": 183,
+          "brier_score": 0.26317424076354556,
+          "log_loss": 0.7200482222482961,
+          "accuracy": 0.45901639344262296
+        }
+      },
+      "calibration": {
+        "coin_flip_baseline": [
+          {
+            "probability_bin": "0.4-0.6",
+            "matches": 183,
+            "mean_predicted_probability": 0.5,
+            "observed_team_1_win_rate": 0.5136612021857924
+          }
+        ],
+        "elo_expected_probability": [
+          {
+            "probability_bin": "0.2-0.4",
+            "matches": 12,
+            "mean_predicted_probability": 0.3674951752752025,
+            "observed_team_1_win_rate": 0.5833333333333334
+          },
+          {
+            "probability_bin": "0.4-0.6",
+            "matches": 163,
+            "mean_predicted_probability": 0.5012508415661436,
+            "observed_team_1_win_rate": 0.5214723926380368
+          },
+          {
+            "probability_bin": "0.6-0.8",
+            "matches": 8,
+            "mean_predicted_probability": 0.6486888863523306,
+            "observed_team_1_win_rate": 0.25
+          }
+        ],
+        "elo_venue_logistic": [
+          {
+            "probability_bin": "0.2-0.4",
+            "matches": 31,
+            "mean_predicted_probability": 0.3667973070026746,
+            "observed_team_1_win_rate": 0.6129032258064516
+          },
+          {
+            "probability_bin": "0.4-0.6",
+            "matches": 146,
+            "mean_predicted_probability": 0.48819501533941345,
+            "observed_team_1_win_rate": 0.4863013698630137
+          },
+          {
+            "probability_bin": "0.6-0.8",
+            "matches": 6,
+            "mean_predicted_probability": 0.6092650952461499,
+            "observed_team_1_win_rate": 0.6666666666666666
+          }
+        ]
+      },
+      "venue_history_support": {
+        "team_1_has_5_prior_matches_at_venue": 113,
+        "team_2_has_5_prior_matches_at_venue": 92,
+        "both_teams_have_5_prior_matches_at_venue": 67
+      }
+    },
+    "test": {
+      "matches": 183,
+      "date_range": [
+        "2024-04-16",
+        "2026-05-31"
+      ],
+      "team_1_wins": 80,
+      "team_2_wins": 103,
+      "metrics": {
+        "coin_flip_baseline": {
+          "matches": 183,
+          "brier_score": 0.25,
+          "log_loss": 0.6931471805599453,
+          "accuracy": 0.4371584699453552
+        },
+        "elo_expected_probability": {
+          "matches": 183,
+          "brier_score": 0.2589751024598884,
+          "log_loss": 0.7115774747939375,
+          "accuracy": 0.4808743169398907
+        },
+        "elo_venue_logistic": {
+          "matches": 183,
+          "brier_score": 0.2585511770735113,
+          "log_loss": 0.7107503408572738,
+          "accuracy": 0.47540983606557374
+        }
+      },
+      "calibration": {
+        "coin_flip_baseline": [
+          {
+            "probability_bin": "0.4-0.6",
+            "matches": 183,
+            "mean_predicted_probability": 0.5,
+            "observed_team_1_win_rate": 0.4371584699453552
+          }
+        ],
+        "elo_expected_probability": [
+          {
+            "probability_bin": "0.2-0.4",
+            "matches": 17,
+            "mean_predicted_probability": 0.37235479739993355,
+            "observed_team_1_win_rate": 0.5882352941176471
+          },
+          {
+            "probability_bin": "0.4-0.6",
+            "matches": 146,
+            "mean_predicted_probability": 0.49508888932927586,
+            "observed_team_1_win_rate": 0.4178082191780822
+          },
+          {
+            "probability_bin": "0.6-0.8",
+            "matches": 20,
+            "mean_predicted_probability": 0.6206949154790526,
+            "observed_team_1_win_rate": 0.45
+          }
+        ],
+        "elo_venue_logistic": [
+          {
+            "probability_bin": "0.2-0.4",
+            "matches": 50,
+            "mean_predicted_probability": 0.36960558625670714,
+            "observed_team_1_win_rate": 0.44
+          },
+          {
+            "probability_bin": "0.4-0.6",
+            "matches": 123,
+            "mean_predicted_probability": 0.5105471253608211,
+            "observed_team_1_win_rate": 0.43089430894308944
+          },
+          {
+            "probability_bin": "0.6-0.8",
+            "matches": 10,
+            "mean_predicted_probability": 0.6102170051766596,
+            "observed_team_1_win_rate": 0.5
+          }
+        ]
+      },
+      "venue_history_support": {
+        "team_1_has_5_prior_matches_at_venue": 132,
+        "team_2_has_5_prior_matches_at_venue": 120,
+        "both_teams_have_5_prior_matches_at_venue": 84
+      }
+    }
+  },
+  "serving_recommendation": {
+    "serve": false,
+    "rule": "The model must improve both test Brier score and test log loss over the 50% baseline.",
+    "reason": "The model does not improve both held-out metrics over the 50% baseline."
+  },
+  "limitations": [
+    "Only the documented franchise rename aliases are merged; other franchise or venue name changes remain distinct.",
+    "No toss, lineup, player availability, or explicit home-team feature is used.",
+    "Venue history is sparse; both teams had five prior matches at the venue in only a subset of the test matches.",
+    "The backtest updates Elo and venue history from results known before each match date, including prior validation/test dates."
+  ]
+}

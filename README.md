@@ -273,6 +273,34 @@ predictions, so these observation counts are not independent-match counts. Since
 first two checkpoints fall below the intended coverage, intervals remain diagnostic and
 are not exposed by the API or app. Revisit calibration before serving them.
 
+## Pre-match model experiment
+
+Reproduce the team-and-venue pre-match experiment with:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\train_prematch_model.py
+```
+
+The script uses 1,218 matches with a recorded winner from the archive and chronological
+date splits: 852 training, 183 validation, and 183 test matches. It predicts whether the
+first-listed team wins. The inputs are pre-match Elo difference, each team's smoothed
+prior win-rate difference at that venue, venue-experience difference, and the difference
+in each team's share of prior matches played at the venue. Same-date matches share one
+pre-date history snapshot. Elo and venue records are updated only after each date, so
+known earlier results can inform later predictions. The scaler and logistic model are fit
+on training matches only. Known franchise renames are normalized as listed in the JSON
+report; other names are left distinct.
+
+The saved artifacts are `models/prematch_win_probability.joblib` and
+`models/prematch_model_comparison.json`. On the held-out test period (April 16, 2024 to
+May 31, 2026), the 50% baseline scored **0.2500 Brier / 0.6931 log loss**. Elo alone
+scored **0.2590 / 0.7116**, and the Elo-plus-venue logistic model scored **0.2586 /
+0.7108**. Both learned approaches also trailed the baseline on validation. Although both
+teams had five or more prior matches at the venue in 84 of 183 test matches, this
+team-and-venue signal did not improve prediction enough to justify serving it. The model
+is retained for research and is not exposed by the API or app. It also lacks toss,
+lineup, player-availability, and explicit home-team inputs.
+
 ## Prediction API contract
 
 The request and response schemas, examples, and error formats are specified in the
