@@ -500,7 +500,7 @@ function ReplayProbabilityChart({
 }) {
   const width = 720
   const height = 220
-  const left = 48
+  const left = 84
   const right = 18
   const top = 14
   const bottom = 36
@@ -537,7 +537,12 @@ function ReplayProbabilityChart({
               y2={y(probability)}
               className="chart-grid"
             />
-            <text x={left - 9} y={y(probability) + 4} className="chart-axis">
+            <text
+              x={left - 9}
+              y={y(probability) + 4}
+              textAnchor="end"
+              className="chart-axis"
+            >
               {Math.round(probability * 100)}%
             </text>
           </g>
