@@ -101,6 +101,24 @@ reported 1,277 chasing wins and 3,723 defending wins (25.5% chase-win
 frequency). No PostgreSQL connection was required because the running API reads
 the rebuilt CSV artifacts.
 
+### Usability and response-time check
+
+The interface was checked at viewport widths of 320, 375, 390, 520, 768, and
+1,280 pixels; none produced horizontal page overflow. Keyboard Tab navigation
+reaches the replay search, match selector, delivery controls, and simulator
+inputs with visible focus indicators. The replay chart has an accessible
+description, and its axis labels were enlarged and aligned for small screens
+after testing showed they rendered below 5 pixels at 375 pixels wide. Axis and
+caption text use `#667168` on white, a 5.09:1 contrast ratio. A simulated HTTP
+422 response was also verified to appear in the UI as an accessible alert.
+
+For a local API timing check, 100 warmed sequential `POST /api/v1/chase/predict`
+requests for 60/36/5 were sent over loopback to Uvicorn on the same Windows
+machine using Python 3.14.0 and the saved model artifacts. Median response time
+was **5.16 ms**, p95 was **7.69 ms**, and the maximum was **9.72 ms**. Five
+warm-up requests were excluded; these measurements include local HTTP and JSON
+handling but not browser rendering or network latency.
+
 ### Run the application
 
 After rebuilding the artifacts, start the API and frontend in separate PowerShell
