@@ -1,0 +1,38 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+body {
+  font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+.ci-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 0;
+  background: #fbfcf9;
+  border-bottom: 1px solid #d5ded3;
+}
+
+.ci-nav a {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #1d2b22;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ci-nav a:hover { background: #e8efe7; }
+.ci-nav a[aria-current="location"] { background: #194b34; color: #fff; }
+.ci-nav a:focus-visible { outline: 3px solid #b86e00; outline-offset: -3px; }
+
+.ci-anchor { scroll-margin-top: 68px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
