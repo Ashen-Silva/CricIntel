@@ -1,0 +1,68 @@
+/* CricIntel scorebook style: white paper, ink, ruled lines. Import LAST. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap");
+
+*, *::before, *::after {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Square corners, except dots and sliders */
+*:not(i):not(input[type="range"]) { border-radius: 2px !important; }
+
+html body {
+  background: #fff;
+  color: #171717;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, select { font-family: inherit; }
+
+h1, h2, h3 {
+  font-family: "Source Serif 4", Georgia, serif !important;
+  color: #171717 !important;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 2.75rem) !important; line-height: 1.15 !important; }
+h1 * { color: inherit !important; }
+h2 { font-size: 1.6rem !important; line-height: 1.25 !important; }
+
+p, label, td, small { color: #333; }
+
+table { border-collapse: collapse; }
+th { border-bottom: 2px solid #171717 !important; color: #171717 !important; }
+td { border-bottom: 1px solid #ccc; }
+
+input:not([type="range"]), select { border: 1px solid #666 !important; }
+input[type="range"] { accent-color: #123a7a !important; }
+
+a { color: #123a7a; }
+
+:focus-visible { outline: 3px solid #b45309 !important; outline-offset: 2px; }
+
+/* Section menu */
+.ci-nav { background: #fff; border-bottom: 2px solid #171717; }
+.ci-nav a[aria-current="location"] { background: transparent; color: #171717; text-decoration: underline 3px; text-underline-offset: 8px; }
+
+/* Chase console */
+.cc {
+  padding: 24px 0;
+  background: #fff;
+  color: #171717;
+  border-top: 3px solid #171717;
+  border-bottom: 1px solid #171717;
+}
+.cc h2 { font-size: 2.25rem !important; }
+.cc-over i { background: #9f1d20; }
+.cc button { border-color: #666; color: #171717; }
+.cc button:hover, .cc-result button:hover { background: #eee; }
+.cc-result { background: #fff; border-left: 1px solid #ccc; padding: 0 0 0 24px; }
+.cc-percent { font-family: "Source Serif 4", Georgia, serif; }
+.cc-bar { background: #ccc; }
+.cc-bar span { background: #123a7a; }
+
+@media (max-width: 760px) {
+  .cc-result { border-left: 0; padding-left: 0; }
+}
