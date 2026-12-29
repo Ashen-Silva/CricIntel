@@ -1,5 +1,6 @@
 # CricIntel Roadmap
 
+
 Follow the tasks in order within each phase. Start with the historical men's IPL archive from Cricsheet. The first research question is **how often does the chasing team win after reaching 60 runs needed from 36 legal balls with five wickets in hand?**
 
 ## Phase 1 — Strengthen the single-match tools
@@ -53,7 +54,7 @@ Follow the tasks in order within each phase. Start with the historical men's IPL
 
 1. **Rebuild the project from a clean checkout (done).** Document the dependency setup, archive checksum verification, dataset/model rebuild sequence, and runtime smoke checks. The generated CSVs reproduced exactly, published metrics matched at displayed precision, and the forecast serialization varied only at floating-point precision.
 2. **Run the final end-to-end checks (done).** Verified the archive checksum and generated CSV counts; valid, terminal, invalid, and unsupported prediction/forecast requests; missing-model handling; replay; player/team analysis; and seeded chase simulation in the API and browser. Results are recorded in the README.
-3. **Review the app’s usability and response time.** Test keyboard navigation, chart labels, readability on narrow screens, and error messages. Time a typical local prediction request and record the conditions under which it was measured.
+3. **Review the app’s usability and response time (done).** Verified keyboard navigation and focus indicators, replay chart labels and contrast, narrow-screen layout, and accessible API error messages. Measured local 60/36/5 chase predictions at 5.16 ms median and 7.69 ms p95 over 100 warmed loopback requests; conditions and details are in the README.
 4. **Write the research report.** Explain the source data, eligibility rules, chronological split, models, evaluation results, and limitations. Give the observed support for 60/36/5 and show how the estimate changes when the comparison group changes.
 5. **Prepare the README and demo.** Document the project layout, setup commands, one example prediction, and steps to reproduce the results. Prepare a short walkthrough from source data to the final estimate and cite the Cricsheet data license.
 6. **Tag the first release on `main`.** Identify the archive and model versions used in the demo, summarize the features in the release, and record remaining work. Use the release tag as the reference point for future experiments.
