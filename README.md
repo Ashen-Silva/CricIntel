@@ -7,7 +7,7 @@ CricIntel is the Cricket Intelligence & Prediction System, a research project ex
 What is the probability that a chasing team wins when it needs 60 runs from 36 legal balls with five wickets remaining?
 
 The results, supporting evidence, model comparison, limitations, and reproduction commands
-are collected in the [Phase 3 research report](reports/phase3_research_results.md).
+are collected in the [research report](reports/phase3_research_results.md).
 
 ## Project status
 
