@@ -83,6 +83,24 @@ The forecast model's serialized artifacts are not byte-identical across rebuilds
 precision. The clean-checkout API and Vite frontend also passed local smoke tests
 for replay listing, chase prediction, first-innings forecasting, and simulation.
 
+### Final end-to-end verification
+
+The Phase 6.2 checks used the verified archive and generated CSVs (1,243 match
+records, 1,179 eligible chases, 2,514 innings, 295,732 deliveries, and 137,233
+chase states). The archive SHA-256 matched the snapshot above. All 61 backend
+tests passed, including invalid and unsupported requests, terminal chase and
+innings states, and a missing-model-artifact response (HTTP 503).
+
+Against the running local API and Vite app, valid chase and forecast requests
+returned estimates; terminal states returned confirmed results; invalid chase
+values and unsupported chase/forecast conditions returned HTTP 422 with their
+documented error codes. Replay listed all 1,179 eligible chases and advanced
+between deliveries. Both player and team analysis rendered results. The seeded
+simulator completed its 100, 1,000, and 5,000-path checkpoints; at 5,000 it
+reported 1,277 chasing wins and 3,723 defending wins (25.5% chase-win
+frequency). No PostgreSQL connection was required because the running API reads
+the rebuilt CSV artifacts.
+
 ### Run the application
 
 After rebuilding the artifacts, start the API and frontend in separate PowerShell
