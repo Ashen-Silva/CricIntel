@@ -1,4 +1,4 @@
-# Phase 3 research results
+# CricIntel research report
 
 ## Research question and conclusion
 
@@ -9,8 +9,9 @@ The archive contains just one eligible match that reached this exact state. It i
 the test split and ended in a chasing-team loss; no training or validation match reached
 the exact state. This is not enough direct evidence to estimate the exact-state win rate.
 The selected nearby-state baseline is 36.96%, based on 138 training matches in the
-narrow comparison window. The logistic model returns 30.06% for 60/36/5, but that is a
-model estimate, not an observed exact-state rate.
+narrow comparison window; widening the comparison window changes that training rate to
+41.87%. The logistic model returns 30.06% for 60/36/5. These are different estimates,
+not observed exact-state win rates.
 
 ## Data snapshot and eligibility
 
@@ -61,10 +62,10 @@ population probability.
 The nearby-state groups use inclusive tolerances around 60 runs needed, 36 balls left,
 and five wickets in hand:
 
-| Group | Runs needed | Balls left | Wickets in hand | Training matches | Wins | Losses | Training win rate |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| Narrow | 55-65 | 30-42 | 4-6 | 138 | 51 | 87 | 36.96% |
-| Broad | 50-70 | 24-48 | 3-7 | 406 | 170 | 236 | 41.87% |
+| Group | Runs needed | Balls left | Wickets in hand | Training matches (W-L) | Validation matches (W-L) | Test matches (W-L) | All matches (W-L) | Training win rate |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Narrow | 55-65 | 30-42 | 4-6 | 138 (51-87) | 39 (15-24) | 27 (13-14) | 204 (79-125) | 36.96% |
+| Broad | 50-70 | 24-48 | 3-7 | 406 (170-236) | 94 (38-56) | 79 (44-35) | 579 (252-327) | 41.87% |
 
 The narrow estimate was selected using 39 validation matches that reached the narrow
 window (15 wins, 24 losses). Its validation Brier score was 0.2369, versus 0.2378 for
@@ -172,9 +173,91 @@ coverage on 177 later matches (530 checkpoint observations) was:
 Intervals are diagnostic only and are not exposed by the API or app because coverage at
 the first two checkpoints falls below the intended level.
 
+## Pre-match team and venue experiment
+
+This separate experiment asks whether historical team strength and venue history improve
+the probability that the first-listed team wins. It uses 1,218 archive matches with a
+recorded winner, including matches where a tie-breaker determined the recorded winner.
+Team aliases are normalized only for the documented franchise renames.
+
+The four model inputs are pre-match Elo difference, smoothed prior venue win-rate
+difference, venue-experience difference, and the difference in each team's share of
+prior matches played at that venue. Elo starts at 1,500 with a K-factor of 20 and a
+400-point expected-score scale; venue win rates use a prior strength of 10 matches.
+Each match date shares a history snapshot built only from earlier dates, so no result
+from the predicted date updates another match on that same date. The target is whether
+the first-listed team wins. A `StandardScaler` and logistic regression
+(`alpha=1.0`, `max_iter=1000`, `random_state=42`) are fitted using the 852 training
+matches only. The saved artifacts are `models/prematch_win_probability.joblib` and
+`models/prematch_model_comparison.json`.
+
+| Split | Match dates | Matches |
+| --- | --- | ---: |
+| Training | 2008-04-18 to 2021-10-07 | 852 |
+| Validation | 2021-10-08 to 2024-04-15 | 183 |
+| Test | 2024-04-16 to 2026-05-31 | 183 |
+
+| Method | Validation Brier | Validation log loss | Test Brier | Test log loss |
+| --- | ---: | ---: | ---: | ---: |
+| 50% baseline | 0.2500 | 0.6931 | 0.2500 | 0.6931 |
+| Elo expected probability | 0.2607 | 0.7151 | 0.2590 | 0.7116 |
+| Elo plus venue logistic model | 0.2632 | 0.7200 | 0.2586 | 0.7108 |
+
+Neither learned method beat the 50% baseline on both held-out metrics; the Elo-plus-venue
+model is therefore not served. Both teams had at least five prior matches at the venue
+in 84 of 183 test matches. Toss, lineup, player availability, and explicit home-team
+information are absent, and venue histories are sparse. Details and the saved evaluation
+are in `models/prematch_model_comparison.json`.
+
+## Historical chase simulator (research preview)
+
+The simulator resamples historical delivery transitions from eligible training-period
+chases. At each step it chooses up to 300 transitions with similar overs remaining and
+wickets in hand, preferring similar required run rates and expanding to nearby states
+when the local pool is sparse. It uses seed 42 for the following cumulative run from
+60/36/5. The initial state had 300 matching transition records available from the 825
+training matches:
+
+| Cumulative paths | Chasing wins | Defending wins | Chase-win frequency |
+| ---: | ---: | ---: | ---: |
+| 100 | 30 | 70 | 30.0% |
+| 1,000 | 254 | 746 | 25.4% |
+| 5,000 | 1,277 | 3,723 | 25.54% |
+
+At 5,000 paths, the 1,277 chases that reached the target, 901 all-outs, and 2,822
+chases that exhausted their balls account for all simulated outcomes. To reproduce the
+same checkpoints, send the following request to `POST /api/v1/chase/simulate` after
+building the dataset and chronological splits:
+
+```json
+{
+  "runs_needed": 60,
+  "balls_left": 36,
+  "wickets_in_hand": 5,
+  "scheduled_overs": 20,
+  "target_revised": false,
+  "super_over": false,
+  "simulation_counts": [100, 1000, 5000],
+  "seed": 42
+}
+```
+
+This is a fixed-seed transition-resampling experiment, not the calibrated logistic
+model or a reliable forecast. Deliveries are sampled independently, rare outcomes can
+be poorly represented, and the frequencies have no uncertainty guarantee.
+
+## Playing XI selection feasibility
+
+The archive has per-match player lists but no verified player roles, current
+availability, squad membership, or nationality. Of 2,486 team-match lists, 1,929 list
+11 players, 551 list 12, and six list 13; these historical lists do not establish an
+available squad or role constraints. Without those inputs and a validated player
+projection objective, a feasible XI and objective value cannot be evaluated. No
+selector result is reported.
+
 ## Reproducibility
 
-Use Python 3.14 and the pinned model dependency in `requirements.txt`. Keep the Cricsheet
+Use Python 3.14 and `scikit-learn==1.10.0` from `requirements.txt`. Keep the Cricsheet
 archive at `data/raw/ipl_male_json.zip` and verify its SHA-256 against the snapshot above.
 From the repository root in Windows PowerShell:
 
@@ -184,10 +267,12 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe .\backend\scripts\import_ipl_batch.py --all
 .\backend\scripts\check_import_repeatability.ps1
 .\.venv\Scripts\python.exe .\backend\scripts\create_date_splits.py
+.\.venv\Scripts\python.exe .\backend\scripts\measure_chase_coverage.py
 .\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
 .\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
 .\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
 .\.venv\Scripts\python.exe .\backend\scripts\forecast_first_innings.py
+.\.venv\Scripts\python.exe .\backend\scripts\train_prematch_model.py
 .\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 ```
 
