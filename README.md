@@ -11,7 +11,27 @@ are collected in the [research report](reports/phase3_research_results.md).
 
 ## Project status
 
-CricIntel is in early development. The first milestone is to inspect Cricsheet match records and verify how deliveries affect the score, wickets, and legal-ball count.
+CricIntel is a research-stage local app for historical men's IPL matches. It serves
+chase win-probability and first-innings total estimates, match replay, and descriptive
+player/team analysis. The chase simulator is a research preview; pre-match predictions
+and playing-XI selection are not served. Estimates describe the documented archive and
+are not guarantees about future matches.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `backend/api/` | FastAPI routes and prediction, replay, analysis, and simulator services |
+| `backend/scripts/` | Archive import, dataset splits, model training, and evaluation commands |
+| `backend/tests/` | Backend and API tests |
+| `backend/openapi.json` | Versioned API request and response contract |
+| `data/raw/` | Downloaded Cricsheet archive; ignored by Git |
+| `data/processed/` | Generated CSV datasets and chronological splits; ignored by Git |
+| `database/` | Optional PostgreSQL migrations and import notes |
+| `frontend/src/` | React application, replay, research views, and player/team analysis |
+| `models/` | Trained model artifacts and saved evaluation reports |
+| `reports/` | Reproducible research findings and limitations |
+| `requirements.txt`, `frontend/package.json` | Python and frontend dependencies |
 
 ## Local setup
 
@@ -137,6 +157,57 @@ Open `http://127.0.0.1:5173/`. The Vite development server proxies `/api`
 requests to the local FastAPI server. The API loads prediction artifacts from
 `models/` and replay data from `data/processed/`. Player and team analysis reads
 the Cricsheet source archive from `data/raw/ipl_male_json.zip` when first requested.
+
+## Source-to-estimate demo
+
+Start with the Cricsheet men's IPL archive described below. Cricsheet provides the
+data under the [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/).
+After checksum verification and dependency installation in [Local setup](#local-setup),
+run these commands from the repository root to reproduce the chase estimate:
+
+```powershell
+.\.venv\Scripts\python.exe .\backend\scripts\import_ipl_batch.py --all
+.\backend\scripts\check_import_repeatability.ps1
+.\.venv\Scripts\python.exe .\backend\scripts\create_date_splits.py
+.\.venv\Scripts\python.exe .\backend\scripts\measure_chase_coverage.py
+.\.venv\Scripts\python.exe .\backend\scripts\win_rate_baseline.py
+.\.venv\Scripts\python.exe .\backend\scripts\train_chase_model.py
+.\.venv\Scripts\python.exe .\backend\scripts\compare_chase_models.py
+```
+
+The archive import produces 1,179 eligible chases from 1,243 match records. Whole
+matches are assigned chronologically: 825 training, 177 validation, and 177 test
+matches. At 60/36/5, the training data has no exact-state match. The validation-selected
+narrow nearby baseline is 36.96% (138 training matches); broadening the window changes
+that training rate to 41.87% (406 matches). The trained logistic model's estimate is
+about 30.06%; it is not an observed exact-state rate.
+
+With the API running as described above, submit the same state:
+
+```powershell
+$predictionRequest = @{
+    runs_needed = 60
+    balls_left = 36
+    wickets_in_hand = 5
+    scheduled_overs = 20
+    target_revised = $false
+    super_over = $false
+}
+$prediction = Invoke-RestMethod `
+    -Uri "http://127.0.0.1:8000/api/v1/chase/predict" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body ($predictionRequest | ConvertTo-Json)
+$prediction | ConvertTo-Json -Depth 5
+```
+
+The response is `estimated`, identifies model `chase-logistic-v1` and the archive
+dataset version, and reports support of 825 training matches and 95,136 observations.
+The probability is approximately `0.3006` (30.06%; the app displays 30.1%). Only one
+eligible test match reached exactly 60/36/5, and it was a loss, so this model result
+must not be interpreted as a directly measured probability for that exact state. The
+[research report](reports/phase3_research_results.md) explains the evaluation and
+limitations.
 
 ## Data source
 
