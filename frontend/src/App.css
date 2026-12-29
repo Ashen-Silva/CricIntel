@@ -376,7 +376,7 @@
 }
 
 .chart-axis {
-  fill: #768178;
+  fill: #667168;
   font-size: 10px;
   font-family: inherit;
 }
@@ -399,8 +399,8 @@
 
 .chart-caption {
   margin: -4px 0 0;
-  color: var(--muted);
-  font-size: 10px;
+  color: #667168;
+  font-size: 11px;
   text-align: center;
 }
 
@@ -893,6 +893,10 @@
 }
 
 @media (max-width: 520px) {
+  .chart-axis {
+    font-size: 24px;
+  }
+
   .app-shell {
     padding: 0 18px;
   }
@@ -1024,5 +1028,11 @@
     flex-direction: column;
     gap: 10px;
     padding-top: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .chart-axis {
+    font-size: 27px;
   }
 }
