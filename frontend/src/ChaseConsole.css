@@ -1,0 +1,80 @@
+.cc {
+  margin: 24px 0 48px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #0f4d3a;
+  color: #f7f9f8;
+}
+
+.cc h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+  color: inherit;
+}
+
+.cc-rate { margin: 8px 0 16px; font-size: 1.1rem; }
+
+.cc-balls { display: flex; flex-wrap: wrap; gap: 8px 16px; min-height: 12px; margin-bottom: 24px; }
+.cc-over { display: flex; gap: 4px; }
+.cc-over i { width: 10px; height: 10px; border-radius: 50%; background: #f7f9f8; }
+
+.cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+.cc-control { display: grid; gap: 6px; margin-bottom: 16px; }
+.cc-control label { font-weight: 600; }
+.cc-stepper { display: flex; gap: 8px; }
+
+.cc button,
+.cc input[type="number"] {
+  min-height: 44px;
+  border: 1px solid #a9c4b9;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.cc button { padding: 0 14px; background: transparent; color: #f7f9f8; cursor: pointer; }
+.cc button:hover { background: #1a6650; }
+.cc input[type="number"] { width: 90px; text-align: center; background: #fff; color: #12211b; }
+.cc input[type="range"] { width: 100%; accent-color: #f2b134; }
+
+.cc button:focus-visible,
+.cc input:focus-visible,
+.cc summary:focus-visible { outline: 3px solid #f2b134; outline-offset: 2px; }
+
+.cc-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.cc-result {
+  min-height: 300px;
+  padding: 24px;
+  border-radius: 10px;
+  background: #f7f9f8;
+  color: #12211b;
+  overflow-wrap: anywhere;
+}
+
+.cc-result button { color: #12211b; }
+.cc-result button:hover { background: #e2ebe6; }
+.cc-status { margin: 0; font-weight: 700; }
+
+.cc-percent {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cc-bar { height: 14px; overflow: hidden; border-radius: 7px; background: #2457a6; }
+.cc-bar span { display: block; height: 100%; background: #f2b134; transition: width 0.25s; }
+.cc-note { padding: 12px; border: 1px solid #b86e00; border-radius: 6px; }
+
+@media (max-width: 760px) {
+  .cc { padding: 20px; }
+  .cc-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-bar span { transition: none; }
+}
