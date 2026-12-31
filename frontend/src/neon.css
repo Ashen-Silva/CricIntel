@@ -1,0 +1,66 @@
+/* Import LAST in main.tsx */
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;600;700&display=swap");
+
+:root { color-scheme: dark; }
+
+html body {
+  background: #0a0817;
+  color: #f4f2ff;
+  font-family: "Exo 2", "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, select { font-family: inherit; }
+
+*, *::before, *::after {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+*:not(i):not(input[type="range"]) { border-radius: 0 !important; }
+
+h1, h2, h3 { font-family: "Chakra Petch", "Segoe UI", sans-serif !important; }
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem) !important;
+  line-height: 1.1 !important;
+  padding-left: 20px;
+  border-left: 8px solid #ff2bd6;
+  color: #f4f2ff !important;
+}
+h1 * { color: #00f0ff !important; }
+h2 { color: #f8ff3a !important; }
+h3 { color: #00f0ff !important; }
+
+input:not([type="range"]), select, textarea {
+  background: #0a0817 !important;
+  color: #f4f2ff !important;
+  border: 2px solid #3d3575 !important;
+}
+input:focus, select:focus { border-color: #00f0ff !important; }
+input[type="range"] { accent-color: #ff2bd6 !important; }
+
+button {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+button:not(:disabled):hover { filter: brightness(1.25); }
+button:disabled { opacity: 0.4; }
+
+a, summary { color: #00f0ff; }
+th { color: #f8ff3a !important; border-bottom: 2px solid #ff2bd6 !important; }
+
+/* inset outline so the cut corners do not hide it */
+:focus-visible { outline: 3px solid #f8ff3a !important; outline-offset: -5px; }
+
+/* Section menu and chase console, if you added them */
+.ci-nav { background: #0a0817 !important; border-bottom: 2px solid #ff2bd6 !important; }
+.ci-nav a { color: #f4f2ff !important; }
+.ci-nav a[aria-current="location"] { background: #ff2bd6 !important; color: #0a0817 !important; }
+
+.cc { background: #161230 !important; color: #f4f2ff !important; border: 2px solid #00f0ff; }
+.cc button { color: #00f0ff !important; border-color: #00f0ff !important; }
+.cc-over i { background: #f8ff3a !important; }
+.cc-result { background: #0a0817 !important; color: #f4f2ff !important; }
+.cc-percent { color: #f8ff3a; font-family: "Chakra Petch", sans-serif !important; }
+.cc-bar { background: #8c7bff !important; }
+.cc-bar span { background: #ff2bd6 !important; }
