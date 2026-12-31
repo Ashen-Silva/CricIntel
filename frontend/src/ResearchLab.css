@@ -42,7 +42,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--paper);
-  box-shadow: 0 8px 24px rgb(25 48 36 / 3%);
+  box-shadow: 0 8px 24px #00f0ff08;
 }
 
 .research-summary-card {
@@ -102,7 +102,7 @@
 .research-table {
   width: 100%;
   border-collapse: collapse;
-  color: #435147;
+  color: #f4f2ff;
   font-size: 11px;
   text-align: left;
 }
@@ -110,7 +110,7 @@
 .research-table th,
 .research-table td {
   padding: 10px 12px;
-  border-bottom: 1px solid #edf0eb;
+  border-bottom: 1px solid #1e1942;
   vertical-align: top;
 }
 
@@ -135,7 +135,7 @@
 }
 
 .research-version code {
-  color: #536254;
+  color: #aea8da;
   overflow-wrap: anywhere;
 }
 
@@ -154,9 +154,9 @@
 
 .research-metric-card {
   padding: 15px;
-  border: 1px solid #e8ede6;
+  border: 1px solid #3d3575;
   border-radius: 8px;
-  background: #fafbf9;
+  background: #0a0817;
 }
 
 .research-metric-card h4,
@@ -174,7 +174,7 @@
   align-items: center;
   gap: 9px;
   margin: 9px 0;
-  color: #5d695f;
+  color: #aea8da;
   font-size: 10px;
 }
 
@@ -188,7 +188,7 @@
   height: 7px;
   overflow: hidden;
   border-radius: 10px;
-  background: #e8ece6;
+  background: #3d3575;
 }
 
 .research-score-fill {
@@ -198,7 +198,7 @@
 }
 
 .research-score-fill.baseline {
-  background: #a7b3a9;
+  background: #aea8da;
 }
 
 .research-score-fill.logistic {
@@ -234,12 +234,12 @@
 }
 
 .research-grid-line {
-  stroke: #e8ece6;
+  stroke: #3d3575;
   stroke-width: 1;
 }
 
 .research-ideal-line {
-  stroke: #aab5ac;
+  stroke: #aea8da;
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
 }
@@ -254,7 +254,7 @@
 }
 
 .research-calibration-point {
-  fill: #fff;
+  fill: #161230;
   stroke: var(--green);
   stroke-width: 2.5;
   vector-effect: non-scaling-stroke;
@@ -272,16 +272,16 @@
   gap: 4px;
   margin-bottom: 14px;
   padding: 13px 15px;
-  border: 1px solid #eadfc7;
+  border: 1px solid #3d3575;
   border-radius: 7px;
-  background: #fcf9f1;
-  color: #765a24;
+  background: #1e1942;
+  color: #f8ff3a;
   font-size: 11px;
   line-height: 1.5;
 }
 
 .research-exact-callout strong {
-  color: #624b1d;
+  color: #f8ff3a;
 }
 
 .research-state-table {
@@ -297,9 +297,9 @@
 
 .research-state-outcomes article {
   padding: 12px;
-  border: 1px solid #e8ede6;
+  border: 1px solid #3d3575;
   border-radius: 7px;
-  background: #fafbf9;
+  background: #0a0817;
 }
 
 .research-state-outcomes h4 {
