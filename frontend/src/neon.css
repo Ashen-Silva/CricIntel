@@ -1,4 +1,5 @@
 /* Import LAST in main.tsx */
+@import url("https://fonts.googleapis.com/css2?family=Bungee&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;600;700&display=swap");
 
 :root { color-scheme: dark; }
@@ -64,3 +65,15 @@ th { color: #f8ff3a !important; border-bottom: 2px solid #ff2bd6 !important; }
 .cc-percent { color: #f8ff3a; font-family: "Chakra Petch", sans-serif !important; }
 .cc-bar { background: #8c7bff !important; }
 .cc-bar span { background: #ff2bd6 !important; }
+
+.hero { text-align: center; padding: 48px 0 56px; }
+.hero h1 {
+  font-family: "Bungee", "Chakra Petch", sans-serif !important;
+  font-weight: 400;
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  max-width: none;
+  margin: 0 auto 20px;
+}
+.hero h1 span { display: block; color: #ff2bd6 !important; }
+.hero p { max-width: 640px; margin: 0 auto; font-size: 1.15rem; line-height: 1.7; }
