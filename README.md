@@ -3,7 +3,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:ff2bd6,50:8c7bff,100:00f0ff&text=CricIntel&fontSize=72&fontColor=ffffff&desc=Cricket%20Intelligence%20%26%20Prediction%20System&descAlignY=64" alt="CricIntel banner" width="100%">
 
-### 🏏 Every over changes the equation 🏏
+### Every over changes the equation
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
@@ -33,13 +33,13 @@
 
 ---
 
-## ✨ At a glance
+## At a glance
 
 | 🗃️ Matches | 🏃 Eligible chases | 🎯 Estimate at 60/36/5 | 📉 Test Brier score | ⚡ Median API time |
 | :---: | :---: | :---: | :---: | :---: |
 | **1,243** | **1,179** | **30.06%** (model) | **0.1447** | **5.16 ms** |
 
-## 🧭 How it works
+## How it works
 
 ```mermaid
 flowchart LR
@@ -61,7 +61,7 @@ CricIntel is the Cricket Intelligence & Prediction System, a research project ex
 
 <a id="first-research-question"></a>
 
-## ❓ First research question
+## First research question
 
 > [!IMPORTANT]
 > The whole project starts from this one question.
@@ -75,7 +75,7 @@ are collected in the [research report](reports/phase3_research_results.md).
 
 <a id="project-status"></a>
 
-## 🚦 Project status
+## Project status
 
 > [!NOTE]
 > Research-stage software. Estimates are not guarantees.
@@ -90,7 +90,7 @@ are not guarantees about future matches.
 
 <a id="project-layout"></a>
 
-## 🗂️ Project layout
+## Project layout
 
 | Path | Purpose |
 | --- | --- |
@@ -110,7 +110,7 @@ are not guarantees about future matches.
 
 <a id="local-setup"></a>
 
-## 🚀 Local setup
+## Local setup
 
 > [!TIP]
 > Run these commands in Windows PowerShell from the project folder.
@@ -170,7 +170,7 @@ The optional PostgreSQL migration/import is separate; see the
 
 <a id="clean-checkout-verification"></a>
 
-### 🧼 Clean-checkout verification
+### Clean-checkout verification
 
 <details>
 <summary><b>🔍 Click to expand the details</b></summary>
@@ -192,7 +192,7 @@ for replay listing, chase prediction, first-innings forecasting, and simulation.
 
 <a id="final-end-to-end-verification"></a>
 
-### ✅ Final end-to-end verification
+### Final end-to-end verification
 
 <details>
 <summary><b>🔍 Click to expand the details</b></summary>
@@ -217,7 +217,7 @@ the rebuilt CSV artifacts.
 
 <a id="usability-and-response-time-check"></a>
 
-### ⏱️ Usability and response-time check
+### Usability and response-time check
 
 <details>
 <summary><b>🔍 Click to expand the details</b></summary>
@@ -242,7 +242,7 @@ handling but not browser rendering or network latency.
 
 <a id="run-the-application"></a>
 
-### ▶️ Run the application
+### Run the application
 
 After rebuilding the artifacts, start the API and frontend in separate PowerShell
 terminals from the project folder:
@@ -265,7 +265,7 @@ the Cricsheet source archive from `data/raw/ipl_male_json.zip` when first reques
 
 <a id="source-to-estimate-demo"></a>
 
-## 🎯 Source-to-estimate demo
+## Source-to-estimate demo
 
 Start with the Cricsheet men's IPL archive described below. Cricsheet provides the
 data under the [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/).
@@ -320,13 +320,13 @@ limitations.
 
 <a id="data-source"></a>
 
-## 📚 Data source
+## Data source
 
 The project uses historical ball-by-ball data from [Cricsheet](https://cricsheet.org/), available under the [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/). The original IPL JSON archive is stored locally under `data/raw/`.
 
 <a id="archive-snapshot"></a>
 
-### 📸 Archive snapshot
+### Archive snapshot
 
 This snapshot contains historical men's IPL ball-by-ball records from Cricsheet.
 
@@ -345,7 +345,7 @@ The match count and date range describe the contents of this ZIP before any elig
 
 <a id="chase-eligibility"></a>
 
-### 📏 Chase eligibility
+### Chase eligibility
 
 The first win-probability dataset includes completed men's IPL regulation chases with a known winner, an unrevised target, and a 20-over allowance. A chase can qualify if the team reaches its target or is all out before the 20 overs are used.
 
@@ -377,7 +377,7 @@ For eligible matches, `Chasing team won` is `1` for a chasing-team win and `0` f
 
 <a id="dataset-tables"></a>
 
-### 🧱 Dataset tables
+### Dataset tables
 
 The batch importer will write four related tables under `data/processed/`. Each table has a key that uniquely identifies a row and lets it link back to the source match.
 
@@ -409,7 +409,7 @@ The key `(1082591, 2, 38)` links the 38th delivery record of the chase to its re
 
 <a id="reproduce-the-full-import"></a>
 
-### 🔁 Reproduce the full import
+### Reproduce the full import
 
 Use the ZIP identified by the SHA-256 checksum in [Archive snapshot](#archive-snapshot). From the project root, run the full importer and the optional repeatability check in PowerShell.
 
@@ -422,7 +422,7 @@ The full importer writes `matches.csv`, `innings.csv`, `deliveries.csv`, and `ch
 
 <a id="chase-state-coverage"></a>
 
-### 🗺️ Chase-state coverage
+### Chase-state coverage
 
 Measure exact and nearby coverage with:
 
@@ -440,7 +440,7 @@ For the archived eligible dataset, the 60/36/5 state has 1 distinct match: 0 win
 
 <a id="chronological-model-splits"></a>
 
-### ✂️ Chronological model splits
+### Chronological model splits
 
 Create reproducible train, validation, and test assignments for eligible matches:
 
@@ -458,7 +458,7 @@ The script targets 70% training, 15% validation, and 15% testing by eligible mat
 
 <a id="historical-chase-win-rate-baseline"></a>
 
-### 📊 Historical chase win-rate baseline
+### Historical chase win-rate baseline
 
 After generating the match split file, run the training-only baseline:
 
@@ -478,7 +478,7 @@ The validation selection cohort contained 39 narrow-window matches (15 wins, 24 
 
 <a id="first-chase-logistic-model"></a>
 
-### 🤖 First chase logistic model
+### First chase logistic model
 
 Install the model dependency and train the first in-progress chase model:
 
@@ -501,7 +501,7 @@ comparison below.
 
 <a id="baseline-and-logistic-model-comparison"></a>
 
-### ⚖️ Baseline and logistic-model comparison
+### Baseline and logistic-model comparison
 
 Compare the selected training-derived baseline with the logistic model on the untouched
 test split:
@@ -530,7 +530,7 @@ than treated as independent matches.
 
 <a id="first-innings-total-forecast"></a>
 
-### 🔮 First-innings total forecast
+### First-innings total forecast
 
 Rebuild and evaluate the first-innings total forecast:
 
@@ -577,7 +577,7 @@ are not exposed by the API or app. Revisit calibration before serving them.
 
 <a id="pre-match-model-experiment"></a>
 
-## 🧪 Pre-match model experiment
+## Pre-match model experiment
 
 Reproduce the team-and-venue pre-match experiment with:
 
@@ -609,7 +609,7 @@ lineup, player-availability, and explicit home-team inputs.
 
 <a id="chase-simulator"></a>
 
-## 🎲 Chase simulator
+## Chase simulator
 
 > [!WARNING]
 > Research preview only, not a reliable forecast.
@@ -634,7 +634,7 @@ may be poorly represented, and no uncertainty guarantee is implied.
 
 <a id="prediction-api-contract"></a>
 
-## 🔌 Prediction API contract
+## Prediction API contract
 
 The request and response schemas, examples, and error formats are specified in the
 [OpenAPI contract](backend/openapi.json). FastAPI also serves interactive documentation
@@ -662,7 +662,7 @@ training transition support; missing transition data returns HTTP 503 with
 
 <a id="player-and-team-analysis"></a>
 
-## 👥 Player and team analysis
+## Player and team analysis
 
 The app's analysis view uses Cricsheet's source JSON so player names, batter runs,
 bowlers, and venue are retained without changing the validated prediction CSVs.
@@ -688,7 +688,7 @@ displaying a misleading zero.
 
 <a id="playing-xi-selection-feasibility"></a>
 
-## 🧩 Playing XI selection feasibility
+## Playing XI selection feasibility
 
 The Cricsheet archive snapshot contains per-match `info.players` lists for all 1,243
 matches (2,486 team-match lists total). Those lists contain names only: 1,929 lists
@@ -715,7 +715,7 @@ availability source with player roles and nationality.
 
 <a id="research-lab"></a>
 
-## 🔬 Research Lab
+## Research Lab
 
 The app's Research Lab reads the saved evaluation reports in
 `models/chase_state_coverage.json` and `models/chase_model_comparison.json`. It shows
