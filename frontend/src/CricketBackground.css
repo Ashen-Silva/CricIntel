@@ -1,0 +1,35 @@
+.cricket-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* let the background show between cards */
+#root,
+#root > :not(.cricket-bg) { background: transparent !important; }
+
+.cricket-bg svg {
+  position: absolute;
+  opacity: 0.35;
+  filter: drop-shadow(0 0 6px #8c7bff);
+  animation: cricket-drift ease-in-out infinite alternate;
+}
+
+@keyframes cricket-drift {
+  from { transform: translate(0, 0) rotate(-12deg); }
+  to { transform: translate(18px, -40px) rotate(14deg); }
+}
+
+@media (max-width: 900px) {
+  .cricket-bg svg { opacity: 0.18; scale: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cricket-bg svg { animation: none; }
+}
+
+html { background: #0a0817 !important; }
+html body,
+#root { background: transparent !important; }
