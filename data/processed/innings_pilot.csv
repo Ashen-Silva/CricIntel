@@ -1,0 +1,11 @@
+match_id,innings_number,batting_team,scheduled_overs,target_runs,is_super_over
+1082591,1,Sunrisers Hyderabad,20,,0
+1082591,2,Royal Challengers Bangalore,20,208,0
+1082595,1,Royal Challengers Bangalore,20,,0
+1082595,2,Delhi Daredevils,20,158,0
+1370353,1,Gujarat Titans,20,,0
+1370353,2,Chennai Super Kings,15,171,0
+1082625,1,Gujarat Lions,20,,0
+1082625,2,Mumbai Indians,20,154,0
+1082625,3,Mumbai Indians,,,1
+1082625,4,Gujarat Lions,,,1

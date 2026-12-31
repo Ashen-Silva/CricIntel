@@ -1,0 +1,16 @@
+{
+  "services": {
+    "web": { "root": "frontend/" },
+    "api": {
+      "root": ".",
+      "entrypoint": "backend.api.main:app",
+      "functions": {
+        "**/*.py": { "excludeFiles": "{frontend/**,backend/tests/**,reports/**}" }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}

@@ -1,0 +1,5 @@
+match_id,match_date,season,team_1,team_2,recorded_winner,chase_eligible,exclusion_reason,chasing_team_won
+1082591,2017-04-05,2017,Sunrisers Hyderabad,Royal Challengers Bangalore,Sunrisers Hyderabad,1,,0
+1082595,2017-04-08,2017,Royal Challengers Bangalore,Delhi Daredevils,Royal Challengers Bangalore,1,,0
+1370353,2023-05-29,2023,Gujarat Titans,Chennai Super Kings,Chennai Super Kings,0,shortened_or_revised_target,
+1082625,2017-04-29,2017,Gujarat Lions,Mumbai Indians,,0,tie_or_super_over,

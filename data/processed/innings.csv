@@ -1,0 +1,2515 @@
+match_id,innings_number,batting_team,scheduled_overs,target_runs,is_super_over
+335982,1,Kolkata Knight Riders,20,,0
+335982,2,Royal Challengers Bangalore,20,223,0
+335983,1,Chennai Super Kings,20,,0
+335983,2,Kings XI Punjab,20,241,0
+335984,1,Rajasthan Royals,20,,0
+335984,2,Delhi Daredevils,20,130,0
+335985,1,Mumbai Indians,20,,0
+335985,2,Royal Challengers Bangalore,20,166,0
+335986,1,Deccan Chargers,20,,0
+335986,2,Kolkata Knight Riders,20,111,0
+335987,1,Kings XI Punjab,20,,0
+335987,2,Rajasthan Royals,20,167,0
+335988,1,Deccan Chargers,20,,0
+335988,2,Delhi Daredevils,20,143,0
+335989,1,Chennai Super Kings,20,,0
+335989,2,Mumbai Indians,20,209,0
+335990,1,Deccan Chargers,20,,0
+335990,2,Rajasthan Royals,20,215,0
+335991,1,Kings XI Punjab,20,,0
+335991,2,Mumbai Indians,20,183,0
+335992,1,Royal Challengers Bangalore,20,,0
+335992,2,Rajasthan Royals,20,136,0
+335993,1,Kolkata Knight Riders,20,,0
+335993,2,Chennai Super Kings,20,148,0
+335994,1,Mumbai Indians,20,,0
+335994,2,Deccan Chargers,20,155,0
+335995,1,Delhi Daredevils,20,,0
+335995,2,Kings XI Punjab,20,159,0
+335996,1,Chennai Super Kings,20,,0
+335996,2,Royal Challengers Bangalore,20,179,0
+335997,1,Kolkata Knight Riders,20,,0
+335997,2,Mumbai Indians,20,138,0
+335998,1,Delhi Daredevils,20,,0
+335998,2,Royal Challengers Bangalore,20,192,0
+335999,1,Deccan Chargers,20,,0
+335999,2,Kings XI Punjab,20,165,0
+336000,1,Rajasthan Royals,20,,0
+336000,2,Kolkata Knight Riders,20,197,0
+336001,1,Chennai Super Kings,20,,0
+336001,2,Delhi Daredevils,20,170,0
+336002,1,Deccan Chargers,20,,0
+336002,2,Royal Challengers Bangalore,20,166,0
+336003,1,Kings XI Punjab,20,,0
+336003,2,Kolkata Knight Riders,20,179,0
+336004,1,Mumbai Indians,20,,0
+336004,2,Delhi Daredevils,20,163,0
+336005,1,Chennai Super Kings,20,,0
+336005,2,Rajasthan Royals,20,110,0
+336006,1,Royal Challengers Bangalore,20,,0
+336006,2,Kings XI Punjab,20,127,0
+336007,1,Chennai Super Kings,20,,0
+336007,2,Deccan Chargers,20,145,0
+336008,1,Rajasthan Royals,20,,0
+336008,2,Mumbai Indians,20,104,0
+336009,1,Delhi Daredevils,20,,0
+336009,2,Chennai Super Kings,20,188,0
+336010,1,Kolkata Knight Riders,20,,0
+336010,2,Royal Challengers Bangalore,16,130,0
+336011,1,Deccan Chargers,20,,0
+336011,2,Rajasthan Royals,20,141,0
+336012,1,Royal Challengers Bangalore,20,,0
+336012,2,Mumbai Indians,18,123,0
+336013,1,Chennai Super Kings,20,,0
+336013,2,Kings XI Punjab,20,182,0
+336014,1,Kolkata Knight Riders,20,,0
+336014,2,Deccan Chargers,20,205,0
+336015,1,Delhi Daredevils,20,,0
+336015,2,Rajasthan Royals,20,157,0
+336016,1,Royal Challengers Bangalore,20,,0
+336016,2,Kings XI Punjab,20,144,0
+336017,1,Kolkata Knight Riders,20,,0
+336017,2,Delhi Daredevils,20,134,0
+336018,1,Chennai Super Kings,20,,0
+336018,2,Mumbai Indians,20,157,0
+336019,1,Kings XI Punjab,20,,0
+336019,2,Rajasthan Royals,20,222,0
+336020,1,Delhi Daredevils,20,,0
+336020,2,Deccan Chargers,20,195,0
+336021,1,Kolkata Knight Riders,20,,0
+336021,2,Mumbai Indians,20,68,0
+336022,1,Delhi Daredevils,20,,0
+336022,2,Kings XI Punjab,8,89,0
+336023,1,Rajasthan Royals,20,,0
+336023,2,Royal Challengers Bangalore,20,198,0
+336024,1,Mumbai Indians,20,,0
+336024,2,Deccan Chargers,20,179,0
+336025,1,Kolkata Knight Riders,20,,0
+336025,2,Chennai Super Kings,8,53,0
+336026,1,Royal Challengers Bangalore,20,,0
+336026,2,Delhi Daredevils,20,155,0
+336027,1,Kolkata Knight Riders,20,,0
+336027,2,Rajasthan Royals,20,148,0
+336028,1,Kings XI Punjab,20,,0
+336028,2,Mumbai Indians,20,190,0
+336029,1,Royal Challengers Bangalore,20,,0
+336029,2,Chennai Super Kings,20,127,0
+336031,1,Deccan Chargers,20,,0
+336031,2,Kings XI Punjab,20,176,0
+336032,1,Mumbai Indians,20,,0
+336032,2,Delhi Daredevils,20,177,0
+336033,1,Rajasthan Royals,20,,0
+336033,2,Chennai Super Kings,20,212,0
+336034,1,Royal Challengers Bangalore,20,,0
+336034,2,Deccan Chargers,20,157,0
+336035,1,Kings XI Punjab,20,,0
+336035,2,Kolkata Knight Riders,20,175,0
+336036,1,Mumbai Indians,20,,0
+336036,2,Rajasthan Royals,20,146,0
+336037,1,Deccan Chargers,20,,0
+336037,2,Chennai Super Kings,20,148,0
+336038,1,Rajasthan Royals,20,,0
+336038,2,Delhi Daredevils,20,193,0
+336039,1,Kings XI Punjab,20,,0
+336039,2,Chennai Super Kings,20,113,0
+336040,1,Chennai Super Kings,20,,0
+336040,2,Rajasthan Royals,20,164,0
+392181,1,Mumbai Indians,20,,0
+392181,2,Chennai Super Kings,20,166,0
+392182,1,Royal Challengers Bangalore,20,,0
+392182,2,Rajasthan Royals,20,134,0
+392183,1,Kings XI Punjab,20,,0
+392183,2,Delhi Daredevils,6,54,0
+392184,1,Kolkata Knight Riders,20,,0
+392184,2,Deccan Chargers,20,102,0
+392185,1,Chennai Super Kings,20,,0
+392185,2,Royal Challengers Bangalore,20,180,0
+392186,1,Kings XI Punjab,20,,0
+392186,2,Kolkata Knight Riders,9.2,69,0
+392188,1,Deccan Chargers,20,,0
+392188,2,Royal Challengers Bangalore,20,185,0
+392189,1,Delhi Daredevils,20,,0
+392189,2,Chennai Super Kings,20,190,0
+392190,1,Rajasthan Royals,20,,0
+392190,2,Kolkata Knight Riders,20,151,0
+392190,3,Kolkata Knight Riders,,,1
+392190,4,Rajasthan Royals,,,1
+392191,1,Royal Challengers Bangalore,20,,0
+392191,2,Kings XI Punjab,20,169,0
+392192,1,Deccan Chargers,20,,0
+392192,2,Mumbai Indians,20,169,0
+392194,1,Royal Challengers Bangalore,20,,0
+392194,2,Delhi Daredevils,20,150,0
+392195,1,Kings XI Punjab,20,,0
+392195,2,Rajasthan Royals,20,140,0
+392196,1,Chennai Super Kings,20,,0
+392196,2,Deccan Chargers,20,166,0
+392197,1,Mumbai Indians,20,,0
+392197,2,Kolkata Knight Riders,20,188,0
+392198,1,Delhi Daredevils,20,,0
+392198,2,Rajasthan Royals,20,144,0
+392199,1,Kolkata Knight Riders,20,,0
+392199,2,Royal Challengers Bangalore,20,140,0
+392200,1,Kings XI Punjab,20,,0
+392200,2,Mumbai Indians,20,120,0
+392201,1,Deccan Chargers,20,,0
+392201,2,Delhi Daredevils,20,149,0
+392202,1,Chennai Super Kings,20,,0
+392202,2,Rajasthan Royals,20,165,0
+392203,1,Mumbai Indians,20,,0
+392203,2,Kolkata Knight Riders,20,149,0
+392204,1,Royal Challengers Bangalore,20,,0
+392204,2,Kings XI Punjab,20,146,0
+392205,1,Deccan Chargers,20,,0
+392205,2,Rajasthan Royals,20,142,0
+392206,1,Chennai Super Kings,20,,0
+392206,2,Delhi Daredevils,20,164,0
+392207,1,Kolkata Knight Riders,20,,0
+392207,2,Kings XI Punjab,20,154,0
+392208,1,Mumbai Indians,20,,0
+392208,2,Royal Challengers Bangalore,20,150,0
+392209,1,Chennai Super Kings,20,,0
+392209,2,Deccan Chargers,20,179,0
+392210,1,Rajasthan Royals,20,,0
+392210,2,Kings XI Punjab,20,212,0
+392211,1,Kolkata Knight Riders,20,,0
+392211,2,Delhi Daredevils,20,155,0
+392212,1,Deccan Chargers,20,,0
+392212,2,Mumbai Indians,20,146,0
+392213,1,Royal Challengers Bangalore,20,,0
+392213,2,Rajasthan Royals,20,106,0
+392214,1,Chennai Super Kings,20,,0
+392214,2,Kings XI Punjab,18,187,0
+392215,1,Mumbai Indians,20,,0
+392215,2,Delhi Daredevils,20,117,0
+392216,1,Deccan Chargers,20,,0
+392216,2,Kings XI Punjab,20,169,0
+392217,1,Rajasthan Royals,20,,0
+392217,2,Chennai Super Kings,20,141,0
+392218,1,Mumbai Indians,20,,0
+392218,2,Royal Challengers Bangalore,20,158,0
+392219,1,Kolkata Knight Riders,20,,0
+392219,2,Delhi Daredevils,20,124,0
+392220,1,Deccan Chargers,20,,0
+392220,2,Rajasthan Royals,20,167,0
+392221,1,Kolkata Knight Riders,20,,0
+392221,2,Royal Challengers Bangalore,20,174,0
+392222,1,Kings XI Punjab,20,,0
+392222,2,Mumbai Indians,20,120,0
+392223,1,Delhi Daredevils,20,,0
+392223,2,Deccan Chargers,20,174,0
+392224,1,Chennai Super Kings,20,,0
+392224,2,Royal Challengers Bangalore,20,130,0
+392225,1,Rajasthan Royals,20,,0
+392225,2,Mumbai Indians,20,146,0
+392226,1,Delhi Daredevils,20,,0
+392226,2,Kings XI Punjab,20,121,0
+392227,1,Mumbai Indians,20,,0
+392227,2,Chennai Super Kings,20,148,0
+392228,1,Kolkata Knight Riders,20,,0
+392228,2,Deccan Chargers,20,161,0
+392229,1,Kings XI Punjab,20,,0
+392229,2,Deccan Chargers,20,135,0
+392230,1,Delhi Daredevils,20,,0
+392230,2,Rajasthan Royals,20,151,0
+392231,1,Chennai Super Kings,20,,0
+392231,2,Kolkata Knight Riders,20,189,0
+392232,1,Delhi Daredevils,20,,0
+392232,2,Royal Challengers Bangalore,20,135,0
+392233,1,Rajasthan Royals,20,,0
+392233,2,Kolkata Knight Riders,20,102,0
+392234,1,Chennai Super Kings,20,,0
+392234,2,Kings XI Punjab,20,117,0
+392235,1,Mumbai Indians,20,,0
+392235,2,Delhi Daredevils,20,166,0
+392236,1,Royal Challengers Bangalore,20,,0
+392236,2,Deccan Chargers,20,171,0
+392237,1,Delhi Daredevils,20,,0
+392237,2,Deccan Chargers,20,154,0
+392238,1,Chennai Super Kings,20,,0
+392238,2,Royal Challengers Bangalore,20,147,0
+392239,1,Deccan Chargers,20,,0
+392239,2,Royal Challengers Bangalore,20,144,0
+419106,1,Kolkata Knight Riders,20,,0
+419106,2,Deccan Chargers,20,162,0
+419107,1,Mumbai Indians,20,,0
+419107,2,Rajasthan Royals,20,213,0
+419108,1,Kings XI Punjab,20,,0
+419108,2,Delhi Daredevils,20,143,0
+419109,1,Royal Challengers Bangalore,20,,0
+419109,2,Kolkata Knight Riders,20,136,0
+419110,1,Deccan Chargers,20,,0
+419110,2,Chennai Super Kings,20,191,0
+419111,1,Rajasthan Royals,20,,0
+419111,2,Delhi Daredevils,20,142,0
+419112,1,Kings XI Punjab,20,,0
+419112,2,Royal Challengers Bangalore,20,204,0
+419113,1,Chennai Super Kings,20,,0
+419113,2,Kolkata Knight Riders,20,165,0
+419114,1,Mumbai Indians,20,,0
+419114,2,Delhi Daredevils,20,219,0
+419115,1,Rajasthan Royals,20,,0
+419115,2,Royal Challengers Bangalore,20,93,0
+419116,1,Delhi Daredevils,20,,0
+419116,2,Chennai Super Kings,20,186,0
+419117,1,Deccan Chargers,20,,0
+419117,2,Kings XI Punjab,20,171,0
+419118,1,Rajasthan Royals,20,,0
+419118,2,Kolkata Knight Riders,20,169,0
+419119,1,Mumbai Indians,20,,0
+419119,2,Royal Challengers Bangalore,20,152,0
+419120,1,Deccan Chargers,20,,0
+419120,2,Delhi Daredevils,20,172,0
+419121,1,Kings XI Punjab,20,,0
+419121,2,Chennai Super Kings,20,137,0
+419121,3,Chennai Super Kings,,,1
+419121,4,Kings XI Punjab,,,1
+419122,1,Kolkata Knight Riders,20,,0
+419122,2,Mumbai Indians,20,156,0
+419123,1,Royal Challengers Bangalore,20,,0
+419123,2,Chennai Super Kings,20,172,0
+419124,1,Rajasthan Royals,20,,0
+419124,2,Kings XI Punjab,20,184,0
+419125,1,Chennai Super Kings,20,,0
+419125,2,Mumbai Indians,20,181,0
+419126,1,Deccan Chargers,20,,0
+419126,2,Rajasthan Royals,20,149,0
+419127,1,Kolkata Knight Riders,20,,0
+419127,2,Kings XI Punjab,20,184,0
+419128,1,Delhi Daredevils,20,,0
+419128,2,Royal Challengers Bangalore,20,184,0
+419129,1,Rajasthan Royals,20,,0
+419129,2,Chennai Super Kings,20,178,0
+419130,1,Mumbai Indians,20,,0
+419130,2,Deccan Chargers,20,173,0
+419131,1,Delhi Daredevils,20,,0
+419131,2,Kolkata Knight Riders,20,178,0
+419132,1,Kings XI Punjab,20,,0
+419132,2,Mumbai Indians,20,164,0
+419133,1,Royal Challengers Bangalore,20,,0
+419133,2,Chennai Super Kings,20,162,0
+419134,1,Delhi Daredevils,20,,0
+419134,2,Rajasthan Royals,20,189,0
+419135,1,Kolkata Knight Riders,20,,0
+419135,2,Deccan Chargers,20,182,0
+419136,1,Kings XI Punjab,20,,0
+419136,2,Royal Challengers Bangalore,20,182,0
+419137,1,Chennai Super Kings,20,,0
+419137,2,Rajasthan Royals,20,247,0
+419138,1,Mumbai Indians,20,,0
+419138,2,Deccan Chargers,20,179,0
+419139,1,Kolkata Knight Riders,20,,0
+419139,2,Kings XI Punjab,20,201,0
+419140,1,Delhi Daredevils,20,,0
+419140,2,Royal Challengers Bangalore,20,185,0
+419141,1,Rajasthan Royals,20,,0
+419141,2,Deccan Chargers,20,160,0
+419142,1,Chennai Super Kings,20,,0
+419142,2,Mumbai Indians,20,166,0
+419143,1,Kings XI Punjab,20,,0
+419143,2,Rajasthan Royals,20,154,0
+419144,1,Kolkata Knight Riders,20,,0
+419144,2,Delhi Daredevils,20,182,0
+419145,1,Royal Challengers Bangalore,20,,0
+419145,2,Deccan Chargers,20,185,0
+419146,1,Mumbai Indians,20,,0
+419146,2,Kings XI Punjab,20,155,0
+419147,1,Chennai Super Kings,20,,0
+419147,2,Deccan Chargers,20,139,0
+419148,1,Kolkata Knight Riders,20,,0
+419148,2,Royal Challengers Bangalore,20,161,0
+419149,1,Delhi Daredevils,20,,0
+419149,2,Kings XI Punjab,20,112,0
+419150,1,Mumbai Indians,20,,0
+419150,2,Rajasthan Royals,20,175,0
+419151,1,Deccan Chargers,20,,0
+419151,2,Royal Challengers Bangalore,20,152,0
+419152,1,Mumbai Indians,20,,0
+419152,2,Delhi Daredevils,20,184,0
+419153,1,Kolkata Knight Riders,20,,0
+419153,2,Chennai Super Kings,20,140,0
+419154,1,Rajasthan Royals,20,,0
+419154,2,Royal Challengers Bangalore,20,131,0
+419155,1,Chennai Super Kings,20,,0
+419155,2,Delhi Daredevils,20,113,0
+419156,1,Kings XI Punjab,20,,0
+419156,2,Deccan Chargers,20,175,0
+419157,1,Mumbai Indians,20,,0
+419157,2,Royal Challengers Bangalore,20,192,0
+419158,1,Rajasthan Royals,20,,0
+419158,2,Kolkata Knight Riders,20,133,0
+419159,1,Kings XI Punjab,20,,0
+419159,2,Chennai Super Kings,20,193,0
+419160,1,Deccan Chargers,20,,0
+419160,2,Delhi Daredevils,20,146,0
+419161,1,Mumbai Indians,20,,0
+419161,2,Kolkata Knight Riders,20,134,0
+419162,1,Mumbai Indians,20,,0
+419162,2,Royal Challengers Bangalore,20,185,0
+419163,1,Chennai Super Kings,20,,0
+419163,2,Deccan Chargers,20,143,0
+419164,1,Deccan Chargers,20,,0
+419164,2,Royal Challengers Bangalore,20,83,0
+419165,1,Chennai Super Kings,20,,0
+419165,2,Mumbai Indians,20,169,0
+501198,1,Chennai Super Kings,20,,0
+501198,2,Kolkata Knight Riders,20,154,0
+501199,1,Deccan Chargers,20,,0
+501199,2,Rajasthan Royals,20,138,0
+501200,1,Kochi Tuskers Kerala,20,,0
+501200,2,Royal Challengers Bangalore,20,162,0
+501201,1,Delhi Daredevils,20,,0
+501201,2,Mumbai Indians,20,96,0
+501202,1,Kings XI Punjab,20,,0
+501202,2,Pune Warriors,20,113,0
+501203,1,Kolkata Knight Riders,20,,0
+501203,2,Deccan Chargers,20,164,0
+501204,1,Delhi Daredevils,20,,0
+501204,2,Rajasthan Royals,20,152,0
+501205,1,Royal Challengers Bangalore,20,,0
+501205,2,Mumbai Indians,20,141,0
+501206,1,Chennai Super Kings,20,,0
+501206,2,Kings XI Punjab,20,189,0
+501207,1,Kochi Tuskers Kerala,20,,0
+501207,2,Pune Warriors,20,149,0
+501208,1,Deccan Chargers,20,,0
+501208,2,Royal Challengers Bangalore,20,176,0
+501209,1,Rajasthan Royals,20,,0
+501209,2,Kolkata Knight Riders,20,160,0
+501210,1,Mumbai Indians,20,,0
+501210,2,Kochi Tuskers Kerala,20,183,0
+501211,1,Chennai Super Kings,20,,0
+501211,2,Royal Challengers Bangalore,20,184,0
+501212,1,Deccan Chargers,20,,0
+501212,2,Kings XI Punjab,20,166,0
+501213,1,Pune Warriors,20,,0
+501213,2,Delhi Daredevils,20,188,0
+501214,1,Rajasthan Royals,20,,0
+501214,2,Kolkata Knight Riders,20,82,0
+501215,1,Chennai Super Kings,20,,0
+501215,2,Kochi Tuskers Kerala,17,135,0
+501216,1,Deccan Chargers,20,,0
+501216,2,Delhi Daredevils,20,169,0
+501218,1,Pune Warriors,20,,0
+501218,2,Mumbai Indians,20,119,0
+501219,1,Kochi Tuskers Kerala,20,,0
+501219,2,Kolkata Knight Riders,20,133,0
+501220,1,Kings XI Punjab,20,,0
+501220,2,Rajasthan Royals,20,196,0
+501221,1,Mumbai Indians,20,,0
+501221,2,Chennai Super Kings,20,165,0
+501222,1,Kolkata Knight Riders,20,,0
+501222,2,Royal Challengers Bangalore,20,172,0
+501223,1,Delhi Daredevils,20,,0
+501223,2,Kings XI Punjab,20,232,0
+501224,1,Mumbai Indians,20,,0
+501224,2,Deccan Chargers,20,173,0
+501225,1,Kochi Tuskers Kerala,20,,0
+501225,2,Rajasthan Royals,20,110,0
+501226,1,Chennai Super Kings,20,,0
+501226,2,Pune Warriors,20,143,0
+501227,1,Delhi Daredevils,20,,0
+501227,2,Royal Challengers Bangalore,20,161,0
+501228,1,Pune Warriors,20,,0
+501228,2,Chennai Super Kings,20,142,0
+501229,1,Deccan Chargers,20,,0
+501229,2,Kochi Tuskers Kerala,20,130,0
+501230,1,Kolkata Knight Riders,20,,0
+501230,2,Delhi Daredevils,20,149,0
+501231,1,Mumbai Indians,20,,0
+501231,2,Rajasthan Royals,20,95,0
+501232,1,Royal Challengers Bangalore,20,,0
+501232,2,Pune Warriors,20,182,0
+501233,1,Delhi Daredevils,20,,0
+501233,2,Kochi Tuskers Kerala,20,158,0
+501234,1,Kings XI Punjab,20,,0
+501234,2,Kolkata Knight Riders,20,120,0
+501235,1,Pune Warriors,20,,0
+501235,2,Rajasthan Royals,20,144,0
+501236,1,Chennai Super Kings,20,,0
+501236,2,Deccan Chargers,20,166,0
+501237,1,Mumbai Indians,20,,0
+501237,2,Kings XI Punjab,20,160,0
+501238,1,Delhi Daredevils,20,,0
+501238,2,Kochi Tuskers Kerala,20,141,0
+501239,1,Kolkata Knight Riders,20,,0
+501239,2,Deccan Chargers,20,170,0
+501240,1,Rajasthan Royals,20,,0
+501240,2,Chennai Super Kings,20,148,0
+501241,1,Mumbai Indians,20,,0
+501241,2,Pune Warriors,20,161,0
+501242,1,Kochi Tuskers Kerala,20,,0
+501242,2,Kolkata Knight Riders,20,157,0
+501243,1,Deccan Chargers,20,,0
+501243,2,Delhi Daredevils,20,176,0
+501244,1,Royal Challengers Bangalore,20,,0
+501244,2,Kings XI Punjab,20,206,0
+501245,1,Chennai Super Kings,20,,0
+501245,2,Kolkata Knight Riders,10,52,0
+501246,1,Mumbai Indians,20,,0
+501246,2,Delhi Daredevils,20,179,0
+501247,1,Kochi Tuskers Kerala,20,,0
+501247,2,Royal Challengers Bangalore,20,126,0
+501248,1,Kings XI Punjab,20,,0
+501248,2,Pune Warriors,20,120,0
+501249,1,Chennai Super Kings,20,,0
+501249,2,Rajasthan Royals,20,197,0
+501250,1,Deccan Chargers,20,,0
+501250,2,Pune Warriors,20,137,0
+501251,1,Kings XI Punjab,20,,0
+501251,2,Mumbai Indians,20,164,0
+501252,1,Rajasthan Royals,20,,0
+501252,2,Royal Challengers Bangalore,20,147,0
+501253,1,Chennai Super Kings,20,,0
+501253,2,Delhi Daredevils,20,177,0
+501254,1,Kochi Tuskers Kerala,20,,0
+501254,2,Kings XI Punjab,20,179,0
+501255,1,Kolkata Knight Riders,20,,0
+501255,2,Royal Challengers Bangalore,13,102,0
+501256,1,Deccan Chargers,20,,0
+501256,2,Mumbai Indians,20,136,0
+501257,1,Kings XI Punjab,20,,0
+501257,2,Delhi Daredevils,20,171,0
+501258,1,Rajasthan Royals,20,,0
+501258,2,Kochi Tuskers Kerala,20,98,0
+501259,1,Pune Warriors,20,,0
+501259,2,Deccan Chargers,20,137,0
+501260,1,Kings XI Punjab,20,,0
+501260,2,Royal Challengers Bangalore,20,233,0
+501261,1,Chennai Super Kings,20,,0
+501261,2,Kochi Tuskers Kerala,20,153,0
+501262,1,Pune Warriors,20,,0
+501262,2,Kolkata Knight Riders,20,119,0
+501263,1,Mumbai Indians,20,,0
+501263,2,Rajasthan Royals,20,134,0
+501264,1,Deccan Chargers,20,,0
+501264,2,Kings XI Punjab,20,199,0
+501265,1,Delhi Daredevils,20,,0
+501266,1,Chennai Super Kings,20,,0
+501266,2,Royal Challengers Bangalore,20,129,0
+501267,1,Kolkata Knight Riders,20,,0
+501267,2,Mumbai Indians,20,176,0
+501268,1,Royal Challengers Bangalore,20,,0
+501268,2,Chennai Super Kings,20,176,0
+501269,1,Kolkata Knight Riders,20,,0
+501269,2,Mumbai Indians,20,148,0
+501270,1,Royal Challengers Bangalore,20,,0
+501270,2,Mumbai Indians,20,186,0
+501271,1,Chennai Super Kings,20,,0
+501271,2,Royal Challengers Bangalore,20,206,0
+548306,1,Chennai Super Kings,20,,0
+548306,2,Mumbai Indians,20,113,0
+548307,1,Kolkata Knight Riders,20,,0
+548307,2,Delhi Daredevils,12,98,0
+548308,1,Pune Warriors,20,,0
+548308,2,Mumbai Indians,20,130,0
+548309,1,Rajasthan Royals,20,,0
+548309,2,Kings XI Punjab,20,192,0
+548310,1,Royal Challengers Bangalore,20,,0
+548310,2,Delhi Daredevils,20,158,0
+548311,1,Chennai Super Kings,20,,0
+548311,2,Deccan Chargers,20,194,0
+548312,1,Rajasthan Royals,20,,0
+548312,2,Kolkata Knight Riders,20,165,0
+548313,1,Pune Warriors,20,,0
+548313,2,Kings XI Punjab,20,167,0
+548314,1,Deccan Chargers,20,,0
+548314,2,Mumbai Indians,20,139,0
+548315,1,Kolkata Knight Riders,20,,0
+548315,2,Royal Challengers Bangalore,20,166,0
+548316,1,Chennai Super Kings,20,,0
+548316,2,Delhi Daredevils,20,111,0
+548317,1,Mumbai Indians,20,,0
+548317,2,Rajasthan Royals,20,198,0
+548318,1,Royal Challengers Bangalore,20,,0
+548318,2,Chennai Super Kings,20,206,0
+548319,1,Pune Warriors,20,,0
+548319,2,Kings XI Punjab,20,116,0
+548320,1,Rajasthan Royals,20,,0
+548320,2,Kolkata Knight Riders,20,132,0
+548321,1,Deccan Chargers,20,,0
+548321,2,Delhi Daredevils,20,158,0
+548322,1,Chennai Super Kings,20,,0
+548322,2,Pune Warriors,20,156,0
+548323,1,Kings XI Punjab,20,,0
+548323,2,Kolkata Knight Riders,20,135,0
+548324,1,Rajasthan Royals,20,,0
+548324,2,Royal Challengers Bangalore,20,196,0
+548325,1,Mumbai Indians,20,,0
+548325,2,Delhi Daredevils,20,93,0
+548326,1,Deccan Chargers,20,,0
+548326,2,Rajasthan Royals,20,197,0
+548327,1,Pune Warriors,20,,0
+548327,2,Royal Challengers Bangalore,20,183,0
+548328,1,Kings XI Punjab,20,,0
+548328,2,Kolkata Knight Riders,20,125,0
+548329,1,Deccan Chargers,20,,0
+548329,2,Delhi Daredevils,20,188,0
+548330,1,Chennai Super Kings,20,,0
+548330,2,Pune Warriors,20,165,0
+548331,1,Kings XI Punjab,20,,0
+548331,2,Royal Challengers Bangalore,20,164,0
+548332,1,Rajasthan Royals,20,,0
+548332,2,Chennai Super Kings,20,147,0
+548333,1,Pune Warriors,20,,0
+548333,2,Delhi Daredevils,20,193,0
+548334,1,Mumbai Indians,20,,0
+548334,2,Kings XI Punjab,20,164,0
+548335,1,Deccan Chargers,20,,0
+548335,2,Kolkata Knight Riders,20,127,0
+548336,1,Royal Challengers Bangalore,20,,0
+548336,2,Rajasthan Royals,20,190,0
+548337,1,Pune Warriors,20,,0
+548337,2,Delhi Daredevils,20,147,0
+548339,1,Kings XI Punjab,20,,0
+548339,2,Mumbai Indians,20,169,0
+548341,1,Deccan Chargers,20,,0
+548341,2,Pune Warriors,20,178,0
+548342,1,Delhi Daredevils,20,,0
+548342,2,Mumbai Indians,20,208,0
+548343,1,Kings XI Punjab,20,,0
+548343,2,Chennai Super Kings,20,157,0
+548344,1,Kolkata Knight Riders,20,,0
+548344,2,Royal Challengers Bangalore,20,191,0
+548345,1,Delhi Daredevils,20,,0
+548345,2,Rajasthan Royals,20,153,0
+548346,1,Deccan Chargers,20,,0
+548346,2,Mumbai Indians,20,101,0
+548347,1,Chennai Super Kings,20,,0
+548347,2,Kolkata Knight Riders,20,140,0
+548348,1,Deccan Chargers,20,,0
+548348,2,Pune Warriors,20,187,0
+548349,1,Rajasthan Royals,20,,0
+548349,2,Delhi Daredevils,20,142,0
+548350,1,Royal Challengers Bangalore,20,,0
+548350,2,Kings XI Punjab,20,159,0
+548351,1,Mumbai Indians,20,,0
+548351,2,Pune Warriors,20,121,0
+548352,1,Chennai Super Kings,20,,0
+548352,2,Deccan Chargers,20,161,0
+548353,1,Kolkata Knight Riders,20,,0
+548353,2,Pune Warriors,20,151,0
+548354,1,Rajasthan Royals,20,,0
+548354,2,Kings XI Punjab,20,178,0
+548355,1,Chennai Super Kings,20,,0
+548355,2,Mumbai Indians,20,174,0
+548356,1,Deccan Chargers,20,,0
+548356,2,Royal Challengers Bangalore,20,182,0
+548357,1,Delhi Daredevils,20,,0
+548357,2,Kolkata Knight Riders,20,154,0
+548358,1,Pune Warriors,20,,0
+548358,2,Rajasthan Royals,20,126,0
+548359,1,Kings XI Punjab,20,,0
+548359,2,Deccan Chargers,20,171,0
+548360,1,Mumbai Indians,20,,0
+548360,2,Royal Challengers Bangalore,20,142,0
+548361,1,Rajasthan Royals,20,,0
+548361,2,Chennai Super Kings,20,127,0
+548362,1,Royal Challengers Bangalore,20,,0
+548362,2,Pune Warriors,20,174,0
+548363,1,Mumbai Indians,20,,0
+548363,2,Kolkata Knight Riders,20,183,0
+548364,1,Delhi Daredevils,20,,0
+548364,2,Chennai Super Kings,20,115,0
+548365,1,Rajasthan Royals,20,,0
+548365,2,Pune Warriors,20,171,0
+548366,1,Deccan Chargers,20,,0
+548366,2,Kings XI Punjab,20,191,0
+548367,1,Royal Challengers Bangalore,20,,0
+548367,2,Mumbai Indians,20,172,0
+548368,1,Kolkata Knight Riders,20,,0
+548368,2,Chennai Super Kings,20,159,0
+548369,1,Kings XI Punjab,20,,0
+548369,2,Delhi Daredevils,20,137,0
+548370,1,Kolkata Knight Riders,20,,0
+548370,2,Mumbai Indians,20,141,0
+548371,1,Chennai Super Kings,20,,0
+548371,2,Kings XI Punjab,20,121,0
+548372,1,Royal Challengers Bangalore,20,,0
+548372,2,Delhi Daredevils,20,216,0
+548373,1,Rajasthan Royals,20,,0
+548373,2,Deccan Chargers,20,127,0
+548374,1,Kings XI Punjab,20,,0
+548374,2,Delhi Daredevils,20,142,0
+548375,1,Kolkata Knight Riders,20,,0
+548375,2,Pune Warriors,20,137,0
+548376,1,Deccan Chargers,20,,0
+548376,2,Royal Challengers Bangalore,20,133,0
+548377,1,Rajasthan Royals,20,,0
+548377,2,Mumbai Indians,20,163,0
+548378,1,Kolkata Knight Riders,20,,0
+548378,2,Delhi Daredevils,20,163,0
+548379,1,Chennai Super Kings,20,,0
+548379,2,Mumbai Indians,20,188,0
+548380,1,Chennai Super Kings,20,,0
+548380,2,Delhi Daredevils,20,223,0
+548381,1,Chennai Super Kings,20,,0
+548381,2,Kolkata Knight Riders,20,191,0
+597998,1,Delhi Daredevils,20,,0
+597998,2,Kolkata Knight Riders,20,129,0
+597999,1,Royal Challengers Bangalore,20,,0
+597999,2,Mumbai Indians,20,157,0
+598000,1,Sunrisers Hyderabad,20,,0
+598000,2,Pune Warriors,20,127,0
+598001,1,Rajasthan Royals,20,,0
+598001,2,Delhi Daredevils,20,166,0
+598002,1,Mumbai Indians,20,,0
+598002,2,Chennai Super Kings,20,149,0
+598003,1,Pune Warriors,20,,0
+598003,2,Kings XI Punjab,20,100,0
+598004,1,Royal Challengers Bangalore,20,,0
+598004,2,Sunrisers Hyderabad,20,131,0
+598004,3,Sunrisers Hyderabad,,,1
+598004,4,Royal Challengers Bangalore,,,1
+598005,1,Rajasthan Royals,20,,0
+598005,2,Kolkata Knight Riders,20,145,0
+598006,1,Mumbai Indians,20,,0
+598006,2,Delhi Daredevils,20,210,0
+598007,1,Kings XI Punjab,20,,0
+598007,2,Chennai Super Kings,20,139,0
+598008,1,Kolkata Knight Riders,20,,0
+598008,2,Royal Challengers Bangalore,20,155,0
+598009,1,Rajasthan Royals,20,,0
+598009,2,Pune Warriors,20,146,0
+598010,1,Delhi Daredevils,20,,0
+598010,2,Sunrisers Hyderabad,20,115,0
+598011,1,Mumbai Indians,20,,0
+598011,2,Pune Warriors,20,184,0
+598012,1,Royal Challengers Bangalore,20,,0
+598012,2,Chennai Super Kings,20,166,0
+598013,1,Kolkata Knight Riders,20,,0
+598013,2,Sunrisers Hyderabad,20,181,0
+598014,1,Kings XI Punjab,20,,0
+598014,2,Rajasthan Royals,20,125,0
+598015,1,Pune Warriors,20,,0
+598015,2,Chennai Super Kings,20,160,0
+598016,1,Kings XI Punjab,20,,0
+598016,2,Kolkata Knight Riders,20,158,0
+598017,1,Delhi Daredevils,20,,0
+598017,2,Royal Challengers Bangalore,20,153,0
+598017,3,Royal Challengers Bangalore,,,1
+598017,4,Delhi Daredevils,,,1
+598018,1,Sunrisers Hyderabad,20,,0
+598018,2,Pune Warriors,20,120,0
+598019,1,Rajasthan Royals,20,,0
+598019,2,Mumbai Indians,20,180,0
+598020,1,Chennai Super Kings,20,,0
+598020,2,Delhi Daredevils,20,170,0
+598021,1,Kings XI Punjab,20,,0
+598021,2,Sunrisers Hyderabad,20,124,0
+598022,1,Kolkata Knight Riders,20,,0
+598022,2,Chennai Super Kings,20,120,0
+598023,1,Rajasthan Royals,20,,0
+598023,2,Royal Challengers Bangalore,20,118,0
+598024,1,Mumbai Indians,20,,0
+598024,2,Delhi Daredevils,20,162,0
+598025,1,Pune Warriors,20,,0
+598025,2,Kings XI Punjab,20,186,0
+598026,1,Rajasthan Royals,20,,0
+598026,2,Chennai Super Kings,20,186,0
+598027,1,Royal Challengers Bangalore,20,,0
+598027,2,Pune Warriors,20,264,0
+598028,1,Kings XI Punjab,20,,0
+598028,2,Delhi Daredevils,20,172,0
+598029,1,Kolkata Knight Riders,20,,0
+598029,2,Mumbai Indians,20,160,0
+598030,1,Sunrisers Hyderabad,20,,0
+598030,2,Chennai Super Kings,20,160,0
+598031,1,Kings XI Punjab,20,,0
+598031,2,Kolkata Knight Riders,20,150,0
+598032,1,Sunrisers Hyderabad,20,,0
+598032,2,Rajasthan Royals,20,145,0
+598033,1,Mumbai Indians,20,,0
+598033,2,Royal Challengers Bangalore,20,195,0
+598034,1,Chennai Super Kings,20,,0
+598034,2,Kolkata Knight Riders,20,201,0
+598035,1,Delhi Daredevils,20,,0
+598035,2,Pune Warriors,20,165,0
+598036,1,Royal Challengers Bangalore,20,,0
+598036,2,Rajasthan Royals,20,172,0
+598037,1,Mumbai Indians,20,,0
+598037,2,Kings XI Punjab,20,175,0
+598038,1,Chennai Super Kings,20,,0
+598038,2,Pune Warriors,20,165,0
+598039,1,Mumbai Indians,20,,0
+598039,2,Sunrisers Hyderabad,20,130,0
+598040,1,Kolkata Knight Riders,20,,0
+598040,2,Delhi Daredevils,20,137,0
+598041,1,Chennai Super Kings,20,,0
+598041,2,Kings XI Punjab,20,187,0
+598042,1,Royal Challengers Bangalore,20,,0
+598042,2,Pune Warriors,20,188,0
+598043,1,Rajasthan Royals,20,,0
+598043,2,Kolkata Knight Riders,20,133,0
+598044,1,Delhi Daredevils,20,,0
+598044,2,Sunrisers Hyderabad,20,81,0
+598045,1,Royal Challengers Bangalore,20,,0
+598045,2,Kings XI Punjab,20,175,0
+598046,1,Mumbai Indians,20,,0
+598046,2,Chennai Super Kings,20,140,0
+598047,1,Pune Warriors,20,,0
+598047,2,Rajasthan Royals,20,179,0
+598048,1,Sunrisers Hyderabad,20,,0
+598048,2,Royal Challengers Bangalore,20,162,0
+598049,1,Delhi Daredevils,20,,0
+598049,2,Rajasthan Royals,20,155,0
+598050,1,Mumbai Indians,20,,0
+598050,2,Kolkata Knight Riders,20,171,0
+598051,1,Chennai Super Kings,20,,0
+598051,2,Sunrisers Hyderabad,20,224,0
+598052,1,Kings XI Punjab,20,,0
+598052,2,Rajasthan Royals,20,146,0
+598053,1,Kolkata Knight Riders,20,,0
+598053,2,Pune Warriors,20,153,0
+598054,1,Royal Challengers Bangalore,20,,0
+598054,2,Delhi Daredevils,20,184,0
+598055,1,Pune Warriors,20,,0
+598055,2,Mumbai Indians,20,113,0
+598056,1,Sunrisers Hyderabad,20,,0
+598056,2,Kings XI Punjab,20,151,0
+598057,1,Royal Challengers Bangalore,20,,0
+598057,2,Kolkata Knight Riders,20,116,0
+598058,1,Chennai Super Kings,20,,0
+598058,2,Rajasthan Royals,20,142,0
+598059,1,Delhi Daredevils,20,,0
+598059,2,Kings XI Punjab,20,121,0
+598060,1,Sunrisers Hyderabad,20,,0
+598060,2,Mumbai Indians,20,179,0
+598061,1,Pune Warriors,20,,0
+598061,2,Kolkata Knight Riders,20,171,0
+598062,1,Chennai Super Kings,20,,0
+598062,2,Delhi Daredevils,20,169,0
+598063,1,Mumbai Indians,20,,0
+598063,2,Rajasthan Royals,20,167,0
+598064,1,Royal Challengers Bangalore,20,,0
+598064,2,Kings XI Punjab,20,191,0
+598065,1,Sunrisers Hyderabad,20,,0
+598065,2,Rajasthan Royals,20,137,0
+598066,1,Kings XI Punjab,20,,0
+598066,2,Mumbai Indians,20,184,0
+598067,1,Pune Warriors,20,,0
+598067,2,Delhi Daredevils,20,173,0
+598068,1,Royal Challengers Bangalore,20,,0
+598068,2,Chennai Super Kings,8,107,0
+598069,1,Kolkata Knight Riders,20,,0
+598069,2,Sunrisers Hyderabad,20,131,0
+598070,1,Chennai Super Kings,20,,0
+598070,2,Mumbai Indians,20,193,0
+598071,1,Sunrisers Hyderabad,20,,0
+598071,2,Rajasthan Royals,20,133,0
+598072,1,Rajasthan Royals,20,,0
+598072,2,Mumbai Indians,20,166,0
+598073,1,Mumbai Indians,20,,0
+598073,2,Chennai Super Kings,20,149,0
+729279,1,Kolkata Knight Riders,20,,0
+729279,2,Mumbai Indians,20,164,0
+729281,1,Delhi Daredevils,20,,0
+729281,2,Royal Challengers Bangalore,20,146,0
+729283,1,Chennai Super Kings,20,,0
+729283,2,Kings XI Punjab,20,206,0
+729285,1,Sunrisers Hyderabad,20,,0
+729285,2,Rajasthan Royals,20,134,0
+729287,1,Mumbai Indians,20,,0
+729287,2,Royal Challengers Bangalore,20,116,0
+729289,1,Kolkata Knight Riders,20,,0
+729289,2,Delhi Daredevils,20,167,0
+729291,1,Rajasthan Royals,20,,0
+729291,2,Kings XI Punjab,20,192,0
+729293,1,Chennai Super Kings,20,,0
+729293,2,Delhi Daredevils,20,178,0
+729295,1,Kings XI Punjab,20,,0
+729295,2,Sunrisers Hyderabad,20,194,0
+729297,1,Chennai Super Kings,20,,0
+729297,2,Rajasthan Royals,20,141,0
+729299,1,Kolkata Knight Riders,20,,0
+729299,2,Royal Challengers Bangalore,20,151,0
+729301,1,Sunrisers Hyderabad,20,,0
+729301,2,Delhi Daredevils,20,185,0
+729303,1,Mumbai Indians,20,,0
+729303,2,Chennai Super Kings,20,142,0
+729305,1,Royal Challengers Bangalore,20,,0
+729305,2,Rajasthan Royals,20,71,0
+729307,1,Kings XI Punjab,20,,0
+729307,2,Kolkata Knight Riders,20,133,0
+729309,1,Mumbai Indians,20,,0
+729309,2,Delhi Daredevils,20,126,0
+729311,1,Sunrisers Hyderabad,20,,0
+729311,2,Chennai Super Kings,20,146,0
+729313,1,Royal Challengers Bangalore,20,,0
+729313,2,Kings XI Punjab,20,125,0
+729315,1,Rajasthan Royals,20,,0
+729315,2,Kolkata Knight Riders,20,153,0
+729315,3,Kolkata Knight Riders,,,1
+729315,4,Rajasthan Royals,,,1
+729317,1,Sunrisers Hyderabad,20,,0
+729317,2,Mumbai Indians,20,173,0
+733971,1,Chennai Super Kings,20,,0
+733971,2,Kolkata Knight Riders,17,149,0
+733973,1,Kings XI Punjab,20,,0
+733973,2,Mumbai Indians,20,169,0
+733975,1,Delhi Daredevils,20,,0
+733975,2,Rajasthan Royals,20,153,0
+733977,1,Sunrisers Hyderabad,20,,0
+733977,2,Royal Challengers Bangalore,20,156,0
+733979,1,Rajasthan Royals,20,,0
+733979,2,Kolkata Knight Riders,20,171,0
+733981,1,Delhi Daredevils,20,,0
+733981,2,Chennai Super Kings,20,179,0
+733983,1,Mumbai Indians,20,,0
+733983,2,Royal Challengers Bangalore,20,188,0
+733985,1,Delhi Daredevils,20,,0
+733985,2,Kolkata Knight Riders,20,161,0
+733987,1,Kings XI Punjab,20,,0
+733987,2,Chennai Super Kings,20,232,0
+733989,1,Sunrisers Hyderabad,20,,0
+733989,2,Rajasthan Royals,20,135,0
+733991,1,Kings XI Punjab,20,,0
+733991,2,Royal Challengers Bangalore,20,199,0
+733993,1,Delhi Daredevils,20,,0
+733993,2,Sunrisers Hyderabad,5,43,0
+733995,1,Mumbai Indians,20,,0
+733995,2,Chennai Super Kings,20,158,0
+733997,1,Kings XI Punjab,20,,0
+733997,2,Kolkata Knight Riders,20,150,0
+733999,1,Royal Challengers Bangalore,20,,0
+733999,2,Rajasthan Royals,20,191,0
+734001,1,Sunrisers Hyderabad,20,,0
+734001,2,Mumbai Indians,20,158,0
+734003,1,Rajasthan Royals,20,,0
+734003,2,Chennai Super Kings,20,149,0
+734005,1,Royal Challengers Bangalore,20,,0
+734005,2,Delhi Daredevils,20,187,0
+734007,1,Sunrisers Hyderabad,20,,0
+734007,2,Kings XI Punjab,20,206,0
+734009,1,Mumbai Indians,20,,0
+734009,2,Kolkata Knight Riders,20,142,0
+734011,1,Rajasthan Royals,20,,0
+734011,2,Delhi Daredevils,20,202,0
+734013,1,Chennai Super Kings,20,,0
+734013,2,Royal Challengers Bangalore,20,139,0
+734015,1,Sunrisers Hyderabad,20,,0
+734015,2,Kolkata Knight Riders,20,143,0
+734017,1,Mumbai Indians,20,,0
+734017,2,Rajasthan Royals,20,179,0
+734019,1,Delhi Daredevils,20,,0
+734019,2,Kings XI Punjab,20,165,0
+734021,1,Royal Challengers Bangalore,20,,0
+734021,2,Sunrisers Hyderabad,20,161,0
+734023,1,Chennai Super Kings,20,,0
+734023,2,Kolkata Knight Riders,20,155,0
+734025,1,Kings XI Punjab,20,,0
+734025,2,Mumbai Indians,20,157,0
+734027,1,Kolkata Knight Riders,20,,0
+734027,2,Royal Challengers Bangalore,20,196,0
+734029,1,Chennai Super Kings,20,,0
+734029,2,Sunrisers Hyderabad,20,186,0
+734031,1,Mumbai Indians,20,,0
+734031,2,Delhi Daredevils,20,174,0
+734033,1,Kings XI Punjab,20,,0
+734033,2,Rajasthan Royals,20,180,0
+734035,1,Royal Challengers Bangalore,20,,0
+734035,2,Chennai Super Kings,20,155,0
+734037,1,Sunrisers Hyderabad,20,,0
+734037,2,Kolkata Knight Riders,20,161,0
+734039,1,Delhi Daredevils,20,,0
+734039,2,Kings XI Punjab,20,116,0
+734041,1,Rajasthan Royals,20,,0
+734041,2,Mumbai Indians,20,190,0
+734043,1,Kolkata Knight Riders,20,,0
+734043,2,Kings XI Punjab,20,164,0
+734045,1,Mumbai Indians,20,,0
+734045,2,Chennai Super Kings,20,174,0
+734047,1,Kings XI Punjab,20,,0
+734047,2,Chennai Super Kings,20,227,0
+734049,1,Kings XI Punjab,20,,0
+734049,2,Kolkata Knight Riders,20,200,0
+829705,1,Mumbai Indians,20,,0
+829705,2,Kolkata Knight Riders,20,169,0
+829707,1,Chennai Super Kings,20,,0
+829707,2,Delhi Daredevils,20,151,0
+829709,1,Rajasthan Royals,20,,0
+829709,2,Kings XI Punjab,20,163,0
+829711,1,Chennai Super Kings,20,,0
+829711,2,Sunrisers Hyderabad,20,210,0
+829713,1,Kolkata Knight Riders,20,,0
+829713,2,Royal Challengers Bangalore,20,178,0
+829715,1,Delhi Daredevils,20,,0
+829715,2,Rajasthan Royals,20,185,0
+829717,1,Kings XI Punjab,20,,0
+829717,2,Mumbai Indians,20,178,0
+829719,1,Royal Challengers Bangalore,20,,0
+829719,2,Sunrisers Hyderabad,20,167,0
+829721,1,Mumbai Indians,20,,0
+829721,2,Rajasthan Royals,20,165,0
+829723,1,Chennai Super Kings,20,,0
+829723,2,Kolkata Knight Riders,20,166,0
+829725,1,Kings XI Punjab,20,,0
+829725,2,Delhi Daredevils,20,166,0
+829727,1,Sunrisers Hyderabad,20,,0
+829727,2,Rajasthan Royals,20,128,0
+829729,1,Mumbai Indians,20,,0
+829729,2,Chennai Super Kings,20,184,0
+829731,1,Delhi Daredevils,20,,0
+829731,2,Sunrisers Hyderabad,20,168,0
+829733,1,Kings XI Punjab,20,,0
+829733,2,Kolkata Knight Riders,20,156,0
+829735,1,Chennai Super Kings,20,,0
+829735,2,Rajasthan Royals,20,157,0
+829737,1,Mumbai Indians,20,,0
+829737,2,Royal Challengers Bangalore,20,210,0
+829739,1,Delhi Daredevils,20,,0
+829739,2,Kolkata Knight Riders,20,147,0
+829741,1,Rajasthan Royals,20,,0
+829741,2,Kings XI Punjab,20,192,0
+829741,3,Kings XI Punjab,,,1
+829741,4,Rajasthan Royals,,,1
+829743,1,Sunrisers Hyderabad,20,,0
+829743,2,Kolkata Knight Riders,12,118,0
+829745,1,Chennai Super Kings,20,,0
+829745,2,Royal Challengers Bangalore,20,182,0
+829747,1,Delhi Daredevils,20,,0
+829747,2,Mumbai Indians,20,191,0
+829749,1,Rajasthan Royals,20,,0
+829749,2,Royal Challengers Bangalore,20,131,0
+829751,1,Mumbai Indians,20,,0
+829751,2,Sunrisers Hyderabad,20,158,0
+829753,1,Chennai Super Kings,20,,0
+829753,2,Kings XI Punjab,20,193,0
+829757,1,Delhi Daredevils,20,,0
+829757,2,Royal Challengers Bangalore,20,96,0
+829759,1,Sunrisers Hyderabad,20,,0
+829759,2,Kings XI Punjab,20,151,0
+829761,1,Kolkata Knight Riders,20,,0
+829761,2,Delhi Daredevils,20,172,0
+829763,1,Royal Challengers Bangalore,20,,0
+829765,1,Chennai Super Kings,20,,0
+829765,2,Kolkata Knight Riders,20,135,0
+829767,1,Kings XI Punjab,20,,0
+829767,2,Delhi Daredevils,20,119,0
+829769,1,Mumbai Indians,20,,0
+829769,2,Rajasthan Royals,20,188,0
+829771,1,Kolkata Knight Riders,20,,0
+829771,2,Royal Challengers Bangalore,10,112,0
+829773,1,Sunrisers Hyderabad,20,,0
+829773,2,Chennai Super Kings,20,193,0
+829775,1,Mumbai Indians,20,,0
+829775,2,Kings XI Punjab,20,173,0
+829777,1,Rajasthan Royals,20,,0
+829777,2,Delhi Daredevils,20,190,0
+829779,1,Chennai Super Kings,20,,0
+829779,2,Royal Challengers Bangalore,20,149,0
+829781,1,Kolkata Knight Riders,20,,0
+829781,2,Sunrisers Hyderabad,20,168,0
+829783,1,Delhi Daredevils,20,,0
+829783,2,Mumbai Indians,20,153,0
+829785,1,Royal Challengers Bangalore,20,,0
+829785,2,Kings XI Punjab,20,227,0
+829787,1,Sunrisers Hyderabad,20,,0
+829787,2,Rajasthan Royals,20,202,0
+829789,1,Chennai Super Kings,20,,0
+829789,2,Mumbai Indians,20,159,0
+829791,1,Kings XI Punjab,20,,0
+829791,2,Kolkata Knight Riders,20,184,0
+829793,1,Sunrisers Hyderabad,20,,0
+829793,2,Delhi Daredevils,20,164,0
+829795,1,Royal Challengers Bangalore,20,,0
+829795,2,Mumbai Indians,20,236,0
+829797,1,Chennai Super Kings,20,,0
+829797,2,Rajasthan Royals,20,158,0
+829799,1,Sunrisers Hyderabad,20,,0
+829799,2,Kings XI Punjab,20,186,0
+829801,1,Chennai Super Kings,20,,0
+829801,2,Delhi Daredevils,20,120,0
+829803,1,Kings XI Punjab,20,,0
+829803,2,Royal Challengers Bangalore,10,107,0
+829805,1,Mumbai Indians,20,,0
+829805,2,Kolkata Knight Riders,20,172,0
+829807,1,Sunrisers Hyderabad,20,,0
+829807,2,Royal Challengers Bangalore,6,81,0
+829809,1,Kings XI Punjab,20,,0
+829809,2,Chennai Super Kings,20,131,0
+829811,1,Rajasthan Royals,20,,0
+829811,2,Kolkata Knight Riders,20,200,0
+829813,1,Delhi Daredevils,20,,0
+829813,2,Royal Challengers Bangalore,20,188,0
+829815,1,Sunrisers Hyderabad,20,,0
+829815,2,Mumbai Indians,20,114,0
+829817,1,Mumbai Indians,20,,0
+829817,2,Chennai Super Kings,20,188,0
+829819,1,Royal Challengers Bangalore,20,,0
+829819,2,Rajasthan Royals,20,181,0
+829821,1,Royal Challengers Bangalore,20,,0
+829821,2,Chennai Super Kings,20,140,0
+829823,1,Mumbai Indians,20,,0
+829823,2,Chennai Super Kings,20,203,0
+980901,1,Mumbai Indians,20,,0
+980901,2,Rising Pune Supergiants,20,122,0
+980903,1,Delhi Daredevils,20,,0
+980903,2,Kolkata Knight Riders,20,99,0
+980905,1,Kings XI Punjab,20,,0
+980905,2,Gujarat Lions,20,162,0
+980907,1,Royal Challengers Bangalore,20,,0
+980907,2,Sunrisers Hyderabad,20,228,0
+980909,1,Kolkata Knight Riders,20,,0
+980909,2,Mumbai Indians,20,188,0
+980911,1,Rising Pune Supergiants,20,,0
+980911,2,Gujarat Lions,20,164,0
+980913,1,Kings XI Punjab,20,,0
+980913,2,Delhi Daredevils,20,112,0
+980915,1,Sunrisers Hyderabad,20,,0
+980915,2,Kolkata Knight Riders,20,143,0
+980917,1,Mumbai Indians,20,,0
+980917,2,Gujarat Lions,20,144,0
+980919,1,Rising Pune Supergiants,20,,0
+980919,2,Kings XI Punjab,20,153,0
+980921,1,Royal Challengers Bangalore,20,,0
+980921,2,Delhi Daredevils,20,192,0
+980923,1,Mumbai Indians,20,,0
+980923,2,Sunrisers Hyderabad,20,143,0
+980925,1,Kings XI Punjab,20,,0
+980925,2,Kolkata Knight Riders,20,139,0
+980927,1,Royal Challengers Bangalore,20,,0
+980927,2,Mumbai Indians,20,171,0
+980929,1,Gujarat Lions,20,,0
+980929,2,Sunrisers Hyderabad,20,136,0
+980931,1,Royal Challengers Bangalore,20,,0
+980931,2,Rising Pune Supergiants,20,186,0
+980933,1,Delhi Daredevils,20,,0
+980933,2,Mumbai Indians,20,165,0
+980935,1,Kings XI Punjab,20,,0
+980935,2,Sunrisers Hyderabad,20,144,0
+980937,1,Royal Challengers Bangalore,20,,0
+980937,2,Gujarat Lions,20,181,0
+980939,1,Rising Pune Supergiants,20,,0
+980939,2,Kolkata Knight Riders,20,161,0
+980941,1,Mumbai Indians,20,,0
+980941,2,Kings XI Punjab,20,190,0
+980943,1,Sunrisers Hyderabad,20,,0
+980943,2,Rising Pune Supergiants,11,61,0
+980945,1,Gujarat Lions,20,,0
+980945,2,Delhi Daredevils,20,173,0
+980947,1,Kolkata Knight Riders,20,,0
+980947,2,Mumbai Indians,20,175,0
+980949,1,Rising Pune Supergiants,20,,0
+980949,2,Gujarat Lions,20,196,0
+980951,1,Delhi Daredevils,20,,0
+980951,2,Kolkata Knight Riders,20,187,0
+980953,1,Sunrisers Hyderabad,20,,0
+980953,2,Royal Challengers Bangalore,20,195,0
+980955,1,Kings XI Punjab,20,,0
+980955,2,Gujarat Lions,20,155,0
+980957,1,Rising Pune Supergiants,20,,0
+980957,2,Mumbai Indians,20,160,0
+980959,1,Royal Challengers Bangalore,20,,0
+980959,2,Kolkata Knight Riders,20,186,0
+980961,1,Gujarat Lions,20,,0
+980961,2,Delhi Daredevils,20,150,0
+980963,1,Kolkata Knight Riders,20,,0
+980963,2,Kings XI Punjab,20,165,0
+980965,1,Delhi Daredevils,20,,0
+980965,2,Rising Pune Supergiants,20,163,0
+980967,1,Gujarat Lions,20,,0
+980967,2,Sunrisers Hyderabad,20,127,0
+980969,1,Rising Pune Supergiants,20,,0
+980969,2,Royal Challengers Bangalore,20,192,0
+980971,1,Kings XI Punjab,20,,0
+980971,2,Delhi Daredevils,20,182,0
+980973,1,Sunrisers Hyderabad,20,,0
+980973,2,Mumbai Indians,20,178,0
+980975,1,Kolkata Knight Riders,20,,0
+980975,2,Gujarat Lions,20,159,0
+980977,1,Royal Challengers Bangalore,20,,0
+980977,2,Kings XI Punjab,20,176,0
+980979,1,Sunrisers Hyderabad,20,,0
+980979,2,Rising Pune Supergiants,20,138,0
+980981,1,Royal Challengers Bangalore,20,,0
+980981,2,Mumbai Indians,20,152,0
+980983,1,Sunrisers Hyderabad,20,,0
+980983,2,Delhi Daredevils,20,147,0
+980985,1,Mumbai Indians,20,,0
+980985,2,Kings XI Punjab,20,125,0
+980987,1,Royal Challengers Bangalore,20,,0
+980987,2,Gujarat Lions,20,249,0
+980989,1,Rising Pune Supergiants,20,,0
+980989,2,Kolkata Knight Riders,9,66,0
+980991,1,Kings XI Punjab,20,,0
+980991,2,Sunrisers Hyderabad,20,180,0
+980993,1,Mumbai Indians,20,,0
+980993,2,Delhi Daredevils,20,207,0
+980995,1,Kolkata Knight Riders,20,,0
+980995,2,Royal Challengers Bangalore,20,184,0
+980997,1,Delhi Daredevils,20,,0
+980997,2,Rising Pune Supergiants,11,58,0
+980999,1,Royal Challengers Bangalore,20,,0
+980999,2,Kings XI Punjab,14,203,0
+981001,1,Kolkata Knight Riders,20,,0
+981001,2,Gujarat Lions,20,125,0
+981003,1,Sunrisers Hyderabad,20,,0
+981003,2,Delhi Daredevils,20,159,0
+981005,1,Kings XI Punjab,20,,0
+981005,2,Rising Pune Supergiants,20,173,0
+981007,1,Mumbai Indians,20,,0
+981007,2,Gujarat Lions,20,173,0
+981009,1,Kolkata Knight Riders,20,,0
+981009,2,Sunrisers Hyderabad,20,172,0
+981011,1,Delhi Daredevils,20,,0
+981011,2,Royal Challengers Bangalore,20,139,0
+981013,1,Gujarat Lions,20,,0
+981013,2,Royal Challengers Bangalore,20,159,0
+981015,1,Sunrisers Hyderabad,20,,0
+981015,2,Kolkata Knight Riders,20,163,0
+981017,1,Gujarat Lions,20,,0
+981017,2,Sunrisers Hyderabad,20,163,0
+981019,1,Sunrisers Hyderabad,20,,0
+981019,2,Royal Challengers Bangalore,20,209,0
+1082591,1,Sunrisers Hyderabad,20,,0
+1082591,2,Royal Challengers Bangalore,20,208,0
+1082592,1,Mumbai Indians,20,,0
+1082592,2,Rising Pune Supergiant,20,185,0
+1082593,1,Gujarat Lions,20,,0
+1082593,2,Kolkata Knight Riders,20,184,0
+1082594,1,Rising Pune Supergiant,20,,0
+1082594,2,Kings XI Punjab,20,164,0
+1082595,1,Royal Challengers Bangalore,20,,0
+1082595,2,Delhi Daredevils,20,158,0
+1082596,1,Gujarat Lions,20,,0
+1082596,2,Sunrisers Hyderabad,20,136,0
+1082597,1,Kolkata Knight Riders,20,,0
+1082597,2,Mumbai Indians,20,179,0
+1082598,1,Royal Challengers Bangalore,20,,0
+1082598,2,Kings XI Punjab,20,149,0
+1082599,1,Delhi Daredevils,20,,0
+1082599,2,Rising Pune Supergiant,20,206,0
+1082600,1,Sunrisers Hyderabad,20,,0
+1082600,2,Mumbai Indians,20,159,0
+1082601,1,Kings XI Punjab,20,,0
+1082601,2,Kolkata Knight Riders,20,171,0
+1082602,1,Royal Challengers Bangalore,20,,0
+1082602,2,Mumbai Indians,20,143,0
+1082603,1,Rising Pune Supergiant,20,,0
+1082603,2,Gujarat Lions,20,172,0
+1082604,1,Kolkata Knight Riders,20,,0
+1082604,2,Sunrisers Hyderabad,20,173,0
+1082605,1,Delhi Daredevils,20,,0
+1082605,2,Kings XI Punjab,20,189,0
+1082606,1,Gujarat Lions,20,,0
+1082606,2,Mumbai Indians,20,177,0
+1082607,1,Rising Pune Supergiant,20,,0
+1082607,2,Royal Challengers Bangalore,20,162,0
+1082608,1,Delhi Daredevils,20,,0
+1082608,2,Kolkata Knight Riders,20,169,0
+1082609,1,Sunrisers Hyderabad,20,,0
+1082609,2,Kings XI Punjab,20,160,0
+1082610,1,Royal Challengers Bangalore,20,,0
+1082610,2,Gujarat Lions,20,214,0
+1082611,1,Sunrisers Hyderabad,20,,0
+1082611,2,Delhi Daredevils,20,192,0
+1082612,1,Kings XI Punjab,20,,0
+1082612,2,Mumbai Indians,20,199,0
+1082613,1,Kolkata Knight Riders,20,,0
+1082613,2,Gujarat Lions,20,188,0
+1082614,1,Mumbai Indians,20,,0
+1082614,2,Delhi Daredevils,20,143,0
+1082615,1,Sunrisers Hyderabad,20,,0
+1082615,2,Rising Pune Supergiant,20,177,0
+1082616,1,Kings XI Punjab,20,,0
+1082616,2,Gujarat Lions,20,189,0
+1082617,1,Kolkata Knight Riders,20,,0
+1082617,2,Royal Challengers Bangalore,20,132,0
+1082618,1,Rising Pune Supergiant,20,,0
+1082618,2,Mumbai Indians,20,161,0
+1082620,1,Rising Pune Supergiant,20,,0
+1082620,2,Kolkata Knight Riders,20,183,0
+1082621,1,Royal Challengers Bangalore,20,,0
+1082621,2,Gujarat Lions,20,135,0
+1082622,1,Delhi Daredevils,20,,0
+1082622,2,Kolkata Knight Riders,20,161,0
+1082623,1,Sunrisers Hyderabad,20,,0
+1082623,2,Kings XI Punjab,20,208,0
+1082624,1,Rising Pune Supergiant,20,,0
+1082624,2,Royal Challengers Bangalore,20,158,0
+1082625,1,Gujarat Lions,20,,0
+1082625,2,Mumbai Indians,20,154,0
+1082625,3,Mumbai Indians,,,1
+1082625,4,Gujarat Lions,,,1
+1082626,1,Delhi Daredevils,20,,0
+1082626,2,Kings XI Punjab,20,68,0
+1082627,1,Sunrisers Hyderabad,20,,0
+1082627,2,Kolkata Knight Riders,20,210,0
+1082628,1,Royal Challengers Bangalore,20,,0
+1082628,2,Mumbai Indians,20,163,0
+1082629,1,Gujarat Lions,20,,0
+1082629,2,Rising Pune Supergiant,20,162,0
+1082630,1,Sunrisers Hyderabad,20,,0
+1082630,2,Delhi Daredevils,20,186,0
+1082631,1,Kolkata Knight Riders,20,,0
+1082631,2,Rising Pune Supergiant,20,156,0
+1082632,1,Gujarat Lions,20,,0
+1082632,2,Delhi Daredevils,20,209,0
+1082633,1,Kings XI Punjab,20,,0
+1082633,2,Royal Challengers Bangalore,20,139,0
+1082634,1,Rising Pune Supergiant,20,,0
+1082634,2,Sunrisers Hyderabad,20,149,0
+1082635,1,Mumbai Indians,20,,0
+1082635,2,Delhi Daredevils,20,213,0
+1082636,1,Royal Challengers Bangalore,20,,0
+1082636,2,Kolkata Knight Riders,20,159,0
+1082637,1,Kings XI Punjab,20,,0
+1082637,2,Gujarat Lions,20,190,0
+1082638,1,Mumbai Indians,20,,0
+1082638,2,Sunrisers Hyderabad,20,139,0
+1082639,1,Kings XI Punjab,20,,0
+1082639,2,Kolkata Knight Riders,20,168,0
+1082640,1,Gujarat Lions,20,,0
+1082640,2,Delhi Daredevils,20,196,0
+1082641,1,Kings XI Punjab,20,,0
+1082641,2,Mumbai Indians,20,231,0
+1082642,1,Delhi Daredevils,20,,0
+1082642,2,Rising Pune Supergiant,20,169,0
+1082643,1,Gujarat Lions,20,,0
+1082643,2,Sunrisers Hyderabad,20,155,0
+1082644,1,Mumbai Indians,20,,0
+1082644,2,Kolkata Knight Riders,20,174,0
+1082645,1,Kings XI Punjab,20,,0
+1082645,2,Rising Pune Supergiant,20,74,0
+1082646,1,Royal Challengers Bangalore,20,,0
+1082646,2,Delhi Daredevils,20,162,0
+1082647,1,Rising Pune Supergiant,20,,0
+1082647,2,Mumbai Indians,20,163,0
+1082648,1,Sunrisers Hyderabad,20,,0
+1082648,2,Kolkata Knight Riders,6,48,0
+1082649,1,Kolkata Knight Riders,20,,0
+1082649,2,Mumbai Indians,20,108,0
+1082650,1,Mumbai Indians,20,,0
+1082650,2,Rising Pune Supergiant,20,130,0
+1136561,1,Mumbai Indians,20,,0
+1136561,2,Chennai Super Kings,20,166,0
+1136562,1,Delhi Daredevils,20,,0
+1136562,2,Kings XI Punjab,20,167,0
+1136563,1,Royal Challengers Bangalore,20,,0
+1136563,2,Kolkata Knight Riders,20,177,0
+1136564,1,Rajasthan Royals,20,,0
+1136564,2,Sunrisers Hyderabad,20,126,0
+1136565,1,Kolkata Knight Riders,20,,0
+1136565,2,Chennai Super Kings,20,203,0
+1136566,1,Rajasthan Royals,20,,0
+1136566,2,Delhi Daredevils,6,71,0
+1136567,1,Mumbai Indians,20,,0
+1136567,2,Sunrisers Hyderabad,20,148,0
+1136568,1,Kings XI Punjab,20,,0
+1136568,2,Royal Challengers Bangalore,20,156,0
+1136569,1,Mumbai Indians,20,,0
+1136569,2,Delhi Daredevils,20,195,0
+1136570,1,Kolkata Knight Riders,20,,0
+1136570,2,Sunrisers Hyderabad,20,139,0
+1136571,1,Rajasthan Royals,20,,0
+1136571,2,Royal Challengers Bangalore,20,218,0
+1136572,1,Kings XI Punjab,20,,0
+1136572,2,Chennai Super Kings,20,198,0
+1136573,1,Kolkata Knight Riders,20,,0
+1136573,2,Delhi Daredevils,20,201,0
+1136574,1,Mumbai Indians,20,,0
+1136574,2,Royal Challengers Bangalore,20,214,0
+1136575,1,Rajasthan Royals,20,,0
+1136575,2,Kolkata Knight Riders,20,161,0
+1136576,1,Kings XI Punjab,20,,0
+1136576,2,Sunrisers Hyderabad,20,194,0
+1136577,1,Chennai Super Kings,20,,0
+1136577,2,Rajasthan Royals,20,205,0
+1136578,1,Kolkata Knight Riders,20,,0
+1136578,2,Kings XI Punjab,13,125,0
+1136579,1,Delhi Daredevils,20,,0
+1136579,2,Royal Challengers Bangalore,20,175,0
+1136580,1,Chennai Super Kings,20,,0
+1136580,2,Sunrisers Hyderabad,20,183,0
+1136581,1,Mumbai Indians,20,,0
+1136581,2,Rajasthan Royals,20,168,0
+1136582,1,Kings XI Punjab,20,,0
+1136582,2,Delhi Daredevils,20,144,0
+1136583,1,Sunrisers Hyderabad,20,,0
+1136583,2,Mumbai Indians,20,119,0
+1136584,1,Royal Challengers Bangalore,20,,0
+1136584,2,Chennai Super Kings,20,206,0
+1136585,1,Sunrisers Hyderabad,20,,0
+1136585,2,Kings XI Punjab,20,133,0
+1136586,1,Delhi Daredevils,20,,0
+1136586,2,Kolkata Knight Riders,20,220,0
+1136587,1,Chennai Super Kings,20,,0
+1136587,2,Mumbai Indians,20,170,0
+1136588,1,Sunrisers Hyderabad,20,,0
+1136588,2,Rajasthan Royals,20,152,0
+1136589,1,Royal Challengers Bangalore,20,,0
+1136589,2,Kolkata Knight Riders,20,176,0
+1136590,1,Chennai Super Kings,20,,0
+1136590,2,Delhi Daredevils,20,212,0
+1136591,1,Royal Challengers Bangalore,20,,0
+1136591,2,Mumbai Indians,20,168,0
+1136592,1,Delhi Daredevils,20,,0
+1136592,2,Rajasthan Royals,12,151,0
+1136593,1,Chennai Super Kings,20,,0
+1136593,2,Kolkata Knight Riders,20,178,0
+1136594,1,Kings XI Punjab,20,,0
+1136594,2,Mumbai Indians,20,175,0
+1136595,1,Royal Challengers Bangalore,20,,0
+1136595,2,Chennai Super Kings,20,128,0
+1136596,1,Delhi Daredevils,20,,0
+1136596,2,Sunrisers Hyderabad,20,164,0
+1136597,1,Mumbai Indians,20,,0
+1136597,2,Kolkata Knight Riders,20,182,0
+1136598,1,Rajasthan Royals,20,,0
+1136598,2,Kings XI Punjab,20,153,0
+1136599,1,Sunrisers Hyderabad,20,,0
+1136599,2,Royal Challengers Bangalore,20,147,0
+1136600,1,Rajasthan Royals,20,,0
+1136600,2,Kings XI Punjab,20,159,0
+1136601,1,Mumbai Indians,20,,0
+1136601,2,Kolkata Knight Riders,20,211,0
+1136602,1,Delhi Daredevils,20,,0
+1136602,2,Sunrisers Hyderabad,20,188,0
+1136603,1,Chennai Super Kings,20,,0
+1136603,2,Rajasthan Royals,20,177,0
+1136604,1,Kolkata Knight Riders,20,,0
+1136604,2,Kings XI Punjab,20,246,0
+1136605,1,Delhi Daredevils,20,,0
+1136605,2,Royal Challengers Bangalore,20,182,0
+1136606,1,Sunrisers Hyderabad,20,,0
+1136606,2,Chennai Super Kings,20,180,0
+1136607,1,Mumbai Indians,20,,0
+1136607,2,Rajasthan Royals,20,169,0
+1136608,1,Kings XI Punjab,20,,0
+1136608,2,Royal Challengers Bangalore,20,89,0
+1136609,1,Rajasthan Royals,20,,0
+1136609,2,Kolkata Knight Riders,20,143,0
+1136610,1,Mumbai Indians,20,,0
+1136610,2,Kings XI Punjab,20,187,0
+1136611,1,Royal Challengers Bangalore,20,,0
+1136611,2,Sunrisers Hyderabad,20,219,0
+1136612,1,Delhi Daredevils,20,,0
+1136612,2,Chennai Super Kings,20,163,0
+1136613,1,Rajasthan Royals,20,,0
+1136613,2,Royal Challengers Bangalore,20,165,0
+1136614,1,Sunrisers Hyderabad,20,,0
+1136614,2,Kolkata Knight Riders,20,173,0
+1136615,1,Delhi Daredevils,20,,0
+1136615,2,Mumbai Indians,20,175,0
+1136616,1,Kings XI Punjab,20,,0
+1136616,2,Chennai Super Kings,20,154,0
+1136617,1,Sunrisers Hyderabad,20,,0
+1136617,2,Chennai Super Kings,20,140,0
+1136618,1,Kolkata Knight Riders,20,,0
+1136618,2,Rajasthan Royals,20,170,0
+1136619,1,Sunrisers Hyderabad,20,,0
+1136619,2,Kolkata Knight Riders,20,175,0
+1136620,1,Sunrisers Hyderabad,20,,0
+1136620,2,Chennai Super Kings,20,179,0
+1175356,1,Royal Challengers Bangalore,20,,0
+1175356,2,Chennai Super Kings,20,71,0
+1175357,1,Sunrisers Hyderabad,20,,0
+1175357,2,Kolkata Knight Riders,20,182,0
+1175358,1,Delhi Capitals,20,,0
+1175358,2,Mumbai Indians,20,214,0
+1175359,1,Kings XI Punjab,20,,0
+1175359,2,Rajasthan Royals,20,185,0
+1175360,1,Delhi Capitals,20,,0
+1175360,2,Chennai Super Kings,20,148,0
+1175361,1,Kolkata Knight Riders,20,,0
+1175361,2,Kings XI Punjab,20,219,0
+1175362,1,Mumbai Indians,20,,0
+1175362,2,Royal Challengers Bangalore,20,188,0
+1175363,1,Rajasthan Royals,20,,0
+1175363,2,Sunrisers Hyderabad,20,199,0
+1175364,1,Mumbai Indians,20,,0
+1175364,2,Kings XI Punjab,20,177,0
+1175365,1,Kolkata Knight Riders,20,,0
+1175365,2,Delhi Capitals,20,186,0
+1175365,3,Delhi Capitals,,,1
+1175365,4,Kolkata Knight Riders,,,1
+1175366,1,Sunrisers Hyderabad,20,,0
+1175366,2,Royal Challengers Bangalore,20,232,0
+1175367,1,Chennai Super Kings,20,,0
+1175367,2,Rajasthan Royals,20,176,0
+1175368,1,Kings XI Punjab,20,,0
+1175368,2,Delhi Capitals,20,167,0
+1175369,1,Royal Challengers Bangalore,20,,0
+1175369,2,Rajasthan Royals,20,159,0
+1175370,1,Mumbai Indians,20,,0
+1175370,2,Chennai Super Kings,20,171,0
+1175371,1,Delhi Capitals,20,,0
+1175371,2,Sunrisers Hyderabad,20,130,0
+1175372,1,Royal Challengers Bangalore,20,,0
+1175372,2,Kolkata Knight Riders,20,206,0
+1178393,1,Chennai Super Kings,20,,0
+1178393,2,Kings XI Punjab,20,161,0
+1178394,1,Mumbai Indians,20,,0
+1178394,2,Sunrisers Hyderabad,20,137,0
+1178395,1,Royal Challengers Bangalore,20,,0
+1178395,2,Delhi Capitals,20,150,0
+1178396,1,Rajasthan Royals,20,,0
+1178396,2,Kolkata Knight Riders,20,140,0
+1178397,1,Sunrisers Hyderabad,20,,0
+1178397,2,Kings XI Punjab,20,151,0
+1178398,1,Kolkata Knight Riders,20,,0
+1178398,2,Chennai Super Kings,20,109,0
+1178399,1,Kings XI Punjab,20,,0
+1178399,2,Mumbai Indians,20,198,0
+1178400,1,Rajasthan Royals,20,,0
+1178400,2,Chennai Super Kings,20,152,0
+1178401,1,Kolkata Knight Riders,20,,0
+1178401,2,Delhi Capitals,20,179,0
+1178402,1,Mumbai Indians,20,,0
+1178402,2,Rajasthan Royals,20,188,0
+1178403,1,Kings XI Punjab,20,,0
+1178403,2,Royal Challengers Bangalore,20,174,0
+1178404,1,Kolkata Knight Riders,20,,0
+1178404,2,Chennai Super Kings,20,162,0
+1178405,1,Delhi Capitals,20,,0
+1178405,2,Sunrisers Hyderabad,20,156,0
+1178406,1,Royal Challengers Bangalore,20,,0
+1178406,2,Mumbai Indians,20,172,0
+1178407,1,Kings XI Punjab,20,,0
+1178407,2,Rajasthan Royals,20,183,0
+1178408,1,Chennai Super Kings,20,,0
+1178408,2,Sunrisers Hyderabad,20,133,0
+1178409,1,Mumbai Indians,20,,0
+1178409,2,Delhi Capitals,20,169,0
+1178410,1,Royal Challengers Bangalore,20,,0
+1178410,2,Kolkata Knight Riders,20,214,0
+1178411,1,Mumbai Indians,20,,0
+1178411,2,Rajasthan Royals,20,162,0
+1178412,1,Kings XI Punjab,20,,0
+1178412,2,Delhi Capitals,20,164,0
+1178413,1,Kolkata Knight Riders,20,,0
+1178413,2,Sunrisers Hyderabad,20,160,0
+1178414,1,Royal Challengers Bangalore,20,,0
+1178414,2,Chennai Super Kings,20,162,0
+1178415,1,Rajasthan Royals,20,,0
+1178415,2,Delhi Capitals,20,192,0
+1178416,1,Sunrisers Hyderabad,20,,0
+1178416,2,Chennai Super Kings,20,176,0
+1178417,1,Royal Challengers Bangalore,20,,0
+1178417,2,Kings XI Punjab,20,203,0
+1178418,1,Kolkata Knight Riders,20,,0
+1178418,2,Rajasthan Royals,20,176,0
+1178419,1,Mumbai Indians,20,,0
+1178419,2,Chennai Super Kings,20,156,0
+1178420,1,Sunrisers Hyderabad,20,,0
+1178420,2,Rajasthan Royals,20,161,0
+1178421,1,Delhi Capitals,20,,0
+1178421,2,Royal Challengers Bangalore,20,188,0
+1178422,1,Kolkata Knight Riders,20,,0
+1178422,2,Mumbai Indians,20,233,0
+1178423,1,Sunrisers Hyderabad,20,,0
+1178423,2,Kings XI Punjab,20,213,0
+1178424,1,Royal Challengers Bangalore,20,,0
+1178424,2,Rajasthan Royals,5,63,0
+1178425,1,Chennai Super Kings,20,,0
+1178425,2,Delhi Capitals,20,180,0
+1178426,1,Mumbai Indians,20,,0
+1178426,2,Sunrisers Hyderabad,20,163,0
+1178426,3,Sunrisers Hyderabad,,,1
+1178426,4,Mumbai Indians,,,1
+1178427,1,Kings XI Punjab,20,,0
+1178427,2,Kolkata Knight Riders,20,184,0
+1178428,1,Rajasthan Royals,20,,0
+1178428,2,Delhi Capitals,20,116,0
+1178429,1,Sunrisers Hyderabad,20,,0
+1178429,2,Royal Challengers Bangalore,20,176,0
+1178430,1,Chennai Super Kings,20,,0
+1178430,2,Kings XI Punjab,20,171,0
+1178431,1,Kolkata Knight Riders,20,,0
+1178431,2,Mumbai Indians,20,134,0
+1181764,1,Chennai Super Kings,20,,0
+1181764,2,Mumbai Indians,20,132,0
+1181766,1,Sunrisers Hyderabad,20,,0
+1181766,2,Delhi Capitals,20,163,0
+1181767,1,Delhi Capitals,20,,0
+1181767,2,Chennai Super Kings,20,148,0
+1181768,1,Mumbai Indians,20,,0
+1181768,2,Chennai Super Kings,20,150,0
+1216492,1,Mumbai Indians,20,,0
+1216492,2,Chennai Super Kings,20,163,0
+1216493,1,Delhi Capitals,20,,0
+1216493,2,Kings XI Punjab,20,158,0
+1216493,3,Kings XI Punjab,,,1
+1216493,4,Delhi Capitals,,,1
+1216494,1,Kolkata Knight Riders,20,,0
+1216494,2,Royal Challengers Bangalore,20,85,0
+1216495,1,Mumbai Indians,20,,0
+1216495,2,Sunrisers Hyderabad,20,150,0
+1216496,1,Rajasthan Royals,20,,0
+1216496,2,Chennai Super Kings,20,217,0
+1216497,1,Kolkata Knight Riders,20,,0
+1216497,2,Delhi Capitals,20,195,0
+1216498,1,Kings XI Punjab,20,,0
+1216498,2,Sunrisers Hyderabad,20,127,0
+1216499,1,Royal Challengers Bangalore,20,,0
+1216499,2,Mumbai Indians,20,165,0
+1216500,1,Delhi Capitals,20,,0
+1216500,2,Rajasthan Royals,20,185,0
+1216501,1,Kolkata Knight Riders,20,,0
+1216501,2,Chennai Super Kings,20,168,0
+1216502,1,Royal Challengers Bangalore,20,,0
+1216502,2,Sunrisers Hyderabad,20,121,0
+1216503,1,Mumbai Indians,20,,0
+1216503,2,Kings XI Punjab,20,192,0
+1216504,1,Kolkata Knight Riders,20,,0
+1216504,2,Rajasthan Royals,20,175,0
+1216505,1,Royal Challengers Bangalore,20,,0
+1216505,2,Delhi Capitals,20,153,0
+1216506,1,Kings XI Punjab,20,,0
+1216506,2,Chennai Super Kings,20,154,0
+1216507,1,Sunrisers Hyderabad,20,,0
+1216507,2,Rajasthan Royals,20,159,0
+1216508,1,Mumbai Indians,20,,0
+1216508,2,Kolkata Knight Riders,20,196,0
+1216509,1,Chennai Super Kings,20,,0
+1216509,2,Delhi Capitals,20,180,0
+1216510,1,Kings XI Punjab,20,,0
+1216510,2,Royal Challengers Bangalore,20,207,0
+1216511,1,Mumbai Indians,20,,0
+1216511,2,Rajasthan Royals,20,194,0
+1216512,1,Kolkata Knight Riders,20,,0
+1216512,2,Sunrisers Hyderabad,20,164,0
+1216512,3,Sunrisers Hyderabad,,,1
+1216512,4,Kolkata Knight Riders,,,1
+1216513,1,Kings XI Punjab,20,,0
+1216513,2,Chennai Super Kings,20,179,0
+1216514,1,Rajasthan Royals,20,,0
+1216514,2,Royal Challengers Bangalore,20,155,0
+1216515,1,Delhi Capitals,20,,0
+1216515,2,Kolkata Knight Riders,20,229,0
+1216516,1,Sunrisers Hyderabad,20,,0
+1216516,2,Chennai Super Kings,20,165,0
+1216517,1,Mumbai Indians,20,,0
+1216517,2,Kings XI Punjab,20,177,0
+1216517,3,Kings XI Punjab,,,1
+1216517,4,Mumbai Indians,,,1
+1216517,5,Mumbai Indians,,,1
+1216517,6,Kings XI Punjab,,,1
+1216518,1,Rajasthan Royals,20,,0
+1216518,2,Sunrisers Hyderabad,20,155,0
+1216519,1,Delhi Capitals,20,,0
+1216519,2,Royal Challengers Bangalore,20,197,0
+1216520,1,Kolkata Knight Riders,20,,0
+1216520,2,Kings XI Punjab,20,150,0
+1216521,1,Chennai Super Kings,20,,0
+1216521,2,Mumbai Indians,20,115,0
+1216522,1,Rajasthan Royals,20,,0
+1216522,2,Royal Challengers Bangalore,20,178,0
+1216523,1,Kolkata Knight Riders,20,,0
+1216523,2,Kings XI Punjab,20,165,0
+1216524,1,Sunrisers Hyderabad,20,,0
+1216524,2,Delhi Capitals,20,220,0
+1216525,1,Royal Challengers Bangalore,20,,0
+1216525,2,Chennai Super Kings,20,170,0
+1216526,1,Kolkata Knight Riders,20,,0
+1216526,2,Mumbai Indians,20,149,0
+1216527,1,Kings XI Punjab,20,,0
+1216527,2,Rajasthan Royals,20,224,0
+1216528,1,Chennai Super Kings,20,,0
+1216528,2,Sunrisers Hyderabad,20,168,0
+1216529,1,Delhi Capitals,20,,0
+1216529,2,Mumbai Indians,20,163,0
+1216530,1,Kolkata Knight Riders,20,,0
+1216530,2,Rajasthan Royals,20,192,0
+1216531,1,Royal Challengers Bangalore,20,,0
+1216531,2,Kings XI Punjab,20,172,0
+1216532,1,Sunrisers Hyderabad,20,,0
+1216532,2,Delhi Capitals,20,163,0
+1216533,1,Chennai Super Kings,20,,0
+1216533,2,Rajasthan Royals,20,126,0
+1216534,1,Royal Challengers Bangalore,20,,0
+1216534,2,Sunrisers Hyderabad,20,164,0
+1216535,1,Delhi Capitals,20,,0
+1216535,2,Mumbai Indians,20,111,0
+1216536,1,Kolkata Knight Riders,20,,0
+1216536,2,Chennai Super Kings,20,173,0
+1216537,1,Kings XI Punjab,20,,0
+1216537,2,Rajasthan Royals,20,186,0
+1216538,1,Mumbai Indians,20,,0
+1216538,2,Sunrisers Hyderabad,20,209,0
+1216539,1,Delhi Capitals,20,,0
+1216539,2,Chennai Super Kings,20,176,0
+1216540,1,Royal Challengers Bangalore,20,,0
+1216540,2,Kolkata Knight Riders,20,195,0
+1216541,1,Mumbai Indians,20,,0
+1216541,2,Rajasthan Royals,20,196,0
+1216542,1,Sunrisers Hyderabad,20,,0
+1216542,2,Kings XI Punjab,20,202,0
+1216543,1,Delhi Capitals,20,,0
+1216543,2,Rajasthan Royals,20,162,0
+1216544,1,Royal Challengers Bangalore,20,,0
+1216544,2,Chennai Super Kings,20,146,0
+1216545,1,Sunrisers Hyderabad,20,,0
+1216545,2,Kolkata Knight Riders,20,143,0
+1216546,1,Delhi Capitals,20,,0
+1216546,2,Kings XI Punjab,20,165,0
+1216547,1,Royal Challengers Bangalore,20,,0
+1216547,2,Mumbai Indians,20,202,0
+1216547,3,Mumbai Indians,,,1
+1216547,4,Royal Challengers Bangalore,,,1
+1237177,1,Mumbai Indians,20,,0
+1237177,2,Delhi Capitals,20,201,0
+1237178,1,Royal Challengers Bangalore,20,,0
+1237178,2,Sunrisers Hyderabad,20,132,0
+1237180,1,Delhi Capitals,20,,0
+1237180,2,Sunrisers Hyderabad,20,190,0
+1237181,1,Delhi Capitals,20,,0
+1237181,2,Mumbai Indians,20,157,0
+1254058,1,Mumbai Indians,20,,0
+1254058,2,Royal Challengers Bangalore,20,160,0
+1254059,1,Chennai Super Kings,20,,0
+1254059,2,Delhi Capitals,20,189,0
+1254060,1,Kolkata Knight Riders,20,,0
+1254060,2,Sunrisers Hyderabad,20,188,0
+1254061,1,Punjab Kings,20,,0
+1254061,2,Rajasthan Royals,20,222,0
+1254062,1,Mumbai Indians,20,,0
+1254062,2,Kolkata Knight Riders,20,153,0
+1254063,1,Royal Challengers Bangalore,20,,0
+1254063,2,Sunrisers Hyderabad,20,150,0
+1254064,1,Delhi Capitals,20,,0
+1254064,2,Rajasthan Royals,20,148,0
+1254065,1,Punjab Kings,20,,0
+1254065,2,Chennai Super Kings,20,107,0
+1254066,1,Mumbai Indians,20,,0
+1254066,2,Sunrisers Hyderabad,20,151,0
+1254067,1,Royal Challengers Bangalore,20,,0
+1254067,2,Kolkata Knight Riders,20,205,0
+1254068,1,Punjab Kings,20,,0
+1254068,2,Delhi Capitals,20,196,0
+1254069,1,Chennai Super Kings,20,,0
+1254069,2,Rajasthan Royals,20,189,0
+1254070,1,Mumbai Indians,20,,0
+1254070,2,Delhi Capitals,20,138,0
+1254071,1,Punjab Kings,20,,0
+1254071,2,Sunrisers Hyderabad,20,121,0
+1254072,1,Chennai Super Kings,20,,0
+1254072,2,Kolkata Knight Riders,20,221,0
+1254073,1,Rajasthan Royals,20,,0
+1254073,2,Royal Challengers Bangalore,20,178,0
+1254074,1,Mumbai Indians,20,,0
+1254074,2,Punjab Kings,20,132,0
+1254075,1,Kolkata Knight Riders,20,,0
+1254075,2,Rajasthan Royals,20,134,0
+1254076,1,Chennai Super Kings,20,,0
+1254076,2,Royal Challengers Bangalore,20,192,0
+1254077,1,Delhi Capitals,20,,0
+1254077,2,Sunrisers Hyderabad,20,160,0
+1254077,3,Sunrisers Hyderabad,,,1
+1254077,4,Delhi Capitals,,,1
+1254078,1,Punjab Kings,20,,0
+1254078,2,Kolkata Knight Riders,20,124,0
+1254079,1,Royal Challengers Bangalore,20,,0
+1254079,2,Delhi Capitals,20,172,0
+1254080,1,Sunrisers Hyderabad,20,,0
+1254080,2,Chennai Super Kings,20,172,0
+1254081,1,Rajasthan Royals,20,,0
+1254081,2,Mumbai Indians,20,172,0
+1254082,1,Kolkata Knight Riders,20,,0
+1254082,2,Delhi Capitals,20,155,0
+1254083,1,Punjab Kings,20,,0
+1254083,2,Royal Challengers Bangalore,20,180,0
+1254084,1,Chennai Super Kings,20,,0
+1254084,2,Mumbai Indians,20,219,0
+1254085,1,Rajasthan Royals,20,,0
+1254085,2,Sunrisers Hyderabad,20,221,0
+1254086,1,Punjab Kings,20,,0
+1254086,2,Delhi Capitals,20,167,0
+1254087,1,Royal Challengers Bangalore,20,,0
+1254087,2,Kolkata Knight Riders,20,93,0
+1254088,1,Mumbai Indians,20,,0
+1254088,2,Sunrisers Hyderabad,20,236,0
+1254089,1,Chennai Super Kings,20,,0
+1254089,2,Rajasthan Royals,20,190,0
+1254090,1,Royal Challengers Bangalore,20,,0
+1254090,2,Punjab Kings,20,165,0
+1254091,1,Sunrisers Hyderabad,20,,0
+1254091,2,Chennai Super Kings,20,135,0
+1254092,1,Delhi Capitals,20,,0
+1254092,2,Kolkata Knight Riders,20,128,0
+1254093,1,Rajasthan Royals,20,,0
+1254093,2,Mumbai Indians,20,91,0
+1254094,1,Chennai Super Kings,20,,0
+1254094,2,Punjab Kings,20,135,0
+1254095,1,Sunrisers Hyderabad,20,,0
+1254095,2,Royal Challengers Bangalore,20,142,0
+1254096,1,Mumbai Indians,20,,0
+1254096,2,Kolkata Knight Riders,20,156,0
+1254097,1,Delhi Capitals,20,,0
+1254097,2,Rajasthan Royals,20,155,0
+1254098,1,Kolkata Knight Riders,20,,0
+1254098,2,Chennai Super Kings,20,172,0
+1254099,1,Punjab Kings,20,,0
+1254099,2,Mumbai Indians,20,136,0
+1254100,1,Rajasthan Royals,20,,0
+1254100,2,Sunrisers Hyderabad,20,165,0
+1254101,1,Delhi Capitals,20,,0
+1254101,2,Royal Challengers Bangalore,20,165,0
+1254102,1,Kolkata Knight Riders,20,,0
+1254102,2,Punjab Kings,20,166,0
+1254103,1,Rajasthan Royals,20,,0
+1254103,2,Royal Challengers Bangalore,20,150,0
+1254104,1,Chennai Super Kings,20,,0
+1254104,2,Mumbai Indians,20,157,0
+1254105,1,Sunrisers Hyderabad,20,,0
+1254105,2,Delhi Capitals,20,135,0
+1254106,1,Kolkata Knight Riders,20,,0
+1254106,2,Rajasthan Royals,20,172,0
+1254107,1,Punjab Kings,20,,0
+1254107,2,Sunrisers Hyderabad,20,126,0
+1254108,1,Royal Challengers Bangalore,20,,0
+1254108,2,Mumbai Indians,20,166,0
+1254109,1,Sunrisers Hyderabad,20,,0
+1254109,2,Kolkata Knight Riders,20,116,0
+1254110,1,Chennai Super Kings,20,,0
+1254110,2,Delhi Capitals,20,137,0
+1254111,1,Rajasthan Royals,20,,0
+1254111,2,Punjab Kings,20,186,0
+1254112,1,Mumbai Indians,20,,0
+1254112,2,Delhi Capitals,20,130,0
+1254113,1,Royal Challengers Bangalore,20,,0
+1254113,2,Chennai Super Kings,20,157,0
+1254114,1,Delhi Capitals,20,,0
+1254114,2,Chennai Super Kings,20,173,0
+1254115,1,Royal Challengers Bangalore,20,,0
+1254115,2,Kolkata Knight Riders,20,139,0
+1254116,1,Delhi Capitals,20,,0
+1254116,2,Kolkata Knight Riders,20,136,0
+1254117,1,Chennai Super Kings,20,,0
+1254117,2,Kolkata Knight Riders,20,193,0
+1304047,1,Chennai Super Kings,20,,0
+1304047,2,Kolkata Knight Riders,20,132,0
+1304048,1,Mumbai Indians,20,,0
+1304048,2,Delhi Capitals,20,178,0
+1304049,1,Royal Challengers Bangalore,20,,0
+1304049,2,Punjab Kings,20,206,0
+1304050,1,Lucknow Super Giants,20,,0
+1304050,2,Gujarat Titans,20,159,0
+1304051,1,Rajasthan Royals,20,,0
+1304051,2,Sunrisers Hyderabad,20,211,0
+1304052,1,Kolkata Knight Riders,20,,0
+1304052,2,Royal Challengers Bangalore,20,129,0
+1304053,1,Chennai Super Kings,20,,0
+1304053,2,Lucknow Super Giants,20,211,0
+1304054,1,Punjab Kings,20,,0
+1304054,2,Kolkata Knight Riders,20,138,0
+1304055,1,Rajasthan Royals,20,,0
+1304055,2,Mumbai Indians,20,194,0
+1304056,1,Gujarat Titans,20,,0
+1304056,2,Delhi Capitals,20,172,0
+1304057,1,Punjab Kings,20,,0
+1304057,2,Chennai Super Kings,20,181,0
+1304058,1,Lucknow Super Giants,20,,0
+1304058,2,Sunrisers Hyderabad,20,170,0
+1304059,1,Rajasthan Royals,20,,0
+1304059,2,Royal Challengers Bangalore,20,170,0
+1304060,1,Mumbai Indians,20,,0
+1304060,2,Kolkata Knight Riders,20,162,0
+1304061,1,Delhi Capitals,20,,0
+1304061,2,Lucknow Super Giants,20,150,0
+1304062,1,Punjab Kings,20,,0
+1304062,2,Gujarat Titans,20,190,0
+1304063,1,Chennai Super Kings,20,,0
+1304063,2,Sunrisers Hyderabad,20,155,0
+1304064,1,Mumbai Indians,20,,0
+1304064,2,Royal Challengers Bangalore,20,152,0
+1304065,1,Delhi Capitals,20,,0
+1304065,2,Kolkata Knight Riders,20,216,0
+1304066,1,Rajasthan Royals,20,,0
+1304066,2,Lucknow Super Giants,20,166,0
+1304067,1,Gujarat Titans,20,,0
+1304067,2,Sunrisers Hyderabad,20,163,0
+1304068,1,Chennai Super Kings,20,,0
+1304068,2,Royal Challengers Bangalore,20,217,0
+1304069,1,Punjab Kings,20,,0
+1304069,2,Mumbai Indians,20,199,0
+1304070,1,Gujarat Titans,20,,0
+1304070,2,Rajasthan Royals,20,193,0
+1304071,1,Kolkata Knight Riders,20,,0
+1304071,2,Sunrisers Hyderabad,20,176,0
+1304072,1,Lucknow Super Giants,20,,0
+1304072,2,Mumbai Indians,20,200,0
+1304073,1,Royal Challengers Bangalore,20,,0
+1304073,2,Delhi Capitals,20,190,0
+1304074,1,Punjab Kings,20,,0
+1304074,2,Sunrisers Hyderabad,20,152,0
+1304075,1,Chennai Super Kings,20,,0
+1304075,2,Gujarat Titans,20,170,0
+1304076,1,Rajasthan Royals,20,,0
+1304076,2,Kolkata Knight Riders,20,218,0
+1304077,1,Royal Challengers Bangalore,20,,0
+1304077,2,Lucknow Super Giants,20,182,0
+1304078,1,Punjab Kings,20,,0
+1304078,2,Delhi Capitals,20,116,0
+1304079,1,Mumbai Indians,20,,0
+1304079,2,Chennai Super Kings,20,156,0
+1304080,1,Rajasthan Royals,20,,0
+1304080,2,Delhi Capitals,20,223,0
+1304081,1,Gujarat Titans,20,,0
+1304081,2,Kolkata Knight Riders,20,157,0
+1304082,1,Royal Challengers Bangalore,20,,0
+1304082,2,Sunrisers Hyderabad,20,69,0
+1304083,1,Lucknow Super Giants,20,,0
+1304083,2,Mumbai Indians,20,169,0
+1304084,1,Punjab Kings,20,,0
+1304084,2,Chennai Super Kings,20,188,0
+1304085,1,Rajasthan Royals,20,,0
+1304085,2,Royal Challengers Bangalore,20,145,0
+1304086,1,Sunrisers Hyderabad,20,,0
+1304086,2,Gujarat Titans,20,196,0
+1304087,1,Kolkata Knight Riders,20,,0
+1304087,2,Delhi Capitals,20,147,0
+1304088,1,Lucknow Super Giants,20,,0
+1304088,2,Punjab Kings,20,154,0
+1304089,1,Royal Challengers Bangalore,20,,0
+1304089,2,Gujarat Titans,20,171,0
+1304090,1,Rajasthan Royals,20,,0
+1304090,2,Mumbai Indians,20,159,0
+1304091,1,Lucknow Super Giants,20,,0
+1304091,2,Delhi Capitals,20,196,0
+1304092,1,Chennai Super Kings,20,,0
+1304092,2,Sunrisers Hyderabad,20,203,0
+1304093,1,Rajasthan Royals,20,,0
+1304093,2,Kolkata Knight Riders,20,153,0
+1304094,1,Gujarat Titans,20,,0
+1304094,2,Punjab Kings,20,144,0
+1304095,1,Royal Challengers Bangalore,20,,0
+1304095,2,Chennai Super Kings,20,174,0
+1304096,1,Delhi Capitals,20,,0
+1304096,2,Sunrisers Hyderabad,20,208,0
+1304097,1,Mumbai Indians,20,,0
+1304097,2,Gujarat Titans,20,178,0
+1304098,1,Punjab Kings,20,,0
+1304098,2,Rajasthan Royals,20,190,0
+1304099,1,Lucknow Super Giants,20,,0
+1304099,2,Kolkata Knight Riders,20,177,0
+1304100,1,Royal Challengers Bangalore,20,,0
+1304100,2,Sunrisers Hyderabad,20,193,0
+1304101,1,Chennai Super Kings,20,,0
+1304101,2,Delhi Capitals,20,209,0
+1304102,1,Kolkata Knight Riders,20,,0
+1304102,2,Mumbai Indians,20,166,0
+1304103,1,Gujarat Titans,20,,0
+1304103,2,Lucknow Super Giants,20,145,0
+1304104,1,Rajasthan Royals,20,,0
+1304104,2,Delhi Capitals,20,161,0
+1304105,1,Chennai Super Kings,20,,0
+1304105,2,Mumbai Indians,20,98,0
+1304106,1,Punjab Kings,20,,0
+1304106,2,Royal Challengers Bangalore,20,210,0
+1304107,1,Kolkata Knight Riders,20,,0
+1304107,2,Sunrisers Hyderabad,20,178,0
+1304108,1,Chennai Super Kings,20,,0
+1304108,2,Gujarat Titans,20,134,0
+1304109,1,Rajasthan Royals,20,,0
+1304109,2,Lucknow Super Giants,20,179,0
+1304110,1,Delhi Capitals,20,,0
+1304110,2,Punjab Kings,20,160,0
+1304111,1,Sunrisers Hyderabad,20,,0
+1304111,2,Mumbai Indians,20,194,0
+1304112,1,Lucknow Super Giants,20,,0
+1304112,2,Kolkata Knight Riders,20,211,0
+1304113,1,Gujarat Titans,20,,0
+1304113,2,Royal Challengers Bangalore,20,169,0
+1304114,1,Chennai Super Kings,20,,0
+1304114,2,Rajasthan Royals,20,151,0
+1304115,1,Delhi Capitals,20,,0
+1304115,2,Mumbai Indians,20,160,0
+1304116,1,Sunrisers Hyderabad,20,,0
+1304116,2,Punjab Kings,20,158,0
+1312197,1,Rajasthan Royals,20,,0
+1312197,2,Gujarat Titans,20,189,0
+1312198,1,Royal Challengers Bangalore,20,,0
+1312198,2,Lucknow Super Giants,20,208,0
+1312199,1,Royal Challengers Bangalore,20,,0
+1312199,2,Rajasthan Royals,20,158,0
+1312200,1,Rajasthan Royals,20,,0
+1312200,2,Gujarat Titans,20,131,0
+1359475,1,Chennai Super Kings,20,,0
+1359475,2,Gujarat Titans,20,179,0
+1359476,1,Punjab Kings,20,,0
+1359476,2,Kolkata Knight Riders,16,154,0
+1359477,1,Lucknow Super Giants,20,,0
+1359477,2,Delhi Capitals,20,194,0
+1359478,1,Rajasthan Royals,20,,0
+1359478,2,Sunrisers Hyderabad,20,204,0
+1359479,1,Mumbai Indians,20,,0
+1359479,2,Royal Challengers Bangalore,20,172,0
+1359480,1,Chennai Super Kings,20,,0
+1359480,2,Lucknow Super Giants,20,218,0
+1359481,1,Delhi Capitals,20,,0
+1359481,2,Gujarat Titans,20,163,0
+1359482,1,Punjab Kings,20,,0
+1359482,2,Rajasthan Royals,20,198,0
+1359483,1,Kolkata Knight Riders,20,,0
+1359483,2,Royal Challengers Bangalore,20,205,0
+1359484,1,Sunrisers Hyderabad,20,,0
+1359484,2,Lucknow Super Giants,20,122,0
+1359485,1,Rajasthan Royals,20,,0
+1359485,2,Delhi Capitals,20,200,0
+1359486,1,Mumbai Indians,20,,0
+1359486,2,Chennai Super Kings,20,158,0
+1359487,1,Gujarat Titans,20,,0
+1359487,2,Kolkata Knight Riders,20,205,0
+1359488,1,Punjab Kings,20,,0
+1359488,2,Sunrisers Hyderabad,20,144,0
+1359489,1,Royal Challengers Bangalore,20,,0
+1359489,2,Lucknow Super Giants,20,213,0
+1359490,1,Delhi Capitals,20,,0
+1359490,2,Mumbai Indians,20,173,0
+1359491,1,Rajasthan Royals,20,,0
+1359491,2,Chennai Super Kings,20,176,0
+1359492,1,Punjab Kings,20,,0
+1359492,2,Gujarat Titans,20,154,0
+1359493,1,Sunrisers Hyderabad,20,,0
+1359493,2,Kolkata Knight Riders,20,229,0
+1359494,1,Royal Challengers Bangalore,20,,0
+1359494,2,Delhi Capitals,20,175,0
+1359495,1,Lucknow Super Giants,20,,0
+1359495,2,Punjab Kings,20,160,0
+1359496,1,Kolkata Knight Riders,20,,0
+1359496,2,Mumbai Indians,20,186,0
+1359497,1,Gujarat Titans,20,,0
+1359497,2,Rajasthan Royals,20,178,0
+1359498,1,Chennai Super Kings,20,,0
+1359498,2,Royal Challengers Bangalore,20,227,0
+1359499,1,Mumbai Indians,20,,0
+1359499,2,Sunrisers Hyderabad,20,193,0
+1359500,1,Lucknow Super Giants,20,,0
+1359500,2,Rajasthan Royals,20,155,0
+1359501,1,Royal Challengers Bangalore,20,,0
+1359501,2,Punjab Kings,20,175,0
+1359502,1,Kolkata Knight Riders,20,,0
+1359502,2,Delhi Capitals,20,128,0
+1359503,1,Sunrisers Hyderabad,20,,0
+1359503,2,Chennai Super Kings,20,135,0
+1359504,1,Gujarat Titans,20,,0
+1359504,2,Lucknow Super Giants,20,136,0
+1359505,1,Punjab Kings,20,,0
+1359505,2,Mumbai Indians,20,215,0
+1359506,1,Royal Challengers Bangalore,20,,0
+1359506,2,Rajasthan Royals,20,190,0
+1359507,1,Chennai Super Kings,20,,0
+1359507,2,Kolkata Knight Riders,20,236,0
+1359508,1,Delhi Capitals,20,,0
+1359508,2,Sunrisers Hyderabad,20,145,0
+1359509,1,Gujarat Titans,20,,0
+1359509,2,Mumbai Indians,20,208,0
+1359510,1,Kolkata Knight Riders,20,,0
+1359510,2,Royal Challengers Bangalore,20,201,0
+1359511,1,Rajasthan Royals,20,,0
+1359511,2,Chennai Super Kings,20,203,0
+1359512,1,Lucknow Super Giants,20,,0
+1359512,2,Punjab Kings,20,258,0
+1359513,1,Kolkata Knight Riders,20,,0
+1359513,2,Gujarat Titans,20,180,0
+1359514,1,Sunrisers Hyderabad,20,,0
+1359514,2,Delhi Capitals,20,198,0
+1359515,1,Chennai Super Kings,20,,0
+1359515,2,Punjab Kings,20,201,0
+1359516,1,Rajasthan Royals,20,,0
+1359516,2,Mumbai Indians,20,213,0
+1359517,1,Royal Challengers Bangalore,20,,0
+1359517,2,Lucknow Super Giants,20,127,0
+1359518,1,Delhi Capitals,20,,0
+1359518,2,Gujarat Titans,20,131,0
+1359519,1,Lucknow Super Giants,20,,0
+1359520,1,Punjab Kings,20,,0
+1359520,2,Mumbai Indians,20,215,0
+1359521,1,Kolkata Knight Riders,20,,0
+1359521,2,Sunrisers Hyderabad,20,172,0
+1359522,1,Rajasthan Royals,20,,0
+1359522,2,Gujarat Titans,20,119,0
+1359523,1,Mumbai Indians,20,,0
+1359523,2,Chennai Super Kings,20,140,0
+1359524,1,Royal Challengers Bangalore,20,,0
+1359524,2,Delhi Capitals,20,182,0
+1359525,1,Gujarat Titans,20,,0
+1359525,2,Lucknow Super Giants,20,228,0
+1359526,1,Rajasthan Royals,20,,0
+1359526,2,Sunrisers Hyderabad,20,215,0
+1359527,1,Punjab Kings,20,,0
+1359527,2,Kolkata Knight Riders,20,180,0
+1359528,1,Royal Challengers Bangalore,20,,0
+1359528,2,Mumbai Indians,20,200,0
+1359529,1,Chennai Super Kings,20,,0
+1359529,2,Delhi Capitals,20,168,0
+1359530,1,Kolkata Knight Riders,20,,0
+1359530,2,Rajasthan Royals,20,150,0
+1359531,1,Mumbai Indians,20,,0
+1359531,2,Gujarat Titans,20,219,0
+1359532,1,Sunrisers Hyderabad,20,,0
+1359532,2,Lucknow Super Giants,20,183,0
+1359533,1,Punjab Kings,20,,0
+1359533,2,Delhi Capitals,20,168,0
+1359534,1,Royal Challengers Bangalore,20,,0
+1359534,2,Rajasthan Royals,20,172,0
+1359535,1,Chennai Super Kings,20,,0
+1359535,2,Kolkata Knight Riders,20,145,0
+1359536,1,Gujarat Titans,20,,0
+1359536,2,Sunrisers Hyderabad,20,189,0
+1359537,1,Lucknow Super Giants,20,,0
+1359537,2,Mumbai Indians,20,178,0
+1359538,1,Delhi Capitals,20,,0
+1359538,2,Punjab Kings,20,214,0
+1359539,1,Sunrisers Hyderabad,20,,0
+1359539,2,Royal Challengers Bangalore,20,187,0
+1359540,1,Punjab Kings,20,,0
+1359540,2,Rajasthan Royals,20,188,0
+1359541,1,Chennai Super Kings,20,,0
+1359541,2,Delhi Capitals,20,224,0
+1359542,1,Lucknow Super Giants,20,,0
+1359542,2,Kolkata Knight Riders,20,177,0
+1359543,1,Sunrisers Hyderabad,20,,0
+1359543,2,Mumbai Indians,20,201,0
+1359544,1,Royal Challengers Bangalore,20,,0
+1359544,2,Gujarat Titans,20,198,0
+1370350,1,Chennai Super Kings,20,,0
+1370350,2,Gujarat Titans,20,173,0
+1370351,1,Mumbai Indians,20,,0
+1370351,2,Lucknow Super Giants,20,183,0
+1370352,1,Gujarat Titans,20,,0
+1370352,2,Mumbai Indians,20,234,0
+1370353,1,Gujarat Titans,20,,0
+1370353,2,Chennai Super Kings,15,171,0
+1422119,1,Royal Challengers Bengaluru,20,,0
+1422119,2,Chennai Super Kings,20,174,0
+1422120,1,Delhi Capitals,20,,0
+1422120,2,Punjab Kings,20,175,0
+1422121,1,Kolkata Knight Riders,20,,0
+1422121,2,Sunrisers Hyderabad,20,209,0
+1422122,1,Rajasthan Royals,20,,0
+1422122,2,Lucknow Super Giants,20,194,0
+1422123,1,Gujarat Titans,20,,0
+1422123,2,Mumbai Indians,20,169,0
+1422124,1,Punjab Kings,20,,0
+1422124,2,Royal Challengers Bengaluru,20,177,0
+1422125,1,Chennai Super Kings,20,,0
+1422125,2,Gujarat Titans,20,207,0
+1422126,1,Sunrisers Hyderabad,20,,0
+1422126,2,Mumbai Indians,20,278,0
+1422127,1,Rajasthan Royals,20,,0
+1422127,2,Delhi Capitals,20,186,0
+1422128,1,Royal Challengers Bengaluru,20,,0
+1422128,2,Kolkata Knight Riders,20,183,0
+1422129,1,Lucknow Super Giants,20,,0
+1422129,2,Punjab Kings,20,200,0
+1422130,1,Sunrisers Hyderabad,20,,0
+1422130,2,Gujarat Titans,20,163,0
+1422131,1,Delhi Capitals,20,,0
+1422131,2,Chennai Super Kings,20,192,0
+1422132,1,Mumbai Indians,20,,0
+1422132,2,Rajasthan Royals,20,126,0
+1422133,1,Lucknow Super Giants,20,,0
+1422133,2,Royal Challengers Bengaluru,20,182,0
+1422134,1,Kolkata Knight Riders,20,,0
+1422134,2,Delhi Capitals,20,273,0
+1422135,1,Gujarat Titans,20,,0
+1422135,2,Punjab Kings,20,200,0
+1422136,1,Chennai Super Kings,20,,0
+1422136,2,Sunrisers Hyderabad,20,166,0
+1422137,1,Royal Challengers Bengaluru,20,,0
+1422137,2,Rajasthan Royals,20,184,0
+1422138,1,Mumbai Indians,20,,0
+1422138,2,Delhi Capitals,20,235,0
+1422139,1,Lucknow Super Giants,20,,0
+1422139,2,Gujarat Titans,20,164,0
+1426260,1,Kolkata Knight Riders,20,,0
+1426260,2,Chennai Super Kings,20,138,0
+1426261,1,Sunrisers Hyderabad,20,,0
+1426261,2,Punjab Kings,20,183,0
+1426262,1,Rajasthan Royals,20,,0
+1426262,2,Gujarat Titans,20,197,0
+1426263,1,Royal Challengers Bengaluru,20,,0
+1426263,2,Mumbai Indians,20,197,0
+1426264,1,Lucknow Super Giants,20,,0
+1426264,2,Delhi Capitals,20,168,0
+1426265,1,Punjab Kings,20,,0
+1426265,2,Rajasthan Royals,20,148,0
+1426266,1,Lucknow Super Giants,20,,0
+1426266,2,Kolkata Knight Riders,20,162,0
+1426267,1,Chennai Super Kings,20,,0
+1426267,2,Mumbai Indians,20,207,0
+1426268,1,Sunrisers Hyderabad,20,,0
+1426268,2,Royal Challengers Bengaluru,20,288,0
+1426269,1,Kolkata Knight Riders,20,,0
+1426269,2,Rajasthan Royals,20,224,0
+1426270,1,Gujarat Titans,20,,0
+1426270,2,Delhi Capitals,20,90,0
+1426271,1,Mumbai Indians,20,,0
+1426271,2,Punjab Kings,20,193,0
+1426272,1,Chennai Super Kings,20,,0
+1426272,2,Lucknow Super Giants,20,177,0
+1426273,1,Sunrisers Hyderabad,20,,0
+1426273,2,Delhi Capitals,20,267,0
+1426274,1,Kolkata Knight Riders,20,,0
+1426274,2,Royal Challengers Bengaluru,20,223,0
+1426275,1,Punjab Kings,20,,0
+1426275,2,Gujarat Titans,20,143,0
+1426276,1,Mumbai Indians,20,,0
+1426276,2,Rajasthan Royals,20,180,0
+1426277,1,Chennai Super Kings,20,,0
+1426277,2,Lucknow Super Giants,20,211,0
+1426278,1,Delhi Capitals,20,,0
+1426278,2,Gujarat Titans,20,225,0
+1426279,1,Royal Challengers Bengaluru,20,,0
+1426279,2,Sunrisers Hyderabad,20,207,0
+1426280,1,Kolkata Knight Riders,20,,0
+1426280,2,Punjab Kings,20,262,0
+1426281,1,Delhi Capitals,20,,0
+1426281,2,Mumbai Indians,20,258,0
+1426282,1,Lucknow Super Giants,20,,0
+1426282,2,Rajasthan Royals,20,197,0
+1426283,1,Gujarat Titans,20,,0
+1426283,2,Royal Challengers Bengaluru,20,201,0
+1426284,1,Chennai Super Kings,20,,0
+1426284,2,Sunrisers Hyderabad,20,213,0
+1426285,1,Delhi Capitals,20,,0
+1426285,2,Kolkata Knight Riders,20,154,0
+1426286,1,Mumbai Indians,20,,0
+1426286,2,Lucknow Super Giants,20,145,0
+1426287,1,Chennai Super Kings,20,,0
+1426287,2,Punjab Kings,20,163,0
+1426288,1,Sunrisers Hyderabad,20,,0
+1426288,2,Rajasthan Royals,20,202,0
+1426289,1,Kolkata Knight Riders,20,,0
+1426289,2,Mumbai Indians,20,170,0
+1426290,1,Gujarat Titans,20,,0
+1426290,2,Royal Challengers Bengaluru,20,148,0
+1426291,1,Chennai Super Kings,20,,0
+1426291,2,Punjab Kings,20,168,0
+1426292,1,Kolkata Knight Riders,20,,0
+1426292,2,Lucknow Super Giants,20,236,0
+1426293,1,Sunrisers Hyderabad,20,,0
+1426293,2,Mumbai Indians,20,174,0
+1426294,1,Delhi Capitals,20,,0
+1426294,2,Rajasthan Royals,20,222,0
+1426295,1,Lucknow Super Giants,20,,0
+1426295,2,Sunrisers Hyderabad,20,166,0
+1426296,1,Royal Challengers Bengaluru,20,,0
+1426296,2,Punjab Kings,20,242,0
+1426297,1,Gujarat Titans,20,,0
+1426297,2,Chennai Super Kings,20,232,0
+1426298,1,Kolkata Knight Riders,20,,0
+1426298,2,Mumbai Indians,16,158,0
+1426299,1,Rajasthan Royals,20,,0
+1426299,2,Chennai Super Kings,20,142,0
+1426300,1,Royal Challengers Bengaluru,20,,0
+1426300,2,Delhi Capitals,20,188,0
+1426302,1,Delhi Capitals,20,,0
+1426302,2,Lucknow Super Giants,20,209,0
+1426303,1,Rajasthan Royals,20,,0
+1426303,2,Punjab Kings,20,145,0
+1426305,1,Lucknow Super Giants,20,,0
+1426305,2,Mumbai Indians,20,215,0
+1426306,1,Royal Challengers Bengaluru,20,,0
+1426306,2,Chennai Super Kings,20,219,0
+1426307,1,Punjab Kings,20,,0
+1426307,2,Sunrisers Hyderabad,20,215,0
+1426309,1,Sunrisers Hyderabad,20,,0
+1426309,2,Kolkata Knight Riders,20,160,0
+1426310,1,Royal Challengers Bengaluru,20,,0
+1426310,2,Rajasthan Royals,20,173,0
+1426311,1,Sunrisers Hyderabad,20,,0
+1426311,2,Rajasthan Royals,20,176,0
+1426312,1,Sunrisers Hyderabad,20,,0
+1426312,2,Kolkata Knight Riders,20,114,0
+1473438,1,Kolkata Knight Riders,20,,0
+1473438,2,Royal Challengers Bengaluru,20,175,0
+1473439,1,Sunrisers Hyderabad,20,,0
+1473439,2,Rajasthan Royals,20,287,0
+1473440,1,Mumbai Indians,20,,0
+1473440,2,Chennai Super Kings,20,156,0
+1473441,1,Lucknow Super Giants,20,,0
+1473441,2,Delhi Capitals,20,210,0
+1473442,1,Punjab Kings,20,,0
+1473442,2,Gujarat Titans,20,244,0
+1473443,1,Rajasthan Royals,20,,0
+1473443,2,Kolkata Knight Riders,20,152,0
+1473444,1,Sunrisers Hyderabad,20,,0
+1473444,2,Lucknow Super Giants,20,191,0
+1473445,1,Royal Challengers Bengaluru,20,,0
+1473445,2,Chennai Super Kings,20,197,0
+1473446,1,Gujarat Titans,20,,0
+1473446,2,Mumbai Indians,20,197,0
+1473447,1,Sunrisers Hyderabad,20,,0
+1473447,2,Delhi Capitals,20,164,0
+1473448,1,Rajasthan Royals,20,,0
+1473448,2,Chennai Super Kings,20,183,0
+1473449,1,Kolkata Knight Riders,20,,0
+1473449,2,Mumbai Indians,20,117,0
+1473450,1,Lucknow Super Giants,20,,0
+1473450,2,Punjab Kings,20,172,0
+1473451,1,Royal Challengers Bengaluru,20,,0
+1473451,2,Gujarat Titans,20,170,0
+1473452,1,Kolkata Knight Riders,20,,0
+1473452,2,Sunrisers Hyderabad,20,201,0
+1473453,1,Lucknow Super Giants,20,,0
+1473453,2,Mumbai Indians,20,204,0
+1473454,1,Delhi Capitals,20,,0
+1473454,2,Chennai Super Kings,20,184,0
+1473455,1,Rajasthan Royals,20,,0
+1473455,2,Punjab Kings,20,206,0
+1473456,1,Lucknow Super Giants,20,,0
+1473456,2,Kolkata Knight Riders,20,239,0
+1473457,1,Sunrisers Hyderabad,20,,0
+1473457,2,Gujarat Titans,20,153,0
+1473458,1,Royal Challengers Bengaluru,20,,0
+1473458,2,Mumbai Indians,20,222,0
+1473459,1,Punjab Kings,20,,0
+1473459,2,Chennai Super Kings,20,220,0
+1473460,1,Gujarat Titans,20,,0
+1473460,2,Rajasthan Royals,20,218,0
+1473461,1,Royal Challengers Bengaluru,20,,0
+1473461,2,Delhi Capitals,20,164,0
+1473462,1,Chennai Super Kings,20,,0
+1473462,2,Kolkata Knight Riders,20,104,0
+1473463,1,Gujarat Titans,20,,0
+1473463,2,Lucknow Super Giants,20,181,0
+1473464,1,Punjab Kings,20,,0
+1473464,2,Sunrisers Hyderabad,20,246,0
+1473465,1,Rajasthan Royals,20,,0
+1473465,2,Royal Challengers Bengaluru,20,174,0
+1473466,1,Mumbai Indians,20,,0
+1473466,2,Delhi Capitals,20,206,0
+1473467,1,Lucknow Super Giants,20,,0
+1473467,2,Chennai Super Kings,20,167,0
+1473468,1,Punjab Kings,20,,0
+1473468,2,Kolkata Knight Riders,20,112,0
+1473469,1,Delhi Capitals,20,,0
+1473469,2,Rajasthan Royals,20,189,0
+1473469,3,Rajasthan Royals,,,1
+1473469,4,Delhi Capitals,,,1
+1473470,1,Sunrisers Hyderabad,20,,0
+1473470,2,Mumbai Indians,20,163,0
+1473471,1,Royal Challengers Bengaluru,20,,0
+1473471,2,Punjab Kings,14,96,0
+1473472,1,Delhi Capitals,20,,0
+1473472,2,Gujarat Titans,20,204,0
+1473473,1,Lucknow Super Giants,20,,0
+1473473,2,Rajasthan Royals,20,181,0
+1473474,1,Punjab Kings,20,,0
+1473474,2,Royal Challengers Bengaluru,20,158,0
+1473475,1,Chennai Super Kings,20,,0
+1473475,2,Mumbai Indians,20,177,0
+1473476,1,Gujarat Titans,20,,0
+1473476,2,Kolkata Knight Riders,20,199,0
+1473477,1,Lucknow Super Giants,20,,0
+1473477,2,Delhi Capitals,20,160,0
+1473478,1,Sunrisers Hyderabad,20,,0
+1473478,2,Mumbai Indians,20,144,0
+1473479,1,Royal Challengers Bengaluru,20,,0
+1473479,2,Rajasthan Royals,20,206,0
+1473480,1,Chennai Super Kings,20,,0
+1473480,2,Sunrisers Hyderabad,20,155,0
+1473481,1,Punjab Kings,20,,0
+1473481,2,Kolkata Knight Riders,20,202,0
+1473482,1,Mumbai Indians,20,,0
+1473482,2,Lucknow Super Giants,20,216,0
+1473483,1,Delhi Capitals,20,,0
+1473483,2,Royal Challengers Bengaluru,20,163,0
+1473484,1,Gujarat Titans,20,,0
+1473484,2,Rajasthan Royals,20,210,0
+1473485,1,Kolkata Knight Riders,20,,0
+1473485,2,Delhi Capitals,20,205,0
+1473486,1,Chennai Super Kings,20,,0
+1473486,2,Punjab Kings,20,191,0
+1473487,1,Mumbai Indians,20,,0
+1473487,2,Rajasthan Royals,20,218,0
+1473488,1,Gujarat Titans,20,,0
+1473488,2,Sunrisers Hyderabad,20,225,0
+1473489,1,Royal Challengers Bengaluru,20,,0
+1473489,2,Chennai Super Kings,20,214,0
+1473490,1,Kolkata Knight Riders,20,,0
+1473490,2,Rajasthan Royals,20,207,0
+1473491,1,Punjab Kings,20,,0
+1473491,2,Lucknow Super Giants,20,237,0
+1473492,1,Delhi Capitals,20,,0
+1473493,1,Mumbai Indians,20,,0
+1473493,2,Gujarat Titans,19,147,0
+1473494,1,Kolkata Knight Riders,20,,0
+1473494,2,Chennai Super Kings,20,180,0
+1473495,1,Punjab Kings,20,,0
+1473497,1,Punjab Kings,20,,0
+1473497,2,Rajasthan Royals,20,220,0
+1473498,1,Delhi Capitals,20,,0
+1473498,2,Gujarat Titans,20,200,0
+1473499,1,Lucknow Super Giants,20,,0
+1473499,2,Sunrisers Hyderabad,20,206,0
+1473500,1,Chennai Super Kings,20,,0
+1473500,2,Rajasthan Royals,20,188,0
+1473501,1,Mumbai Indians,20,,0
+1473501,2,Delhi Capitals,20,181,0
+1473502,1,Lucknow Super Giants,20,,0
+1473502,2,Gujarat Titans,20,236,0
+1473503,1,Sunrisers Hyderabad,20,,0
+1473503,2,Royal Challengers Bengaluru,20,232,0
+1473504,1,Chennai Super Kings,20,,0
+1473504,2,Gujarat Titans,20,231,0
+1473505,1,Sunrisers Hyderabad,20,,0
+1473505,2,Kolkata Knight Riders,20,279,0
+1473506,1,Mumbai Indians,20,,0
+1473506,2,Punjab Kings,20,185,0
+1473507,1,Lucknow Super Giants,20,,0
+1473507,2,Royal Challengers Bengaluru,20,228,0
+1473508,1,Punjab Kings,20,,0
+1473508,2,Royal Challengers Bengaluru,20,102,0
+1473509,1,Mumbai Indians,20,,0
+1473509,2,Gujarat Titans,20,229,0
+1473510,1,Mumbai Indians,20,,0
+1473510,2,Punjab Kings,20,204,0
+1473511,1,Royal Challengers Bengaluru,20,,0
+1473511,2,Punjab Kings,20,191,0
+1485779,1,Punjab Kings,20,,0
+1485779,2,Delhi Capitals,20,207,0
+1527674,1,Sunrisers Hyderabad,20,,0
+1527674,2,Royal Challengers Bengaluru,20,202,0
+1527675,1,Kolkata Knight Riders,20,,0
+1527675,2,Mumbai Indians,20,221,0
+1527676,1,Chennai Super Kings,20,,0
+1527676,2,Rajasthan Royals,20,128,0
+1527677,1,Gujarat Titans,20,,0
+1527677,2,Punjab Kings,20,163,0
+1527678,1,Lucknow Super Giants,20,,0
+1527678,2,Delhi Capitals,20,142,0
+1527679,1,Sunrisers Hyderabad,20,,0
+1527679,2,Kolkata Knight Riders,20,227,0
+1527680,1,Chennai Super Kings,20,,0
+1527680,2,Punjab Kings,20,210,0
+1527681,1,Mumbai Indians,20,,0
+1527681,2,Delhi Capitals,20,163,0
+1527682,1,Rajasthan Royals,20,,0
+1527682,2,Gujarat Titans,20,211,0
+1527683,1,Sunrisers Hyderabad,20,,0
+1527683,2,Lucknow Super Giants,20,157,0
+1527684,1,Royal Challengers Bengaluru,20,,0
+1527684,2,Chennai Super Kings,20,251,0
+1527685,1,Kolkata Knight Riders,20,,0
+1527686,1,Rajasthan Royals,20,,0
+1527686,2,Mumbai Indians,11,151,0
+1527687,1,Gujarat Titans,20,,0
+1527687,2,Delhi Capitals,20,211,0
+1527688,1,Kolkata Knight Riders,20,,0
+1527688,2,Lucknow Super Giants,20,182,0
+1527689,1,Royal Challengers Bengaluru,20,,0
+1527689,2,Rajasthan Royals,20,202,0
+1527690,1,Sunrisers Hyderabad,20,,0
+1527690,2,Punjab Kings,20,220,0
+1527691,1,Chennai Super Kings,20,,0
+1527691,2,Delhi Capitals,20,213,0
+1527692,1,Lucknow Super Giants,20,,0
+1527692,2,Gujarat Titans,20,165,0
+1527693,1,Royal Challengers Bengaluru,20,,0
+1527693,2,Mumbai Indians,20,241,0
+1529264,1,Sunrisers Hyderabad,20,,0
+1529264,2,Rajasthan Royals,20,217,0
+1529265,1,Chennai Super Kings,20,,0
+1529265,2,Kolkata Knight Riders,20,193,0
+1529266,1,Lucknow Super Giants,20,,0
+1529266,2,Royal Challengers Bengaluru,20,147,0
+1529267,1,Mumbai Indians,20,,0
+1529267,2,Punjab Kings,20,196,0
+1529268,1,Kolkata Knight Riders,20,,0
+1529268,2,Gujarat Titans,20,181,0
+1529269,1,Royal Challengers Bengaluru,20,,0
+1529269,2,Delhi Capitals,20,176,0
+1529270,1,Sunrisers Hyderabad,20,,0
+1529270,2,Chennai Super Kings,20,195,0
+1529271,1,Rajasthan Royals,20,,0
+1529271,2,Kolkata Knight Riders,20,156,0
+1529272,1,Punjab Kings,20,,0
+1529272,2,Lucknow Super Giants,20,255,0
+1529273,1,Mumbai Indians,20,,0
+1529273,2,Gujarat Titans,20,200,0
+1529274,1,Sunrisers Hyderabad,20,,0
+1529274,2,Delhi Capitals,20,243,0
+1529275,1,Rajasthan Royals,20,,0
+1529275,2,Lucknow Super Giants,20,160,0
+1529276,1,Chennai Super Kings,20,,0
+1529276,2,Mumbai Indians,20,208,0
+1529277,1,Gujarat Titans,20,,0
+1529277,2,Royal Challengers Bengaluru,20,206,0
+1529278,1,Delhi Capitals,20,,0
+1529278,2,Punjab Kings,20,265,0
+1529279,1,Rajasthan Royals,20,,0
+1529279,2,Sunrisers Hyderabad,20,229,0
+1529280,1,Chennai Super Kings,20,,0
+1529280,2,Gujarat Titans,20,159,0
+1529281,1,Kolkata Knight Riders,20,,0
+1529281,2,Lucknow Super Giants,20,156,0
+1529281,3,Lucknow Super Giants,,,1
+1529281,4,Kolkata Knight Riders,,,1
+1529282,1,Delhi Capitals,20,,0
+1529282,2,Royal Challengers Bengaluru,20,76,0
+1529283,1,Punjab Kings,20,,0
+1529283,2,Rajasthan Royals,20,223,0
+1529284,1,Mumbai Indians,20,,0
+1529284,2,Sunrisers Hyderabad,20,244,0
+1529285,1,Royal Challengers Bengaluru,20,,0
+1529285,2,Gujarat Titans,20,156,0
+1529286,1,Rajasthan Royals,20,,0
+1529286,2,Delhi Capitals,20,226,0
+1529287,1,Mumbai Indians,20,,0
+1529287,2,Chennai Super Kings,20,160,0
+1529288,1,Sunrisers Hyderabad,20,,0
+1529288,2,Kolkata Knight Riders,20,166,0
+1529289,1,Punjab Kings,20,,0
+1529289,2,Gujarat Titans,20,164,0
+1529290,1,Lucknow Super Giants,20,,0
+1529290,2,Mumbai Indians,20,229,0
+1529291,1,Delhi Capitals,20,,0
+1529291,2,Chennai Super Kings,20,156,0
+1529292,1,Sunrisers Hyderabad,20,,0
+1529292,2,Punjab Kings,20,236,0
+1529293,1,Lucknow Super Giants,20,,0
+1529293,2,Royal Challengers Bengaluru,19,213,0
+1529294,1,Delhi Capitals,20,,0
+1529294,2,Kolkata Knight Riders,20,143,0
+1529295,1,Gujarat Titans,20,,0
+1529295,2,Rajasthan Royals,20,230,0
+1529296,1,Lucknow Super Giants,20,,0
+1529296,2,Chennai Super Kings,20,204,0
+1529297,1,Mumbai Indians,20,,0
+1529297,2,Royal Challengers Bengaluru,20,167,0
+1529298,1,Punjab Kings,20,,0
+1529298,2,Delhi Capitals,20,211,0
+1529299,1,Gujarat Titans,20,,0
+1529299,2,Sunrisers Hyderabad,20,169,0
+1529300,1,Kolkata Knight Riders,20,,0
+1529300,2,Royal Challengers Bengaluru,20,193,0
+1529301,1,Punjab Kings,20,,0
+1529301,2,Mumbai Indians,20,201,0
+1529302,1,Chennai Super Kings,20,,0
+1529302,2,Lucknow Super Giants,20,188,0
+1529303,1,Kolkata Knight Riders,20,,0
+1529303,2,Gujarat Titans,20,248,0
+1529304,1,Royal Challengers Bengaluru,20,,0
+1529304,2,Punjab Kings,20,223,0
+1529305,1,Rajasthan Royals,20,,0
+1529305,2,Delhi Capitals,20,194,0
+1529306,1,Chennai Super Kings,20,,0
+1529306,2,Sunrisers Hyderabad,20,181,0
+1529307,1,Lucknow Super Giants,20,,0
+1529307,2,Rajasthan Royals,20,221,0
+1529308,1,Mumbai Indians,20,,0
+1529308,2,Kolkata Knight Riders,20,148,0
+1529309,1,Gujarat Titans,20,,0
+1529309,2,Chennai Super Kings,20,230,0
+1529310,1,Sunrisers Hyderabad,20,,0
+1529310,2,Royal Challengers Bengaluru,20,256,0
+1529311,1,Lucknow Super Giants,20,,0
+1529311,2,Punjab Kings,20,197,0
+1529312,1,Rajasthan Royals,20,,0
+1529312,2,Mumbai Indians,20,206,0
+1529313,1,Delhi Capitals,20,,0
+1529313,2,Kolkata Knight Riders,20,204,0
+1535462,1,Royal Challengers Bengaluru,20,,0
+1535462,2,Gujarat Titans,20,255,0
+1535463,1,Rajasthan Royals,20,,0
+1535463,2,Sunrisers Hyderabad,20,244,0
+1535464,1,Rajasthan Royals,20,,0
+1535464,2,Gujarat Titans,20,215,0
+1535465,1,Gujarat Titans,20,,0
+1535465,2,Royal Challengers Bengaluru,20,156,0
