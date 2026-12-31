@@ -1,7 +1,7 @@
 <!-- decorated -->
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:ff2bd6,50:8c7bff,100:00f0ff&text=CricIntel&fontSize=72&fontColor=ffffff&desc=Cricket%20Intelligence%20%26%20Prediction%20System&descAlignY=64" alt="CricIntel banner" width="100%">
+<img src="assets/banner.svg" alt="CricIntel banner" width="100%">
 
 ### Every over changes the equation
 
@@ -735,6 +735,5 @@ After updating the dataset or model evaluation reports, rebuild the frontend fro
 
 [⬆️ Back to top](#first-research-question)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:00f0ff,50:8c7bff,100:ff2bd6" alt="" width="100%">
 
 </div>

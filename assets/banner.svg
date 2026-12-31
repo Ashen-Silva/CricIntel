@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260">
+<defs><linearGradient id="g"><stop offset="0" stop-color="#ff2bd6"/><stop offset=".5" stop-color="#8c7bff"/><stop offset="1" stop-color="#00c8e0"/></linearGradient></defs>
+<rect width="1200" height="260" rx="16" fill="url(#g)"/>
+<g fill="#fff" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+<text x="600" y="135" font-size="96" font-weight="700">CricIntel</text>
+<text x="600" y="195" font-size="30">Cricket Intelligence &amp; Prediction System</text>
+</g></svg>
