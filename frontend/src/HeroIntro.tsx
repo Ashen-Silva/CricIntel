@@ -5,27 +5,42 @@ const range = (p: number, from: number, to: number) =>
   Math.min(1, Math.max(0, (p - from) / (to - from)))
 const mix = (a: number, b: number, k: number) => a + (b - a) * k
 
-// Each pose: time, bat angle, then x,y pairs:
+// Pull shot, side on. Each pose: time, bat angle, then x,y pairs:
 // head, neck, hip, hands, back elbow, front elbow, back knee, back foot, front knee, front foot
 const POSES = [
-  // stance
-  [0, 100, 338,162, 325,198, 305,275, 345,262, 305,240, 358,232, 285,333, 275,390, 350,333, 365,390],
-  // backlift
-  [0.28, 230, 318,160, 305,196, 295,272, 258,185, 262,232, 316,222, 268,330, 262,390, 347,330, 375,390],
-  // contact
-  [0.45, 352, 306,162, 294,198, 300,272, 350,215, 308,242, 340,196, 262,328, 250,390, 338,330, 335,390],
-  // follow-through
-  [0.65, 170, 322,160, 308,196, 312,270, 268,175, 270,224, 322,168, 296,328, 266,390, 345,328, 340,390],
-  [1, 155, 325,160, 310,196, 313,270, 264,188, 268,236, 320,176, 298,328, 268,390, 346,328, 340,390],
+  // 1. ready: knees bent, bat held back at chest height
+  [0, 200, 332,166, 318,202, 302,276, 336,240, 290,236, 340,250, 278,332, 266,390, 345,332, 355,390],
+  // 2. load: weight goes back, hands up by the back shoulder
+  [0.22, 244, 308,164, 295,200, 290,276, 282,203, 250,232, 318,236, 264,332, 252,390, 336,330, 362,390],
+  // 3. downswing: hands come through above chest height
+  [0.36, 318, 309,162, 297,198, 297,274, 335,200, 296,230, 340,224, 266,330, 248,390, 345,330, 366,390],
+  // 4. contact: arms fully extended in front
+  [0.45, 360, 314,164, 304,200, 304,274, 380,214, 340,222, 346,198, 270,330, 246,390, 350,330, 368,390],
+  // 5. extension: bat keeps going, hips turn
+  [0.58, 328, 322,160, 312,196, 314,270, 378,182, 340,210, 350,176, 288,332, 262,384, 354,328, 366,390],
+  // 6. high finish: hands above the shoulders, back foot on its toe
+  [0.8, 282, 326,156, 316,192, 324,268, 350,142, 326,178, 362,172, 314,330, 292,378, 356,328, 364,390],
+  [1, 262, 326,156, 316,192, 325,268, 336,138, 312,174, 356,170, 316,330, 295,378, 357,328, 364,390],
 ]
 
+// smooth curve through the poses, so the swing never stops between frames
 function poseAt(t: number) {
   const i = Math.max(1, POSES.findIndex((pose) => pose[0] >= t))
-  const a = POSES[i - 1]
-  const b = POSES[i]
-  let k = range(t, a[0], b[0])
-  k = b[0] === 0.45 ? k * k : k * k * (3 - 2 * k) // the downswing speeds up
-  return a.map((value, n) => mix(value, b[n], k))
+  const [before, a, b, after] = [i - 2, i - 1, i, i + 1].map(
+    (n) => POSES[Math.min(POSES.length - 1, Math.max(0, n))],
+  )
+  const span = b[0] - a[0]
+  const k = range(t, a[0], b[0])
+  const k2 = k * k
+  const k3 = k2 * k
+  return a.map((value, n) => {
+    const m1 = i === 1 ? 0 : ((b[n] - before[n]) / (b[0] - before[0])) * span
+    const m2 = i === POSES.length - 1 ? 0 : ((after[n] - a[n]) / (after[0] - a[0])) * span
+    return (
+      (2 * k3 - 3 * k2 + 1) * value + (k3 - 2 * k2 + k) * m1 +
+      (-2 * k3 + 3 * k2) * b[n] + (k3 - k2) * m2
+    )
+  })
 }
 
 function Limb({ d, width, colour }: { d: string; width: number; colour: string }) {
@@ -44,18 +59,18 @@ function Scene({ t }: { t: number }) {
 
   // short ball: pitches, rises to the bat, then sails away
   let x: number, y: number, size = 1
-  if (t < 0.28) {
-    const k = t / 0.28
+  if (t < 0.3) {
+    const k = t / 0.3
     x = mix(780, 610, k)
     y = mix(220, 388, k * k)
   } else if (t < hit) {
-    const k = range(t, 0.28, hit)
-    x = mix(610, 448, k)
-    y = mix(388, 207, k)
+    const k = range(t, 0.3, hit)
+    x = mix(610, 476, k)
+    y = mix(388, 215, k)
   } else {
     const k = range(t, hit, 1)
-    x = mix(448, 880, k)
-    y = mix(207, -80, k) - Math.sin(k * Math.PI) * 70
+    x = mix(476, 880, k)
+    y = mix(215, -80, k) - Math.sin(k * Math.PI) * 70
     size = 1 + k
   }
   const flash = range(t, hit, hit + 0.18)
@@ -69,11 +84,11 @@ function Scene({ t }: { t: number }) {
       <Limb d={`M${nx} ${ny}L${ax} ${ay}L${gx} ${gy}`} width={16} colour="#5b4fc4" />
       <Limb d={`M${px} ${py}L${kx} ${ky}`} width={26} colour="#5b4fc4" />
       <Limb d={`M${kx} ${ky}L${fx} ${fy}`} width={24} colour="#aea8da" />
-      <Limb d={`M${fx} ${fy}l24 4`} width={13} colour="#00f0ff" />
+      <Limb d={`M${fx} ${fy}L${fx + 24} 394`} width={13} colour="#00f0ff" />
       <Limb d={`M${nx} ${ny}L${px} ${py}`} width={46} colour="#8c7bff" />
       <Limb d={`M${px} ${py}L${lx} ${ly}`} width={28} colour="#8c7bff" />
       <Limb d={`M${lx} ${ly}L${mx} ${my}`} width={28} colour="#f4f2ff" />
-      <Limb d={`M${mx} ${my}l24 4`} width={14} colour="#00f0ff" />
+      <Limb d={`M${mx} ${my}L${mx + 24} 394`} width={14} colour="#00f0ff" />
 
       <g transform={`translate(${gx} ${gy}) rotate(${angle})`} stroke="#f8ff3a" strokeWidth="4"
         strokeLinejoin="round" fill="#161230">
@@ -96,7 +111,7 @@ function Scene({ t }: { t: number }) {
       </g>
 
       {t >= hit && (
-        <circle cx="448" cy="207" r={18 + flash * 70} fill="none" stroke="#f8ff3a"
+        <circle cx="476" cy="215" r={18 + flash * 70} fill="none" stroke="#f8ff3a"
           strokeWidth="5" opacity={1 - flash} />
       )}
       <g transform={`translate(${x} ${y}) scale(${size}) rotate(${t * 900})`} fill="#ff2bd6"
