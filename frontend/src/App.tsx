@@ -3,6 +3,7 @@ import type { Dispatch, FormEvent, SetStateAction } from 'react'
 import './App.css'
 import PlayerAnalysis from './PlayerAnalysis'
 import ResearchLab from './ResearchLab'
+import HeroIntro from './HeroIntro'
 
 type ModelSupport = {
   training_matches: number | null
@@ -1219,17 +1220,7 @@ function App() {
       </header>
 
       <main>
-        <section className="hero" aria-labelledby="page-title">
-          <h1 id="page-title">
-            Every over changes <span>the equation.</span>
-          </h1>
-          <p>
-            Who’s winning the chase? Enter the runs, balls and wickets left to
-            get an estimate learned from past men’s IPL matches. You can also
-            replay old chases ball by ball, forecast a first-innings total and
-            compare players and teams.
-          </p>
-        </section>
+        <HeroIntro />
 
         <HistoricalReplay
           matches={replayMatches}
