@@ -1,0 +1,53 @@
+/* position: sticky fails inside containers that hide overflow */
+.app-shell, .app-shell > main { overflow: visible !important; }
+
+/* taller = slower animation */
+.intro-track {
+  height: 320vh;
+  margin-bottom: -40vh;
+}
+
+.intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* text, smoke and scene share the same cell */
+.intro-stage > * { grid-area: 1 / 1; }
+
+.intro-stage .hero { align-self: center; padding: 0; }
+.intro-stage h1, .intro-stage .hero p { will-change: transform, opacity, filter; }
+
+.intro-smoke {
+  width: min(900px, 90vw);
+  height: 420px;
+  opacity: 0;
+  filter: blur(40px);
+  background:
+    radial-gradient(circle at 25% 60%, #aea8da55 0 12%, transparent 30%),
+    radial-gradient(circle at 48% 40%, #8c7bff55 0 14%, transparent 34%),
+    radial-gradient(circle at 72% 58%, #aea8da44 0 12%, transparent 30%);
+}
+
+.intro-scene {
+  width: min(900px, 100%);
+  overflow: visible;
+  opacity: 0;
+}
+
+.intro-hint {
+  align-self: end;
+  margin-bottom: 32px;
+  color: #00f0ff;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-track { height: auto; margin-bottom: 0; }
+  .intro-stage { position: static; height: auto; padding: 48px 0; }
+  .intro-smoke, .intro-scene, .intro-hint { display: none; }
+}
