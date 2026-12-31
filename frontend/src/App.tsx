@@ -1219,23 +1219,16 @@ function App() {
       </header>
 
       <main>
-        <section className="intro" aria-labelledby="page-title">
-          <p className="eyebrow">A data-led view of the game</p>
+        <section className="hero" aria-labelledby="page-title">
           <h1 id="page-title">
-            Every over changes
-            <br />
-            <span>the equation.</span>
+            Every over changes <span>the equation.</span>
           </h1>
-          <p className="intro-copy">
-            Explore a historical IPL chase or forecast a first-innings total.
-            Estimates use past men’s IPL matches; they are not guarantees.
+          <p>
+            Who’s winning the chase? Enter the runs, balls and wickets left to
+            get an estimate learned from past men’s IPL matches. You can also
+            replay old chases ball by ball, forecast a first-innings total and
+            compare players and teams.
           </p>
-          <div className="research-question">
-            <span className="research-dot" aria-hidden="true" />
-            <p>
-              Research state <strong>60 needed · 36 balls · 5 wickets</strong>
-            </p>
-          </div>
         </section>
 
         <HistoricalReplay
